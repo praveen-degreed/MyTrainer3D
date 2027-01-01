@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: Adds or changes a feature in the exercise app with clean modules and no repeated code. Use for any new screen, behaviour, refactor or bug fix in this project's Kotlin code.
+description: Adds or changes a feature in MyTrainer3D with clean modules and no repeated code. Use for any new screen, behaviour, refactor or bug fix in this project's Kotlin code.
 ---
 
 # Add a feature
