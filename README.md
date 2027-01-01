@@ -4,9 +4,17 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 
 **[Website](https://praveen-degreed.github.io/MyTrainer3D/)** · **[Download for Android](https://github.com/praveen-degreed/MyTrainer3D/releases/latest)**
 
+[![Watch the 50 second video](docs/site/pitch.webp)](https://praveen-degreed.github.io/MyTrainer3D/#video)
+
+**[Watch the 50 second video](https://praveen-degreed.github.io/MyTrainer3D/#video)**
+
 | Exercise in 3D | Wrong form | Weekly plan | One day |
 |---|---|---|---|
 | ![Barbell squat in 3D](docs/site/screen-squat.webp) | ![Squat with the knees falling inward, marked in red](docs/site/screen-wrong.webp) | ![A week of workouts](docs/site/screen-plan.webp) | ![One workout with sets and reps](docs/site/screen-day.webp) |
+
+| Workout | Progress | Meals of the week | Meals of a day |
+|---|---|---|---|
+| ![Ticked sets and the rest timer](docs/site/screen-workout.webp) | ![Workout days and sets for each muscle, with example data](docs/site/screen-progress.webp) | ![A week of South Indian meals](docs/site/screen-meals.webp) | ![Four meals with portions](docs/site/screen-meal-day.webp) |
 
 ## What it does
 
