@@ -1,5 +1,4 @@
 <resources>
-    <string name="workout">Workout</string>
     <string name="session_back">Back. Your workout is kept</string>
     <string name="finish">Finish</string>
     <string name="go_to">Exercise %1$d: %2$s</string>
@@ -9,7 +8,6 @@
     <string name="check_form">Check form</string>
     <string name="swap_today">Swap for today</string>
     <string name="set">Set</string>
-    <string name="kg">kg</string>
     <string name="reps">Reps</string>
     <string name="seconds">Seconds</string>
     <string name="minutes">Minutes</string>
@@ -44,7 +42,6 @@
     <string name="resume">%1$s is going on</string>
     <string name="resume_continue">Continue</string>
 
-    <string name="history">Past workouts</string>
     <string name="history_empty">Your finished workouts will be here.</string>
     <string name="done_title">%1$s done</string>
     <string name="done_saved">Saved on your phone.</string>
@@ -55,11 +52,9 @@
     <string name="sum_time">Time</string>
     <string name="sum_cardio">Cardio</string>
     <string name="min">%1$d min</string>
-    <plurals name="sets"><item quantity="one">%1$d set</item><item quantity="other">%1$d sets</item></plurals>
     <string name="delete_workout">Delete this workout</string>
     <string name="delete_title">Delete this workout?</string>
     <string name="delete_text">It cannot be brought back.</string>
-    <string name="delete">Delete</string>
     <string name="keep">Keep</string>
 
     <string name="channel_running">Timer</string>

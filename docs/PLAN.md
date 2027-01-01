@@ -24,7 +24,7 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 1. Exercise list with search, grouping and live 3D. **Done 1 January 2027.**
 2. Weekly planner and templates. **Done 1 January 2027.** Weights are not planned: the workout screen remembers the last ones.
 3. Workout screen, timers and history. **Done 1 January 2027.** Supersets, set types and a hint to lift more are not in it.
-4. Today and progress.
+4. Today and progress. **Done 1 January 2027.** The row of weeks counts weeks with 3 or more workout days, so rest days never break it.
 5. Diet chart.
 6. Backup. (Done early: in-app update, settings, credits and the landing page.)
 

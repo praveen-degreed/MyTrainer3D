@@ -59,13 +59,34 @@ androidComponents {
     onVariants(selector().withFlavor("files" to "full")) { it.sources.assets?.addGeneratedSourceDirectory(unpackPacks, UnpackPacks::output) }
 }
 
+/** All modules share one list of texts in the app. Of two with the same name Android keeps only one, without a warning. */
+abstract class CheckTextNames : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val texts: ConfigurableFileCollection
+
+    @TaskAction
+    fun check() {
+        val name = Regex("<(?:string|plurals) name=\"([^\"]+)\"")
+        val twice = texts.flatMap { file -> name.findAll(file.readText()).map { it.groupValues[1] } }.groupingBy { it }.eachCount().filterValues { it > 1 }.keys
+        if (twice.isNotEmpty()) throw GradleException("These texts are in more than one strings.xml. Rename them, or move them to :core:ui: $twice")
+    }
+}
+
+val checkTextNames = tasks.register<CheckTextNames>("checkTextNames") {
+    texts.from(rootProject.fileTree(rootDir) { include("app/src/main/res/values/strings.xml", "core/*/src/main/res/values/strings.xml", "feature/*/src/main/res/values/strings.xml") })
+}
+tasks.named("preBuild") { dependsOn(checkTextNames) }
+
 dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:download"))
     implementation(project(":core:ui"))
     implementation(project(":feature:about"))
     implementation(project(":feature:plan"))
+    implementation(project(":feature:progress"))
     implementation(project(":feature:setup"))
+    implementation(project(":feature:today"))
     implementation(project(":feature:update"))
     implementation(project(":feature:workout"))
     implementation(project(":feature:exercises"))

@@ -31,14 +31,15 @@ import app.fitness.core.model.Exercise
 import app.fitness.core.model.Week
 import app.fitness.core.model.Workout
 import app.fitness.core.ui.TitleBar
+import app.fitness.core.ui.title
+import java.time.DayOfWeek
+import java.time.LocalDate
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.DayOfWeek
-import java.time.LocalDate
 
 internal data class AddState(val exercise: Exercise, val days: List<Workout>)
 

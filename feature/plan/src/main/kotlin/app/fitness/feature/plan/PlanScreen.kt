@@ -45,7 +45,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.fitness.core.data.PlanRepository
 import app.fitness.core.data.WorkoutRepository
-import app.fitness.core.model.Workout
 import app.fitness.core.ui.ExercisePicture
 import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.MainButton
@@ -53,26 +52,26 @@ import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.short
 import app.fitness.core.ui.shortName
+import app.fitness.core.ui.title
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
-/** [notice] is news about the app itself, shown above the week. */
 @Composable
 fun PlanRoute(
-    plans: PlanRepository, workouts: WorkoutRepository, onDay: (LocalDate) -> Unit, onTemplates: () -> Unit, onSettings: () -> Unit,
-    onWorkout: () -> Unit, onFinished: (Long) -> Unit, onHistory: () -> Unit, notice: @Composable () -> Unit,
+    plans: PlanRepository, workouts: WorkoutRepository, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
+    onTemplates: () -> Unit, onSettings: () -> Unit,
 ) {
     val model = viewModel { PlanViewModel(plans, workouts) }
     val state by model.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        state?.let { PlanScreen(it, model::moveWeek, onDay, onTemplates, onSettings, { now -> model.start(now, onWorkout) }, onFinished, onHistory, model::saveTemplate, notice) }
+        state?.let { PlanScreen(it, model::moveWeek, onDay, onFinished, onTemplates, onSettings, model::saveTemplate) }
     }
 }
 
 @Composable
 internal fun PlanScreen(
-    state: PlanState, onMoveWeek: (Int) -> Unit, onDay: (LocalDate) -> Unit, onTemplates: () -> Unit, onSettings: () -> Unit,
-    onStart: (Workout) -> Unit, onFinished: (Long) -> Unit, onHistory: () -> Unit, onSaveTemplate: (String) -> Unit, notice: @Composable () -> Unit,
+    state: PlanState, onMoveWeek: (Int) -> Unit, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
+    onTemplates: () -> Unit, onSettings: () -> Unit, onSaveTemplate: (String) -> Unit,
 ) {
     var naming by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
@@ -81,15 +80,12 @@ internal fun PlanScreen(
             if (!state.empty) QuietButton(stringResource(R.string.templates), onTemplates)
             IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings, Modifier.offset(x = 12.dp))
         }
-        notice()
         if (state.empty) NoPlan(onTemplates)
-        state.next?.let { Today(it) { onStart(it) } }
         WeekPicker(state, onMoveWeek)
         for (day in state.days) DayRow(day, day.date == state.today) { day.done?.let { onFinished(it.startedAt) } ?: onDay(day.date) }
         if (state.days.any { !it.workout.isRest }) {
             QuietButton(stringResource(R.string.save_template), { naming = true }, Modifier.fillMaxWidth().padding(top = 20.dp))
         }
-        if (state.hasHistory) QuietButton(stringResource(R.string.past_workouts), onHistory, Modifier.fillMaxWidth().padding(top = 10.dp))
     }
     if (naming) TemplateName({ naming = false }, onSaveTemplate)
 }
@@ -102,17 +98,6 @@ private fun NoPlan(onTemplates: () -> Unit) = Column(
     Text(stringResource(R.string.plan_empty_title), style = MaterialTheme.typography.headlineMedium)
     Text(stringResource(R.string.plan_empty))
     MainButton(stringResource(R.string.plan_choose), onTemplates, Modifier.fillMaxWidth())
-}
-
-@Composable
-private fun Today(workout: Workout, onStart: () -> Unit) = Column(
-    Modifier.fillMaxWidth().padding(vertical = 12.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp)).padding(16.dp),
-    Arrangement.spacedBy(4.dp),
-) {
-    Text(stringResource(R.string.today), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Text(workout.title(), style = MaterialTheme.typography.headlineMedium)
-    Text(workout.amount())
-    MainButton(stringResource(R.string.start_workout), onStart, Modifier.fillMaxWidth().padding(top = 8.dp))
 }
 
 @Composable
@@ -147,12 +132,12 @@ private fun DayRow(day: PlanState.Day, today: Boolean, onClick: () -> Unit) {
             Text("${day.date.dayOfMonth}", color = if (today) colors.primary else colors.onSurface, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
         }
         Column(Modifier.weight(1f)) {
-            val title = done?.let { it.name.ifBlank { stringResource(R.string.workout) } } ?: workout.title()
+            val title = done?.title() ?: workout.title()
             Text(title, style = MaterialTheme.typography.titleMedium, color = if (done == null && workout.isRest) colors.onSurfaceVariant else colors.onSurface)
             val count = workout.exercises.size
-            val detail = if (done != null) listOfNotNull(stringResource(UiR.string.done), if (today) stringResource(R.string.today) else null) else listOfNotNull(
+            val detail = if (done != null) listOfNotNull(stringResource(UiR.string.done), if (today) stringResource(UiR.string.today) else null) else listOfNotNull(
                 if (workout.isRest) stringResource(R.string.rest_hint) else pluralStringResource(R.plurals.exercises, count, count),
-                if (today) stringResource(R.string.today) else null, if (day.changed) stringResource(R.string.changed) else null,
+                if (today) stringResource(UiR.string.today) else null, if (day.changed) stringResource(R.string.changed) else null,
             )
             Text(detail.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }

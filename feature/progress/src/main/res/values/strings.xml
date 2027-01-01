@@ -1,0 +1,25 @@
+<resources>
+    <string name="progress_title">Progress</string>
+    <plurals name="weeks">
+        <item quantity="one">week with\n3 or more workouts</item>
+        <item quantity="other">weeks in a row\nwith 3 or more workouts</item>
+    </plurals>
+    <string name="weeks_none">Train on 3 days in one week, and your row of weeks starts here. Rest days never break it.</string>
+    <string name="calendar">%1$s to %2$s. Red days are workouts.</string>
+    <plurals name="calendar_label">
+        <item quantity="one">%1$d workout day in the last 5 weeks</item>
+        <item quantity="other">%1$d workout days in the last 5 weeks</item>
+    </plurals>
+    <string name="sets_title">Sets this week</string>
+    <string name="sets_hint">Helper muscles count as part of a set. In studies, 10 or more sets a week went with more muscle growth.</string>
+    <string name="best_title">Best weight</string>
+    <string name="best_empty">Write down a weight in a workout, and it shows here.</string>
+    <string name="minutes_title">Active minutes this week</string>
+    <string name="minutes_label">Minutes</string>
+    <string name="minutes_text">%1$d of %2$d minutes. The WHO advises this much each week as a minimum for adults.</string>
+    <string name="body_title">Body weight</string>
+    <string name="body_empty">Write down your weight on the Today tab, and it shows here.</string>
+    <string name="chart_kg">%1$s kg</string>
+    <string name="chart_one">%1$s kg on %2$s</string>
+    <string name="chart_label">From %1$s kg on %2$s to %3$s kg on %4$s</string>
+</resources>

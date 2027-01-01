@@ -14,7 +14,7 @@
     <string name="files_missing">3D is not downloaded yet. Tap to get it.</string>
     <string name="files_running">Getting 3D files: %1$d%%</string>
     <string name="add_to_plan">Add to my plan</string>
-    <string name="save">Save exercise</string>
+    <string name="save_exercise">Save exercise</string>
     <string name="unsave">Remove from saved</string>
     <string name="stage_hint">Drag to turn. Pinch to zoom.</string>
     <string name="pause">Pause</string>

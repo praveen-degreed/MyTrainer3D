@@ -3,10 +3,10 @@
 A free, offline Android fitness app. No login, server, ads or tracking. Shared through GitHub Releases, not the Play Store.
 What to build and what is still undecided: `docs/PLAN.md`. Read it before starting a feature.
 
-Status: steps 1 to 3 of the build order are done (exercises in 3D, weekly planner, workout screen).
+Status: steps 1 to 4 of the build order are done (exercises in 3D, weekly planner, workout screen, today and progress).
 
 ## Stack
-Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user saves: small choices, and one JSON file each for the plan, the workout that is going on and the finished workouts (`jsonStore`). No database. Android 12 and newer.
+Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user saves: small choices, and one JSON file each for the plan, the workout that is going on, the finished workouts and the daily diary (`jsonStore`, and `LiveFile` for what changes while typing). No database. Android 12 and newer.
 
 ## Two versions
 `full` is the main one: the 3D files are inside and it works with no internet. `small` downloads them once. Only `Exercise3dFiles` knows the difference. Every feature must work offline.
@@ -29,7 +29,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user 
 | `:core:player3d` | The only module that touches the 3D player. |
 | `:core:download` | The one-time 3D download and the app update (`AppUpdates`). The only module that uses the network. It keeps the 3D files. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates), `workout` (the workout, its timer service, past workouts), `about` (settings, credits and licences) and `update` (the update card) now; `today`, `diet`, `progress` later. |
+| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates), `workout` (the workout, its timer service, past workouts), `about` (settings, credits and licences) and `update` (the update card) now, with `today` (the start screen and daily tracker) and `progress`; `diet` later. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 
@@ -42,7 +42,7 @@ Rules:
 - Search for an existing type, function or component before writing one. Extend it when it fits.
 - When the same logic is needed in a second place, move it to the right `core` module in the same change.
 - Weekly workouts and weekly meals share one week-schedule model, `WeekSchedule`: repeating weeks, per-week changes, and "this week" or "all future weeks" edits. Never write it twice.
-- Colours, sizes and text styles come from `:core:ui`. Words on screen come from `strings.xml`.
+- Colours, sizes and text styles come from `:core:ui`. Words on screen come from `strings.xml`. A name is used in one module only: the build checks it, because Android would silently keep one of two.
 - Do not add an abstraction for something used once.
 
 ## Done means

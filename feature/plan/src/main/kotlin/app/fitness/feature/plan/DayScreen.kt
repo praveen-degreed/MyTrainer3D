@@ -39,8 +39,11 @@ import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.Stepper
 import app.fitness.core.ui.TitleBar
+import app.fitness.core.ui.amount
 import app.fitness.core.ui.long
 import app.fitness.core.ui.range
+import app.fitness.core.ui.target
+import app.fitness.core.ui.title
 import java.time.DayOfWeek
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
@@ -95,7 +98,7 @@ private fun DayScreen(state: DayState, model: DayViewModel, onExercise: (String)
         if (!state.draft.isRest) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             QuietButton(stringResource(R.string.move), { open = Open.Move }, Modifier.weight(1f))
             QuietButton(stringResource(R.string.copy), { open = Open.Copy }, Modifier.weight(1f))
-            QuietButton(stringResource(R.string.rest_day), model::rest, Modifier.weight(1f))
+            QuietButton(stringResource(UiR.string.rest_day), model::rest, Modifier.weight(1f))
         }
     }
     val none = { open = Open.Nothing }
