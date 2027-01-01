@@ -1,0 +1,37 @@
+# Plan
+
+## Agreed
+| Part | What it does |
+|---|---|
+| Exercises | 684 in 3D, male and female, correct and wrong form. Group by muscle, equipment, level, movement or saved. |
+| 3D files | In `3d/` of this same repository, as 10 zip packs: 161 MB to download, 308 MB on the phone. Downloaded once, when the user taps. A stopped download continues. |
+| Workout templates | 12 plans: 4 beginner, 6 intermediate (one is the chart from `docs/research/gym-chart.md`), 2 advanced. Originals never change. Users can save their own. |
+| Main plan | 5 mixed days, core on 3 days, 20 min cardio after each workout. |
+| Weekly planner | Add, swap, move, copy, rest day. Change one week or all future weeks. Finished workouts stay as they were. |
+| Levels | Filter when adding. Easier and harder swaps. Nothing is locked. |
+| Workout | Tick sets, last time's weight, rest timer, cardio timer. |
+| Diet chart | Optional. South Indian meals: vegetarian, vegetarian with egg, non-vegetarian, vegan. Any dish can be mixed in, or typed. |
+| Tracking | Body weight, active minutes, note, streak, best weight, sets per muscle. Water and sleep optional. |
+| Backup | Export to a file and import from it. |
+| Updates | The app checks GitHub Releases and the user confirms the install. |
+| Language | English only. |
+
+Not planned: accounts, social, ads, calorie counting, AI coaching, GPS, watch app.
+
+Meals show portions. Protein is optional and comes later: it needs Indian food data with a licence that allows use in an app.
+
+## Build order
+1. Exercise list with search, grouping and live 3D. **Done 1 January 2027.**
+2. Weekly planner and templates.
+3. Workout screen, timers and history.
+4. Today and progress.
+5. Diet chart.
+6. Backup, licences page and in-app update.
+
+## Still to decide
+- The repository may move to another owner. Do it before sharing the app, then change `app.packsUrl` in `gradle.properties`: installed apps keep the old address.
+- App name, final `app.id` (it can never change after the first release) and the licence of our own code.
+- The 11 exercises with no level, equipment or steps yet.
+
+## Sources
+Research is in `docs/research/`. The South Indian meals are our own samples and replace the sample charts in `diet-chart.md`. No trainer or dietitian has reviewed the plans or meals.

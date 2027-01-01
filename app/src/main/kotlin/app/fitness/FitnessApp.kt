@@ -1,0 +1,22 @@
+package app.fitness
+
+import android.app.Application
+import app.fitness.core.data.ExerciseRepository
+import app.fitness.core.data.Preferences
+import app.fitness.core.download.Exercise3dFiles
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+
+/** Holds the objects that live as long as the app. */
+class FitnessApp : Application() {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val exercises by lazy { ExerciseRepository(this, scope) }
+    val preferences by lazy { Preferences(this) }
+    val files by lazy { Exercise3dFiles(this, scope) }
+
+    override fun onCreate() {
+        super.onCreate()
+        exercises // Starts reading the list before the first screen needs it.
+    }
+}

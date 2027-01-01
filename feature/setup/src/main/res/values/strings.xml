@@ -1,0 +1,15 @@
+<resources>
+    <string name="setup_title">See every exercise in 3D</string>
+    <string name="setup_text">The app needs to download its 3D files once. After that, everything works offline.</string>
+    <string name="setup_size">%1$d MB. Wi-Fi is best.</string>
+    <string name="setup_download">Download %1$d MB</string>
+    <string name="setup_continue">Continue download</string>
+    <string name="setup_later">Not now</string>
+    <string name="setup_progress">%1$d of %2$d MB</string>
+    <string name="setup_keep_open">Keep the app open until it finishes. If it stops, it carries on from the same place.</string>
+    <string name="setup_look_around">Look at the exercises meanwhile</string>
+    <string name="setup_problem_connection">The download stopped. Check your internet and continue.</string>
+    <string name="setup_problem_space">There is not enough free space. Free about 400 MB and continue.</string>
+    <string name="setup_ready">The 3D files are ready</string>
+    <string name="setup_see_exercises">See the exercises</string>
+</resources>
