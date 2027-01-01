@@ -17,7 +17,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user 
 - To test the 3D download from this computer: serve `3d/` on port 8099, run `adb reverse tcp:8099 tcp:8099`, and build with `-Papp.packsUrl=http://localhost:8099/`. Use `assembleSmallDebug`.
 - To test the app update: serve a copy of GitHub's answer as `latest.json` the same way, and build with `-Papp.releasesUrl=http://localhost:8099/latest.json`. `-Papp.versionCode` and `-Papp.versionName` make a newer one.
 - Every change is a pull request to `main`. GitHub runs the tests on it. A tag `v<version>` on `main` makes the release (`.github/workflows/release.yml`).
-- The landing page is `docs/index.html`, with its files in `docs/site/`. GitHub Pages serves `docs/` from `main`. It has no scripts and loads nothing from other sites. Its pictures are real app screens: take them again when a screen changes.
+- The landing page is `docs/index.html`, with its files in `docs/site/`. GitHub Pages serves `docs/` from `main`. It has no scripts and loads nothing from other sites. Its pictures are real app screens: take them again when a screen changes. `pitch.mp4` is the product video, with `pitch.vtt` as its subtitles and `pitch.webp` as its first picture.
 
 ## Modules
 | Module | Owns |

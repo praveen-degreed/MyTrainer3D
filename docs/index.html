@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>MyTrainer3D for Android</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A free Android app with 684 exercises in 3D and a weekly workout planner. Works with no internet. No login, no ads.">
+<meta name="description" content="A free Android app with 684 exercises in 3D, a weekly workout planner, a rest timer and a South Indian diet chart. Works with no internet. No login, no ads.">
 <meta property="og:title" content="MyTrainer3D for Android">
-<meta property="og:description" content="684 exercises in 3D and a weekly planner. Free, and works with no internet.">
+<meta property="og:description" content="684 exercises in 3D, a weekly planner and a South Indian diet chart. Free, and works with no internet.">
 <meta property="og:image" content="https://praveen-degreed.github.io/MyTrainer3D/site/preview.jpg">
 <meta name="theme-color" content="#e8eaec">
 <link rel="icon" href="site/icon.svg" type="image/svg+xml">
@@ -53,8 +53,14 @@ nav .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:1
 .form li{font-weight:600;font-size:20px;padding-block:13px;border-bottom:1px solid #ffffff66}
 .form ul{margin-top:24px}
 
+.film{padding-bottom:clamp(48px,6vw,88px)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:32px;border-radius:18px;background:var(--steel);box-shadow:0 30px 60px -30px #14171c80}
+.film .lead{color:var(--soft)}
+
 .plan{overflow:clip}
 .plan .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+.flip .in>div:first-child{order:1}
+.note{color:var(--soft);font-size:16px;margin-top:26px;max-width:34em}
 .phones{display:flex;justify-content:center;gap:clamp(12px,2vw,26px)}
 .phones img{width:min(46%,290px);border:7px solid var(--ink);border-radius:34px;box-shadow:0 26px 50px -22px #14171c80}
 .phones img+img{margin-top:56px;margin-bottom:-56px}
@@ -85,6 +91,7 @@ footer h3{font-size:22px;margin-bottom:8px}
   .hero{grid-template-columns:minmax(0,1fr)}.hero .figure{margin:-10px -12vw -6px}.hero>div:first-child{padding-top:14px}
   .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .form .in,.plan .in,.own .in,.cols,footer .in{grid-template-columns:minmax(0,1fr)}
+  .flip .in>div:first-child{order:0}
   .form .in{gap:0}.form .pic{margin-inline:calc(-1*var(--gut));min-height:86vw}
   .phones{padding-bottom:56px}
   .moves ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}
@@ -99,7 +106,7 @@ footer h3{font-size:22px;margin-bottom:8px}
   .get{transition:transform .18s,background .18s}.get:hover{transform:translateY(-3px)}.get:active{transform:scale(.97)}
   .moves li{transition:transform .25s}.moves li:hover{transform:translateY(-8px)}
   @supports(animation-timeline:view()){
-    .facts li,.form h2,.form .lead,.form li,.plan h2,.plan dt,.plan dd,.ready h2,.ready .lead,.cols li,.cols h3,.moves h2,.moves .lead,.moves li,.own h2,.own li,.own .lead{
+    .facts li,.form h2,.form .lead,.form li,.film h2,.plan h2,.plan dt,.plan dd,.ready h2,.ready .lead,.cols li,.cols h3,.moves h2,.moves .lead,.moves li,.own h2,.own li,.own .lead{
       animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 95%}
     .form li{animation-name:side}
     .moves li{animation-name:pop;animation-range:entry 0% entry 80%}
@@ -121,12 +128,12 @@ footer h3{font-size:22px;margin-bottom:8px}
 <header class="top"><div class="in">
   <nav>
     <a class="logo" href="#top" id="top"><img src="site/icon.svg" alt="" width="38" height="38">MyTrainer3D</a>
-    <a href="#planner">Planner</a><a href="#exercises">Exercises</a><a class="keep" href="#install">Install</a>
+    <a href="#video">Video</a><a href="#planner">Planner</a><a href="#food">Meals</a><a href="#exercises">Exercises</a><a class="keep" href="#install">Install</a>
   </nav>
   <div class="hero">
     <div>
       <h1>See the move in 3D. Then do it right.</h1>
-      <p class="lead">A free Android app with 684 exercises and a weekly planner. Everything is inside the app, so it works in a gym with no signal.</p>
+      <p class="lead">A free Android app with 684 exercises, a weekly planner and a workout timer. Everything is inside the app, so it works in a gym with no signal.</p>
       <a class="get" href="https://github.com/praveen-degreed/MyTrainer3D/releases/latest">Download for Android</a>
       <small>Free. About 170 MB. Android 12 or newer.</small>
     </div>
@@ -143,6 +150,16 @@ footer h3{font-size:22px;margin-bottom:8px}
   <li><span class="num">0</span>logins, ads or trackers</li>
   <li><span class="num">Offline</span>3D, plans and search need no internet</li>
 </ul></section>
+
+<section class="film" id="video"><div class="in">
+  <h2>See the app in 50 seconds</h2>
+  <video controls playsinline preload="none" poster="site/pitch.webp" width="1280" height="720" aria-label="Video about MyTrainer3D, with subtitles">
+    <source src="site/pitch.mp4" type="video/mp4">
+    <track kind="captions" src="site/pitch.vtt" srclang="en" label="English">
+    <a href="site/pitch.mp4">Watch the video</a>
+  </video>
+  <p class="lead">With sound and subtitles, 5 MB. The voice is made with AI.</p>
+</div></section>
 
 <section class="form"><div class="in">
   <picture class="pic">
@@ -168,8 +185,8 @@ footer h3{font-size:22px;margin-bottom:8px}
     </dl>
   </div>
   <div class="phones">
-    <img src="site/screen-plan.webp" width="540" height="1200" alt="The plan screen: a workout for each day from Monday to Friday, and rest at the weekend." loading="lazy">
-    <img src="site/screen-day.webp" width="540" height="1200" alt="One day: bench press, incline press, pec fly, pushdown, cable crunch and a 20 minute walk, with sets and reps." loading="lazy">
+    <img src="site/screen-plan.webp" width="540" height="1200" alt="The plan screen: a workout for each day from Monday to Saturday, and rest on Sunday." loading="lazy">
+    <img src="site/screen-day.webp" width="540" height="1200" alt="One day: bench press, pec fly, incline press, pushdown, overhead extension and a 20 minute walk, with sets and reps." loading="lazy">
   </div>
 </div></section>
 
@@ -195,6 +212,40 @@ footer h3{font-size:22px;margin-bottom:8px}
       <li>Push, pull, legs twice <span>6 days</span></li>
       <li>Upper, lower, push, pull, legs <span>5 days</span></li>
     </ul></div>
+  </div>
+</div></section>
+
+<section class="plan flip" id="workout"><div class="in">
+  <div>
+    <h2>Tick the set. The rest timer starts by itself.</h2>
+    <dl>
+      <dt>Last time is beside every set</dt><dd>See the weight and reps you did before, and change them if today is different.</dd>
+      <dt>Check your form on the way</dt><dd>The 3D move stays at the top. Open its common mistakes with one tap.</dd>
+      <dt>Swap for today</dt><dd>Is the machine taken? Use another exercise today. Your plan stays the same.</dd>
+      <dt>See your progress</dt><dd>Weeks in a row, sets for each muscle, best weights and body weight.</dd>
+    </dl>
+    <p class="note">The pictures show example data.</p>
+  </div>
+  <div class="phones">
+    <img src="site/screen-workout.webp" width="540" height="1200" alt="A workout: two of three chest press sets are ticked, and the rest timer shows 1:24." loading="lazy">
+    <img src="site/screen-progress.webp" width="540" height="1200" alt="Progress: six weeks in a row, a calendar with the workout days in red, and sets for each muscle." loading="lazy">
+  </div>
+</div></section>
+
+<section class="plan ready" id="food"><div class="in">
+  <div>
+    <h2>South Indian meals, if you want them</h2>
+    <dl>
+      <dt>Four kinds of diet chart</dt><dd>Vegetarian, vegetarian with egg, non-vegetarian or vegan. It stays off until you pick one.</dd>
+      <dt>74 dishes from five states</dt><dd>From Tamil Nadu, Kerala, Karnataka, Andhra and Telangana, with portions in idli, cups and pieces.</dd>
+      <dt>Change any meal</dt><dd>Swap it, mix in other food, type your own, or copy a day.</dd>
+      <dt>No calorie counting</dt><dd>Tick what you ate, and that is all.</dd>
+    </dl>
+    <p class="note">These are sample meals, not personal advice. No dietitian has checked them. Ask a doctor or dietitian first if you have a health condition.</p>
+  </div>
+  <div class="phones">
+    <img src="site/screen-meals.webp" width="540" height="1200" alt="A week of meals, such as rice with chicken curry and poriyal on Monday." loading="lazy">
+    <img src="site/screen-meal-day.webp" width="540" height="1200" alt="One day: pesarattu, rice with fish curry, peanuts and banana, and ragi dosa, with portions." loading="lazy">
   </div>
 </div></section>
 
@@ -229,14 +280,14 @@ footer h3{font-size:22px;margin-bottom:8px}
   </div>
   <div>
     <h2>Updates come inside the app</h2>
-    <p class="lead">When you are online, the app asks GitHub once a day if there is a new version. You see what is new and decide. Your plan and saved exercises stay.</p>
-    <p class="lead">That check, and the update if you want it, is all the app uses the internet for. It sends nothing about you. Your plan stays on your phone, unless Android’s own backup saves a copy to your Google account.</p>
+    <p class="lead">When you are online, the app asks GitHub once a day if there is a new version. You see what is new and decide. Your plan, workouts and saved exercises stay.</p>
+    <p class="lead">That check, and the update if you want it, is all the app uses the internet for. It sends nothing about you. Your data stays on your phone, unless Android’s own backup saves a copy to your Google account.</p>
   </div>
 </div></section>
 </main>
 <footer><div class="in">
   <div><h3>Train safely</h3><p>The app gives general exercise information, not medical advice. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</p></div>
-  <div><h3>Made with open work</h3><p>3D player and bodies by <a href="https://github.com/cihataykas/talktofit-3d-exercises">Mustafa Cihat Aykaş</a> (MIT). Gym machines by <a href="https://github.com/devteamdrew/gym3d">devteamdrew</a> (MIT). Levels and steps © <a href="https://movekit.com">MoveKit</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed). <a href="site/barlow-licence.txt">Barlow fonts</a> (OFL). <a href="https://github.com/praveen-degreed/MyTrainer3D/blob/main/NOTICE.md">All credits</a>.</p></div>
+  <div><h3>Made with open work</h3><p>3D player and bodies by <a href="https://github.com/cihataykas/talktofit-3d-exercises">Mustafa Cihat Aykaş</a> (MIT). Gym machines by <a href="https://github.com/devteamdrew/gym3d">devteamdrew</a> (MIT). Levels and steps © <a href="https://movekit.com">MoveKit</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed). <a href="site/barlow-licence.txt">Barlow fonts</a> (OFL). Voice in the video: <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a>, an AI voice. <a href="https://github.com/praveen-degreed/MyTrainer3D/blob/main/NOTICE.md">All credits</a>.</p></div>
   <div><h3>Independent</h3><p>MyTrainer3D is not made, approved or sponsored by these projects, or by any other app with a similar name. <a href="https://github.com/praveen-degreed/MyTrainer3D">See the code on GitHub</a>.</p></div>
 </div></footer>
 </body>
