@@ -22,19 +22,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.fitness.core.data.AutoBackup
 import app.fitness.core.data.BackupRepository
 import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.R as UiR
 
 /** [version] shows the app version and its updates. */
 @Composable
-fun SettingsRoute(backups: BackupRepository, onBack: () -> Unit, onAbout: () -> Unit, version: @Composable () -> Unit) {
+fun SettingsRoute(backups: BackupRepository, auto: AutoBackup, onBack: () -> Unit, onAbout: () -> Unit, version: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         TitleBar(stringResource(UiR.string.settings), onBack)
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp).navigationBarsPadding()) {
             version()
             HorizontalDivider(Modifier.padding(vertical = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
-            BackupSection(backups)
+            BackupSection(backups, auto)
             HorizontalDivider(Modifier.padding(top = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
             Row(Modifier.fillMaxWidth().clickable(onClick = onAbout).heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {

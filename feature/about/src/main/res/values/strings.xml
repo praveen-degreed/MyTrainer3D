@@ -20,7 +20,15 @@
     <string name="credit_libraries_text">AndroidX and Jetpack Compose by the Android Open Source Project, Kotlin by JetBrains, Coil by its contributors, Okio by Square, Guava and Accompanist by Google, and JSpecify. Apache License 2.0.</string>
 
     <string name="backup_title">Backup</string>
-    <string name="backup_text">Your plan, meals, workouts and daily tracker are only on this phone. Save them to a file, for example in your Google Drive. Load that file on a new phone or after a new install. The file is not locked, so keep it in a private place.</string>
+    <string name="backup_text">Your plan, meals, workouts and daily tracker are on this phone. Keep a copy in your Google Drive, and load it on a new phone. The file is not locked, so keep it in a private place.</string>
+    <string name="backup_automatic_text">Choose Google Drive and tap Save, only once. After that the app saves there by itself when something changes.</string>
+    <string name="backup_automatic_on">Turn on automatic backup</string>
+    <string name="backup_automatic_is_on">Automatic backup is on</string>
+    <string name="backup_automatic_last">Last saved: %1$s, %2$s</string>
+    <string name="backup_automatic_failed">The last automatic backup did not work. The app tries again. If this stays, choose the file again.</string>
+    <string name="backup_automatic_again">Choose the file again</string>
+    <string name="backup_automatic_off">Turn off automatic backup</string>
+    <string name="backup_no_automatic">Automatic backup does not work in this place. Try another one.</string>
     <string name="backup_save">Save a backup</string>
     <string name="backup_load">Load a backup</string>
     <string name="backup_saved">Backup saved.</string>

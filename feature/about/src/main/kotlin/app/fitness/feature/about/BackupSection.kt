@@ -19,24 +19,32 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.fitness.core.data.AutoBackup
+import app.fitness.core.data.AutoBackupStatus
 import app.fitness.core.data.BackupRepository
 import app.fitness.core.model.Backup
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.long
+import app.fitness.core.ui.short
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import app.fitness.core.ui.R as UiR
 
 @Composable
-internal fun BackupSection(backups: BackupRepository) {
-    val model = viewModel { BackupViewModel(backups) }
+internal fun BackupSection(backups: BackupRepository, auto: AutoBackup) {
+    val model = viewModel { BackupViewModel(backups, auto) }
+    val automatic by model.automatic.collectAsStateWithLifecycle()
     val state by model.state.collectAsStateWithLifecycle()
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { if (it != null) model.save(it) }
+    val keep = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { if (it != null) model.turnOn(it) }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { if (it != null) model.open(it) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.backup_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.backup_text))
+        automatic?.let { Automatic(it, { keep.launch("${Backup.APP}-backup.json") }, model::turnOff) }
         val result = when (state) {
             BackupState.Saved -> R.string.backup_saved
             BackupState.NotSaved -> R.string.backup_not_saved
@@ -45,6 +53,7 @@ internal fun BackupSection(backups: BackupRepository) {
             BackupState.NotABackup -> R.string.backup_other_file
             BackupState.TooNew -> R.string.backup_too_new
             BackupState.Unreadable -> R.string.backup_unreadable
+            BackupState.NoAutomatic -> R.string.backup_no_automatic
             BackupState.Idle, is BackupState.Asking -> null
         }
         if (result != null) Text(stringResource(result), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
@@ -53,6 +62,24 @@ internal fun BackupSection(backups: BackupRepository) {
         QuietButton(stringResource(R.string.backup_load), { open.launch(arrayOf("*/*")) }, Modifier.fillMaxWidth())
     }
     (state as? BackupState.Asking)?.let { LoadSheet(it.backup, model::load, model::cancel) }
+}
+
+@Composable
+private fun Automatic(status: AutoBackupStatus, onChoose: () -> Unit, onTurnOff: () -> Unit) {
+    if (status.file == null) {
+        Text(stringResource(R.string.backup_automatic_text))
+        MainButton(stringResource(R.string.backup_automatic_on), onChoose, Modifier.fillMaxWidth())
+        return
+    }
+    Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
+        Text(stringResource(if (status.failed) R.string.backup_automatic_failed else R.string.backup_automatic_is_on), style = MaterialTheme.typography.titleMedium)
+        status.savedAt?.let {
+            val time = Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())
+            Text(stringResource(R.string.backup_automatic_last, time.toLocalDate().long, time.toLocalTime().short))
+        }
+    }
+    if (status.failed) MainButton(stringResource(R.string.backup_automatic_again), onChoose, Modifier.fillMaxWidth())
+    QuietButton(stringResource(R.string.backup_automatic_off), onTurnOff, Modifier.fillMaxWidth())
 }
 
 @Composable
