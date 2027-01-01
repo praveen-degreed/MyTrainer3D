@@ -26,7 +26,7 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 3. Workout screen, timers and history. **Done 1 January 2027.** Supersets, set types and a hint to lift more are not in it.
 4. Today and progress. **Done 1 January 2027.** The row of weeks counts weeks with 3 or more workout days, so rest days never break it.
 5. Diet chart. **Done 1 January 2027.** 74 dishes and 4 charts in `food.json`. Off until the user picks a chart. Ticks are kept in the diary, with no streaks or totals.
-6. Backup. **Done 1 January 2027.** One file with everything except the workout that is going on. The user picks the place in Android's own file screen, such as Google Drive, so the app needs no login. Loading replaces what is on the phone. (Done early: in-app update, settings, credits and the landing page.)
+6. Backup. **Done 1 January 2027.** One file with everything except the workout that is going on. The user picks the place in Android's own file screen, such as Google Drive, so the app needs no login. Loading replaces what is on the phone. Since 0.7.0 the app can also save by itself: the user chooses the file once, and `AutoBackup` writes to it after each change. Drive does not let an app use a whole folder, so it is one file. (Done early: in-app update, settings, credits and the landing page.)
 
 ## Later
 - Publish on Google Play. The app, listing and privacy policy are ready since 1 January 2027. The account, the closed test and the forms are for the owner: `docs/play/README.md`.

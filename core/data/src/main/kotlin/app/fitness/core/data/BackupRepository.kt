@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.Uri
 import app.fitness.core.model.Backup
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -30,18 +32,22 @@ class BackupRepository(
 ) {
     private val files = context.applicationContext.contentResolver
 
+    /** Everything of the user as it is now, and again after each change. */
+    internal val content: Flow<Backup> = combine(
+        combine(plans.plan, meals.plan, diary.diary, workouts.history) { plan, meals, diary, history ->
+            Backup(Backup.APP, Backup.VERSION, LocalDate.now().toEpochDay(), plan, meals, diary, history)
+        },
+        preferences.savedExercises, preferences.body, preferences.trackers,
+    ) { backup, saved, body, trackers -> backup.copy(savedExercises = saved, body = body, trackers = trackers) }
+
     /** False when the file could not be written. */
-    suspend fun write(file: Uri): Boolean {
-        val backup = Backup(
-            Backup.APP, Backup.VERSION, LocalDate.now().toEpochDay(), plans.plan.first(), meals.plan.first(), diary.diary.first(), workouts.history.first(),
-            preferences.savedExercises.first(), preferences.body.first(), preferences.trackers.first(),
-        )
-        return withFile(false) {
-            // "wt" also cuts off what is left of a longer file.
-            val output = files.openOutputStream(file, "wt") ?: throw IOException("No file")
-            output.use { it.write(encodeBackup(backup).encodeToByteArray()) }
-            true
-        }
+    suspend fun write(file: Uri): Boolean = write(file, content.first())
+
+    internal suspend fun write(file: Uri, backup: Backup): Boolean = withFile(false) {
+        // "wt" also cuts off what is left of a longer file.
+        val output = files.openOutputStream(file, "wt") ?: throw IOException("No file")
+        output.use { it.write(encodeBackup(backup).encodeToByteArray()) }
+        true
     }
 
     /** Only looks at the file. Nothing changes before [restore]. */

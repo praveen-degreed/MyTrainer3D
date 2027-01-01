@@ -40,7 +40,7 @@ SOUTH INDIAN MEALS (OPTIONAL)
 PRIVATE AND OFFLINE
 • Everything is inside the app, so it works in a gym with no signal
 • No login, no ads and no tracking
-• Save a backup to a file whenever you want
+• Save a backup to a file you choose, such as in your Google Drive, by hand or automatically
 
 PLEASE READ
 MyTrainer3D gives general fitness information. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition. The workout plans and sample meals have not been checked by a trainer or dietitian. Talk to a doctor or another health professional before you start, above all if you have an injury or a health condition, or are pregnant. Stop if something hurts.

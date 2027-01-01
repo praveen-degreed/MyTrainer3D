@@ -142,7 +142,7 @@ fun AppNavigation(app: FitnessApp) {
             }
             composable("$EXERCISES/{id}/add", id) { entry -> AddToPlanRoute(entry.arguments!!.getString("id")!!, app.plans, app.exercises, back) }
             composable(ABOUT) { AboutRoute(back) }
-            composable(SETTINGS) { SettingsRoute(app.backups, back, { open(ABOUT) }, version = { app.updates.Version() }) }
+            composable(SETTINGS) { SettingsRoute(app.backups, app.autoBackup, back, { open(ABOUT) }, version = { app.updates.Version() }) }
         }
         if (Tab.entries.any { it.route == route }) {
             // Today has its own button for it.

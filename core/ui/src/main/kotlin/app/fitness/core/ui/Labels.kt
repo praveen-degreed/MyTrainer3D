@@ -10,6 +10,7 @@ import app.fitness.core.model.PlannedExercise
 import app.fitness.core.model.Workout
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -17,12 +18,14 @@ import java.util.Locale
 // The app is in English only, whatever the phone uses.
 private val Language = Locale.ENGLISH
 private val ShortDate = DateTimeFormatter.ofPattern("d MMM", Language)
+private val ShortTime = DateTimeFormatter.ofPattern("HH:mm", Language)
 private val LongDate = DateTimeFormatter.ofPattern("EEEE d MMM", Language)
 
 val DayOfWeek.fullName: String get() = getDisplayName(TextStyle.FULL, Language)
 val DayOfWeek.shortName: String get() = getDisplayName(TextStyle.SHORT, Language)
 val LocalDate.short: String get() = format(ShortDate)
 val LocalDate.long: String get() = format(LongDate)
+val LocalTime.short: String get() = format(ShortTime)
 
 val Goal.range get() = if (min == max) "$min" else "$min–$max"
 

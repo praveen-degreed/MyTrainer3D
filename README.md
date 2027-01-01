@@ -46,7 +46,8 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 - Swap any meal, mix in other food, type your own, or copy a day. Portions are in idli, cups and pieces. No calorie counting.
 
 **Backup**
-- Save everything to one file, for example in your Google Drive, and load it on a new phone. No login in the app.
+- Automatic: choose a file in your Google Drive once, and the app saves to it after every change. No login in the app.
+- Or save a file yourself when you want. Load either one on a new phone.
 
 **Updates**
 - When online, the app checks GitHub for a new version once a day. You decide whether to install it.
@@ -65,7 +66,7 @@ Later versions come inside the app. Version 0.1.0 cannot update itself: install 
 
 ## Privacy
 
-Your plan, meals, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account. Read the [privacy policy](https://praveen-degreed.github.io/MyTrainer3D/privacy.html).
+Your plan, meals, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. If you turn on automatic backup, your data is also in the file that you chose. Android's own backup may save a copy of your data to your Google account. Read the [privacy policy](https://praveen-degreed.github.io/MyTrainer3D/privacy.html).
 
 ## Build it
 
