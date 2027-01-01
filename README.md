@@ -1,19 +1,92 @@
 # MyTrainer3D
 
-A free, offline Android fitness app: 684 exercises in 3D. No login, ads or tracking.
+A free Android fitness app with 684 exercises in 3D and a weekly workout planner. It works with no internet. No login, no ads, no tracking.
 
-**[Website and download](https://praveen-degreed.github.io/MyTrainer3D/)**
+**[Website](https://praveen-degreed.github.io/MyTrainer3D/)** · **[Download for Android](https://github.com/praveen-degreed/MyTrainer3D/releases/latest)**
 
-Plan: [docs/PLAN.md](docs/PLAN.md). Rules for the code: [CLAUDE.md](CLAUDE.md).
+| Exercise in 3D | Wrong form | Weekly plan | One day |
+|---|---|---|---|
+| ![Barbell squat in 3D](docs/site/screen-squat.webp) | ![Squat with the knees falling inward, marked in red](docs/site/screen-wrong.webp) | ![A week of workouts](docs/site/screen-plan.webp) | ![One workout with sets and reps](docs/site/screen-day.webp) |
 
-Build with JDK 17 and Android SDK 37: `./gradlew assembleFullDebug`. The full app has all 3D files inside and needs no internet. `assembleSmallDebug` makes a small app that downloads them once.
+## What it does
+
+**Exercises**
+- 684 exercises in 3D, each on a male and a female body. Turn, zoom, pause or slow them down.
+- Common mistakes for every exercise, with the problem marked in red.
+- The muscles worked, and steps for almost all of them (673).
+- Search, or browse by muscle, equipment, level or movement. Save the ones you like.
+
+**Weekly planner**
+- 12 ready-made plans: 4 beginner, 6 intermediate, 2 advanced.
+- Add, swap, move and copy workouts, and set rest days.
+- Swap an exercise for a similar, easier or harder one.
+- Change one week, or that week and all future weeks.
+- Save a week as your own template.
+
+**Updates**
+- When online, the app checks GitHub for a new version once a day. You decide whether to install it.
+
+**Planned:** workout screen with timers and history, daily progress, a South Indian diet chart, and backup. See [docs/PLAN.md](docs/PLAN.md).
+
+## Install
+
+You need Android 12 or newer. The download is about 170 MB, because all the 3D files are inside.
+
+1. On your phone, open the [latest release](https://github.com/praveen-degreed/MyTrainer3D/releases/latest) and tap the `.apk` file.
+2. If Android asks, allow your browser to install apps.
+3. Tap **Install**.
+
+Later versions come inside the app. Version 0.1.0 cannot update itself: install the latest version over it once. Your saved exercises stay.
+
+## Privacy
+
+Your plan and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
+
+## Build it
+
+You need JDK 17 and Android SDK 37.
+
+```bash
+git clone https://github.com/praveen-degreed/MyTrainer3D.git
+cd MyTrainer3D
+./gradlew assembleFullDebug
+```
+
+| Command | What it does |
+|---|---|
+| `./gradlew assembleFullDebug` | The main app, with all 3D files inside |
+| `./gradlew assembleSmallDebug` | A small app that downloads the 3D files once |
+| `./gradlew test lint` | Tests and code checks |
+
+Built with Kotlin and Jetpack Compose.
+
+| Folder | What is in it |
+|---|---|
+| `app` | Start-up and navigation |
+| `core` | Data, rules, shared design, 3D and downloads |
+| `feature` | The screens, one module for each area |
+| `third_party` | The 3D player and the licence texts |
+| `3d` | The 3D files, as zip packs |
+| `tools` | Scripts that make the exercise list and the 3D packs |
+| `docs` | The website, the plan and the research |
+
+Rules for the code are in [CLAUDE.md](CLAUDE.md).
 
 ## Credits
-- 3D player, movements and body models: [talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises) by Mustafa Cihat Aykaş, MIT.
-- Gym machines: [gym3d](https://github.com/devteamdrew/gym3d) by devteamdrew, MIT.
-- Exercise levels, equipment and steps: © [MoveKit](https://movekit.com), CC BY 4.0, changed.
-- Fonts: Barlow, SIL Open Font License.
 
-Full details: [NOTICE.md](NOTICE.md). MyTrainer3D is independent. It is not made or endorsed by these projects, or by any other app with a similar name.
+| Part | By | Licence |
+|---|---|---|
+| 3D player, movements, bodies, muscles and mistakes | [Mustafa Cihat Aykaş](https://github.com/cihataykas/talktofit-3d-exercises) | MIT |
+| Gym machines | [devteamdrew](https://github.com/devteamdrew/gym3d) | MIT |
+| Levels, equipment, movement types and steps | © [MoveKit](https://movekit.com), changed | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Barlow fonts | [The Barlow Project Authors](https://github.com/jpt/barlow) | SIL OFL 1.1 |
 
-The app gives general exercise information, not medical advice.
+All credits and software libraries: [NOTICE.md](NOTICE.md).
+
+MyTrainer3D is independent. It is not made, approved or sponsored by these projects, or by any other app with a similar name.
+
+No licence has been chosen yet for this project's own code.
+
+## Train safely
+
+The app gives general exercise information, not medical advice. No trainer has reviewed the ready-made plans. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.

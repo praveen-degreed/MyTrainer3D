@@ -28,7 +28,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and fo
 | `:core:player3d` | The only module that touches the 3D player. |
 | `:core:download` | The one-time 3D download and the app update (`AppUpdates`). The only module that uses the network. It keeps the 3D files. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates) `about` (settings, credits and licences) and `update` (the update card) now; `today`, `workout`, `diet`, `progress` later. |
+| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates), `about` (settings, credits and licences) and `update` (the update card) now; `today`, `workout`, `diet`, `progress` later. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 
