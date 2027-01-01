@@ -13,8 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -33,7 +35,9 @@ import app.fitness.feature.plan.DayRoute
 import app.fitness.feature.plan.PlanRoute
 import app.fitness.feature.plan.TemplateRoute
 import app.fitness.feature.plan.TemplatesRoute
+import app.fitness.feature.progress.ProgressRoute
 import app.fitness.feature.setup.SetupRoute
+import app.fitness.feature.today.TodayRoute
 import app.fitness.feature.update.UpdateCard
 import app.fitness.feature.update.VersionInfo
 import app.fitness.feature.workout.FinishedRoute
@@ -44,6 +48,8 @@ import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
 private const val SETUP = "setup"
+private const val TODAY = "today"
+private const val PROGRESS = "progress"
 private const val PLAN = "plan"
 private const val TEMPLATES = "templates"
 private const val EXERCISES = "exercises"
@@ -53,17 +59,23 @@ private const val SETTINGS = "settings"
 private const val ABOUT = "about"
 
 private enum class Tab(val route: String, @param:StringRes val title: Int, @param:DrawableRes val icon: Int) {
+    Today(TODAY, UiR.string.today, UiR.drawable.ic_today),
     Plan(PLAN, R.string.tab_plan, UiR.drawable.ic_plan),
     Exercises(EXERCISES, R.string.tab_exercises, UiR.drawable.ic_exercises),
+    Progress(PROGRESS, R.string.tab_progress, UiR.drawable.ic_progress),
 }
 
 @Composable
 fun AppNavigation(app: FitnessApp) {
     val controller = rememberNavController()
-    val start = remember { if (app.files.state.value is DownloadState.Ready) PLAN else SETUP }
+    val start = remember { if (app.files.state.value is DownloadState.Ready) TODAY else SETUP }
     val open = { route: String -> controller.navigate(route) { launchSingleTop = true } }
     val back: () -> Unit = { controller.popBackStack() }
     val openSetup = { open(SETUP) }
+    val openDay = { date: LocalDate -> open("$PLAN/${date.toEpochDay()}") }
+    val openFinished = { start: Long -> open("$HISTORY/$start") }
+    /** From a place where "Add to plan" makes no sense. */
+    val openWhileBusy = { exercise: String -> open("$EXERCISES/$exercise?planning=true") }
     val id = listOf(navArgument("id") { type = NavType.StringType })
     val route = controller.currentBackStackEntryAsState().value?.destination?.route
     Column {
@@ -72,37 +84,41 @@ fun AppNavigation(app: FitnessApp) {
                 SetupRoute(app.files, onDone = {
                     // At the first start there is nothing to go back to.
                     if (controller.previousBackStackEntry != null) back()
-                    else controller.navigate(PLAN) { popUpTo(SETUP) { inclusive = true } }
+                    else controller.navigate(TODAY) { popUpTo(SETUP) { inclusive = true } }
                 })
             }
-            composable(PLAN) {
-                PlanRoute(
-                    app.plans, app.workouts, { open("$PLAN/${it.toEpochDay()}") }, { open(TEMPLATES) }, { open(SETTINGS) },
-                    onWorkout = { open(WORKOUT) }, onFinished = { open("$HISTORY/$it") }, onHistory = { open(HISTORY) }, notice = { UpdateCard(app.updates) },
+            composable(TODAY) {
+                TodayRoute(
+                    app.plans, app.workouts, app.diary, app.exercises, app.preferences, app.files, openDay, openFinished, openWhileBusy,
+                    onWorkout = { open(WORKOUT) }, onTemplates = { open(TEMPLATES) }, onSettings = { open(SETTINGS) }, notice = { UpdateCard(app.updates) },
                 )
+            }
+            composable(PROGRESS) { ProgressRoute(app.workouts, app.diary, app.exercises) { open(HISTORY) } }
+            composable(PLAN) {
+                PlanRoute(app.plans, app.workouts, openDay, openFinished, { open(TEMPLATES) }, { open(SETTINGS) })
             }
             composable("$PLAN/{day}", listOf(navArgument("day") { type = NavType.LongType })) { entry ->
                 DayRoute(
-                    LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.plans, app.workouts, app.exercises, { open("$EXERCISES/$it?planning=true") },
-                    onWorkout = { controller.navigate(WORKOUT) { popUpTo(PLAN) } }, back,
+                    LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.plans, app.workouts, app.exercises, openWhileBusy,
+                    onWorkout = { controller.navigate(WORKOUT) { popUpTo("$PLAN/{day}") { inclusive = true } } }, back,
                 )
             }
             composable(WORKOUT) {
                 WorkoutRoute(
-                    app.workouts, app.exercises, app.preferences, app.files, { open("$EXERCISES/$it?planning=true") },
+                    app.workouts, app.exercises, app.preferences, app.files, openWhileBusy,
                     onFinished = { controller.navigate("$HISTORY/$it?done=true") { popUpTo(WORKOUT) { inclusive = true } } }, back,
                 )
             }
-            composable(HISTORY) { HistoryRoute(app.workouts, { open("$HISTORY/$it") }, back) }
+            composable(HISTORY) { HistoryRoute(app.workouts, openFinished, back) }
             composable("$HISTORY/{start}?done={done}", listOf(navArgument("start") { type = NavType.LongType }, navArgument("done") { type = NavType.BoolType; defaultValue = false })) { entry ->
                 val arguments = entry.arguments!!
-                FinishedRoute(arguments.getLong("start"), arguments.getBoolean("done"), app.workouts, app.exercises, { open("$EXERCISES/$it?planning=true") }, back)
+                FinishedRoute(arguments.getLong("start"), arguments.getBoolean("done"), app.workouts, app.exercises, openWhileBusy, back)
             }
             composable(TEMPLATES) { TemplatesRoute(app.plans, app.exercises, { open("$TEMPLATES/$it") }, back) }
             composable("$TEMPLATES/{id}", id) { entry ->
                 TemplateRoute(
-                    entry.arguments!!.getString("id")!!, app.plans, app.exercises, { open("$EXERCISES/$it?planning=true") },
-                    onUsed = { controller.popBackStack(PLAN, inclusive = false) }, back,
+                    entry.arguments!!.getString("id")!!, app.plans, app.exercises, openWhileBusy,
+                    onUsed = { controller.popBackStack(TEMPLATES, inclusive = true) }, back,
                 )
             }
             composable(EXERCISES) {
@@ -118,7 +134,8 @@ fun AppNavigation(app: FitnessApp) {
             composable(SETTINGS) { SettingsRoute(back, { open(ABOUT) }, version = { VersionInfo(app.updates) }) }
         }
         if (Tab.entries.any { it.route == route }) {
-            ResumeBar(app.workouts) { open(WORKOUT) }
+            // Today has its own button for it.
+            if (route != TODAY) ResumeBar(app.workouts) { open(WORKOUT) }
             Tabs(route, controller)
         }
     }
@@ -136,7 +153,8 @@ private fun Tabs(route: String?, controller: NavController) = NavigationBar(cont
             }
         },
         icon = { Icon(painterResource(tab.icon), null) },
-        label = { Text(stringResource(tab.title)) },
+        // Four names must fit next to each other, so they grow less than other text.
+        label = { Text(stringResource(tab.title), fontSize = 12.sp * (1.3f / LocalDensity.current.fontScale).coerceAtMost(1f), softWrap = false) },
         colors = NavigationBarItemDefaults.colors(
             selectedIconColor = MaterialTheme.colorScheme.onSecondary, indicatorColor = MaterialTheme.colorScheme.secondary,
             selectedTextColor = MaterialTheme.colorScheme.onSurface,

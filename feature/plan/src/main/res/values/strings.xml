@@ -10,18 +10,10 @@
     <string name="week_range">%1$s to %2$s</string>
     <string name="week_previous">Earlier week</string>
     <string name="week_later">Later week</string>
-    <string name="rest">Rest</string>
-    <string name="workout">Workout</string>
     <string name="rest_hint">Tap to add a workout</string>
-    <string name="start_workout">Start workout</string>
     <string name="start_now">Do this workout now</string>
-    <string name="past_workouts">Past workouts</string>
-    <string name="today">Today</string>
     <string name="changed">Changed this week only</string>
     <plurals name="exercises"><item quantity="one">%1$d exercise</item><item quantity="other">%1$d exercises</item></plurals>
-    <plurals name="sets"><item quantity="one">%1$d set</item><item quantity="other">%1$d sets</item></plurals>
-    <string name="cardio_minutes">%1$d min cardio</string>
-    <string name="about_minutes">about %1$d min</string>
 
     <string name="save_template">Save this week as my template</string>
     <string name="save_template_text">You can use this week again later.</string>
@@ -37,7 +29,6 @@
     <string name="move_up">Move %1$s up</string>
     <string name="move">Move</string>
     <string name="copy">Copy</string>
-    <string name="rest_day">Rest day</string>
     <string name="leave_title">Leave without saving?</string>
     <string name="leave_text">Your changes to this day will be lost.</string>
     <string name="leave">Leave</string>
@@ -87,7 +78,6 @@
     <string name="template_delete">Delete my template</string>
     <string name="template_delete_title">Delete %1$s?</string>
     <string name="template_delete_text">Your plan stays as it is.</string>
-    <string name="delete">Delete</string>
 
     <string name="add_title">Add to which day?</string>
     <string name="add_already">%1$s · already there</string>

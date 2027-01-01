@@ -1,9 +1,13 @@
 package app.fitness.core.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import app.fitness.core.model.DoneSet
+import app.fitness.core.model.FinishedWorkout
 import app.fitness.core.model.Goal
+import app.fitness.core.model.PlannedExercise
+import app.fitness.core.model.Workout
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -43,5 +47,25 @@ val Double.kg: String get() = if (this % 1.0 == 0.0) toLong().toString() else to
 @Composable
 fun DoneSet.text(unit: Goal.Unit): String {
     val kg = weight?.let { it.kg + " kg × " }
-    return if (kg == null && unit == Goal.Unit.Reps) stringResource(R.string.reps, amount) else kg.orEmpty() + amount + unit.short
+    return if (kg == null && unit == Goal.Unit.Reps) stringResource(R.string.reps_done, amount) else kg.orEmpty() + amount + unit.short
 }
+
+@Composable
+fun Workout.title() = name.ifBlank { stringResource(if (isRest) R.string.rest else R.string.workout) }
+
+/** Such as "15 sets + 20 min cardio · about 40 min". */
+@Composable
+fun Workout.amount(): String {
+    val work = listOfNotNull(
+        if (sets > 0) pluralStringResource(R.plurals.sets, sets, sets) else null,
+        if (cardioMinutes > 0) stringResource(R.string.cardio_minutes, cardioMinutes) else null,
+    ).joinToString(" + ")
+    return "$work · " + stringResource(R.string.about_minutes, minutes)
+}
+
+/** Such as "3 × 8–12" or "20 min". */
+@Composable
+fun PlannedExercise.target() = (if (isCardio && sets == 1) "" else "$sets × ") + goal.text()
+
+@Composable
+fun FinishedWorkout.title() = name.ifBlank { stringResource(R.string.workout) }

@@ -38,8 +38,12 @@ import app.fitness.core.ui.Pill
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.TitleBar
+import app.fitness.core.ui.amount
 import app.fitness.core.ui.shortName
+import app.fitness.core.ui.target
+import app.fitness.core.ui.title
 import java.time.DayOfWeek
+import app.fitness.core.ui.R as UiR
 
 /** Which templates to show. */
 private enum class Show(val level: Level? = null) { All, Beginner(Level.Beginner), Intermediate(Level.Intermediate), Advanced(Level.Advanced), Home }
@@ -139,7 +143,7 @@ private fun TemplateScreen(
         QuietButton(stringResource(R.string.not_now), { using = false }, Modifier.fillMaxWidth())
     }
     if (deleting) Sheet(stringResource(R.string.template_delete_title, template.name), stringResource(R.string.template_delete_text), { deleting = false }) {
-        MainButton(stringResource(R.string.delete), onDelete, Modifier.fillMaxWidth())
+        MainButton(stringResource(UiR.string.delete), onDelete, Modifier.fillMaxWidth())
         QuietButton(stringResource(R.string.not_now), { deleting = false }, Modifier.fillMaxWidth())
     }
 }

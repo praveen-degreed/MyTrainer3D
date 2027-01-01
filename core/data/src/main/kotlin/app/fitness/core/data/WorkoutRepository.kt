@@ -11,12 +11,8 @@ import java.io.File
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 /** The workout that is going on and the finished ones. Create it only once. */
@@ -26,31 +22,21 @@ class WorkoutRepository internal constructor(sessionFile: File, historyFile: Fil
     @Serializable
     internal data class Running(val session: Session? = null)
 
-    private val store = jsonStore(sessionFile, Running.serializer(), Running())
+    private val running = LiveFile(sessionFile, Running.serializer(), Running(), scope)
     private val finished = jsonStore(historyFile, History.serializer(), History())
 
-    /** Null until the file is read. It changes at once, so typing never waits for the disk. The file follows. */
-    private val running = MutableStateFlow<Running?>(null)
-
     /** Null when no workout is going on. */
-    val session: Flow<Session?> = running.filterNotNull().map { it.session }
+    val session: Flow<Session?> = running.value.map { it.session }
     val history: Flow<History> = finished.data
-
-    init {
-        scope.launch {
-            running.value = store.data.first()
-            running.filterNotNull().collect { now -> store.updateData { now } }
-        }
-    }
 
     /** Does nothing when a workout is already going on. */
     suspend fun start(workout: Workout) {
-        running.filterNotNull().first()
+        running.value.first()
         val session = workout.begin(history.first(), LocalDate.now(), System.currentTimeMillis())
-        running.update { if (it?.session == null) Running(session) else it }
+        running.update { if (it.session == null) Running(session) else it }
     }
 
-    fun change(change: (Session) -> Session) = running.update { now -> now?.copy(session = now.session?.let(change)) }
+    fun change(change: (Session) -> Session) = running.update { now -> Running(now.session?.let(change)) }
 
     /** Saves the done sets and ends the workout. Null when nothing was done: then it goes on. */
     suspend fun finish(): FinishedWorkout? {

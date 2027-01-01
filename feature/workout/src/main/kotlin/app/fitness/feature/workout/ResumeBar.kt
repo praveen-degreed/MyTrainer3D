@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.fitness.core.data.WorkoutRepository
+import app.fitness.core.ui.R as UiR
 
 /** Leads back to the workout that is going on. Nothing when there is none. */
 @Composable
@@ -27,7 +28,7 @@ fun ResumeBar(workouts: WorkoutRepository, onContinue: () -> Unit) {
         Modifier.fillMaxWidth().background(colors.secondary).clickable(onClick = onContinue).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.resume, name.ifBlank { stringResource(R.string.workout) }), Modifier.weight(1f), colors.onSecondary)
+        Text(stringResource(R.string.resume, name.ifBlank { stringResource(UiR.string.workout) }), Modifier.weight(1f), colors.onSecondary)
         Text(stringResource(R.string.resume_continue), Modifier.padding(start = 12.dp), colors.onSecondary, style = MaterialTheme.typography.labelLarge)
     }
 }

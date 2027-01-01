@@ -44,6 +44,7 @@ import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.long
 import app.fitness.core.ui.text
+import app.fitness.core.ui.title
 import java.util.Locale
 import kotlinx.coroutines.launch
 import app.fitness.core.ui.R as UiR
@@ -52,7 +53,7 @@ import app.fitness.core.ui.R as UiR
 fun HistoryRoute(workouts: WorkoutRepository, onWorkout: (Long) -> Unit, onBack: () -> Unit) {
     val history by workouts.history.collectAsStateWithLifecycle(null)
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        TitleBar(stringResource(R.string.history), onBack)
+        TitleBar(stringResource(UiR.string.past_workouts), onBack)
         val done = history?.workouts?.asReversed() ?: return@Column
         if (done.isEmpty()) Text(stringResource(R.string.history_empty), Modifier.padding(20.dp))
         LazyColumn(Modifier.fillMaxWidth().navigationBarsPadding(), contentPadding = PaddingValues(20.dp, 8.dp)) {
@@ -101,7 +102,7 @@ private fun FinishedScreen(
         if (!justDone) QuietButton(stringResource(R.string.delete_workout), { deleting = true }, Modifier.fillMaxWidth().padding(top = 20.dp))
     }
     if (deleting) Sheet(stringResource(R.string.delete_title), stringResource(R.string.delete_text), { deleting = false }) {
-        MainButton(stringResource(R.string.delete), onDelete, Modifier.fillMaxWidth())
+        MainButton(stringResource(UiR.string.delete), onDelete, Modifier.fillMaxWidth())
         QuietButton(stringResource(R.string.keep), { deleting = false }, Modifier.fillMaxWidth())
     }
 }
@@ -116,12 +117,9 @@ private fun Fact(label: Int, value: String) = Column {
 }
 
 @Composable
-private fun FinishedWorkout.title() = name.ifBlank { stringResource(R.string.workout) }
-
-@Composable
 private fun FinishedWorkout.time() = stringResource(R.string.min, ((seconds + 30) / 60).coerceAtLeast(1).toInt())
 
 @Composable
 private fun FinishedWorkout.amount() = listOfNotNull(
-    if (sets > 0) pluralStringResource(R.plurals.sets, sets, sets) else null, time(),
+    if (sets > 0) pluralStringResource(UiR.plurals.sets, sets, sets) else null, time(),
 ).joinToString(" · ")

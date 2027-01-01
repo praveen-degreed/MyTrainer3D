@@ -107,7 +107,7 @@ internal fun ExerciseScreen(
 private fun TopBar(saved: Boolean, onBack: () -> Unit, onSave: () -> Unit) = Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), Arrangement.SpaceBetween) {
     IconAction(UiR.drawable.ic_back, stringResource(UiR.string.back), onBack)
     IconAction(
-        if (saved) UiR.drawable.ic_heart_filled else UiR.drawable.ic_heart, stringResource(if (saved) R.string.unsave else R.string.save), onSave,
+        if (saved) UiR.drawable.ic_heart_filled else UiR.drawable.ic_heart, stringResource(if (saved) R.string.unsave else R.string.save_exercise), onSave,
         tint = if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
     )
 }

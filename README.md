@@ -29,10 +29,14 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 - Swap an exercise for today, or check its form in 3D.
 - See past workouts and new best weights. An unfinished workout is kept when you close the app.
 
+**Today and progress**
+- The workout of the day, your week, and a daily tracker: body weight, active minutes and a note. Water and sleep if you want them.
+- Weeks in a row with 3 or more workouts, a calendar, sets for each muscle group, best weights and body weight over time.
+
 **Updates**
 - When online, the app checks GitHub for a new version once a day. You decide whether to install it.
 
-**Planned:** daily progress, a South Indian diet chart, and backup. See [docs/PLAN.md](docs/PLAN.md).
+**Planned:** a South Indian diet chart, and backup. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Install
 
@@ -46,7 +50,7 @@ Later versions come inside the app. Version 0.1.0 cannot update itself: install 
 
 ## Privacy
 
-Your plan, workouts and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
+Your plan, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
 
 ## Build it
 

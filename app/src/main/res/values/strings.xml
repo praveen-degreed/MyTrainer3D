@@ -2,4 +2,5 @@
     <string name="app_name">MyTrainer3D</string>
     <string name="tab_plan">Plan</string>
     <string name="tab_exercises">Exercises</string>
+    <string name="tab_progress">Progress</string>
 </resources>

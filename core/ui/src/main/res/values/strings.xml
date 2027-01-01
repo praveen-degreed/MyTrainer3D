@@ -16,6 +16,16 @@
     <string name="harder">Harder</string>
     <string name="each_side">each side</string>
     <string name="done">Done</string>
-    <string name="reps">%1$d reps</string>
+    <string name="reps_done">%1$d reps</string>
     <string name="last_time">Last time</string>
+    <string name="rest">Rest</string>
+    <string name="workout">Workout</string>
+    <string name="today">Today</string>
+    <plurals name="sets"><item quantity="one">%1$d set</item><item quantity="other">%1$d sets</item></plurals>
+    <string name="cardio_minutes">%1$d min cardio</string>
+    <string name="about_minutes">about %1$d min</string>
+    <string name="past_workouts">Past workouts</string>
+    <string name="kg">kg</string>
+    <string name="rest_day">Rest day</string>
+    <string name="delete">Delete</string>
 </resources>

@@ -38,8 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -53,14 +51,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.Preferences
 import app.fitness.core.data.WorkoutRepository
-import app.fitness.core.download.DownloadState
 import app.fitness.core.download.Exercise3dFiles
 import app.fitness.core.model.Difficulty
 import app.fitness.core.model.Goal
 import app.fitness.core.model.difficulties
-import app.fitness.core.player3d.ExerciseStage
+import app.fitness.core.player3d.ExerciseScene
 import app.fitness.core.ui.ExercisePicker
-import app.fitness.core.ui.ExercisePicture
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
@@ -142,12 +138,12 @@ private fun WorkoutScreen(
     val typing = WindowInsets.isImeVisible
     Column(Modifier.fillMaxSize().imePadding()) {
         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).statusBarsPadding()) {
-            TitleBar(session.name.ifBlank { stringResource(R.string.workout) }, onClose, backLabel = stringResource(R.string.session_back)) {
+            TitleBar(session.name.ifBlank { stringResource(UiR.string.workout) }, onClose, backLabel = stringResource(R.string.session_back)) {
                 Text(clock(seconds(session.startedAt)), style = MaterialTheme.typography.titleMedium)
                 TextButton(finish) { Text(stringResource(R.string.finish)) }
             }
             Places(state) { place -> model.change { it.goTo(place) } }
-            if (!typing) Stage(state, files)
+            if (!typing) ExerciseScene(state.exercise, files, state.body)
         }
         key(session.current) {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(10.dp)) {
@@ -191,15 +187,6 @@ private fun Places(state: WorkoutState, onPlace: (Int) -> Unit) = Row(Modifier.f
             Box(Modifier.fillMaxWidth().padding(horizontal = 2.dp).height(if (here) 10.dp else 5.dp).clip(CircleShape).background(color))
         }
     }
-}
-
-@Composable
-private fun Stage(state: WorkoutState, files: Exercise3dFiles) {
-    val download by files.state.collectAsStateWithLifecycle()
-    val height = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.28f).toDp() }.coerceAtMost(260.dp)
-    val size = Modifier.fillMaxWidth().height(height)
-    if (download is DownloadState.Ready) ExerciseStage(state.exercise, files.folder, state.body, size)
-    else ExercisePicture(state.exercise.id, size)
 }
 
 @Composable

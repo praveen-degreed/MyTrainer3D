@@ -1,11 +1,13 @@
 package app.fitness.core.data
 
 import android.content.Context
+import androidx.datastore.preferences.core.Preferences.Key
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.fitness.core.model.Body
+import app.fitness.core.model.Tracker
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -18,18 +20,25 @@ class Preferences(context: Context) {
     val savedExercises: Flow<Set<String>> = store.data.map { it[SAVED].orEmpty() }
     val body: Flow<Body> = store.data.map { values -> Body.entries.find { it.name == values[BODY] } ?: Body.Male }
 
-    suspend fun toggleSaved(id: String) {
-        store.edit {
-            val saved = it[SAVED].orEmpty()
-            it[SAVED] = if (id in saved) saved - id else saved + id
-        }
-    }
+    /** The extra trackers that the user wants to see. */
+    val trackers: Flow<Set<Tracker>> = store.data.map { values -> Tracker.entries.filterTo(mutableSetOf()) { it.name in values[TRACKERS].orEmpty() } }
+
+    suspend fun toggleSaved(id: String) = toggle(SAVED, id)
+    suspend fun toggle(tracker: Tracker) = toggle(TRACKERS, tracker.name)
 
     suspend fun setBody(body: Body) {
         store.edit { it[BODY] = body.name }
     }
 
+    private suspend fun toggle(key: Key<Set<String>>, value: String) {
+        store.edit {
+            val old = it[key].orEmpty()
+            it[key] = if (value in old) old - value else old + value
+        }
+    }
+
     private companion object {
+        val TRACKERS = stringSetPreferencesKey("trackers")
         val SAVED = stringSetPreferencesKey("savedExercises")
         val BODY = stringPreferencesKey("body")
     }
