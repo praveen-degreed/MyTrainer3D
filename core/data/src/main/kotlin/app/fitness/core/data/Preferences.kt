@@ -30,6 +30,14 @@ class Preferences(context: Context) {
         store.edit { it[BODY] = body.name }
     }
 
+    suspend fun replace(saved: Set<String>, body: Body, trackers: Set<Tracker>) {
+        store.edit {
+            it[SAVED] = saved
+            it[BODY] = body.name
+            it[TRACKERS] = trackers.map(Tracker::name).toSet()
+        }
+    }
+
     private suspend fun toggle(key: Key<Set<String>>, value: String) {
         store.edit {
             val old = it[key].orEmpty()

@@ -18,4 +18,21 @@
     <string name="credit_barlow_text">The Barlow Project Authors, github.com/jpt/barlow. SIL Open Font License 1.1.</string>
     <string name="credit_libraries">Software libraries</string>
     <string name="credit_libraries_text">AndroidX and Jetpack Compose by the Android Open Source Project, Kotlin by JetBrains, Coil by its contributors, Okio by Square, Guava and Accompanist by Google, and JSpecify. Apache License 2.0.</string>
+
+    <string name="backup_title">Backup</string>
+    <string name="backup_text">Your plan, meals, workouts and daily tracker are only on this phone. Save them to a file, for example in your Google Drive. Load that file on a new phone or after a new install. The file is not locked, so keep it in a private place.</string>
+    <string name="backup_save">Save a backup</string>
+    <string name="backup_load">Load a backup</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_not_saved">The backup was not saved. Try another place.</string>
+    <string name="backup_loaded">Backup loaded. Everything is back.</string>
+    <string name="backup_not_loaded">The backup was not fully loaded. Make some space on your phone and try again.</string>
+    <string name="backup_other_file">This file is not a MyTrainer3D backup, or it is damaged. Nothing was changed.</string>
+    <string name="backup_too_new">This backup is from a newer version of the app. Update the app first. Nothing was changed.</string>
+    <string name="backup_unreadable">This file could not be opened. Nothing was changed.</string>
+    <string name="backup_ask">Load the backup of %1$s %2$d?</string>
+    <string name="backup_ask_text">It replaces your plan, meals, workouts, daily tracker and saved exercises on this phone. To keep what you have now, save a backup of it first.</string>
+    <string name="backup_replace">Replace with this backup</string>
+    <plurals name="backup_workouts"><item quantity="one">%1$d finished workout</item><item quantity="other">%1$d finished workouts</item></plurals>
+    <plurals name="backup_days"><item quantity="one">%1$d tracked day</item><item quantity="other">%1$d tracked days</item></plurals>
 </resources>

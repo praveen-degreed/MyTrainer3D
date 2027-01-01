@@ -21,6 +21,9 @@ data class Point(val date: LocalDate, val value: Double)
 /** The day logs, by epoch day. */
 @Serializable
 data class Diary(private val days: Map<Long, DayLog> = emptyMap()) {
+    /** On how many days something was written. */
+    val size get() = days.size
+
     operator fun get(date: LocalDate) = days[date.toEpochDay()] ?: DayLog()
 
     fun change(date: LocalDate, change: (DayLog) -> DayLog): Diary {
