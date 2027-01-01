@@ -39,7 +39,4 @@ class ExerciseSectionsTest {
     }
 
     private fun List<Exercise>.by(by: GroupBy, saved: Set<String> = emptySet()) = sections(by, saved).map { it.key to it.exercises }
-
-    private fun exercise(id: String, name: String, muscle: String, level: Level?, equipment: String, movement: String? = null) =
-        Exercise(id, name, 1, 30, level, listOf(equipment), movement, listOf(Exercise.Muscle(muscle, 1f)), emptyList(), emptyList())
 }

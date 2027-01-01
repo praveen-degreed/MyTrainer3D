@@ -45,8 +45,8 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
     }
 
 @Composable
-fun IconAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.onSurface) =
-    IconButton(onClick, modifier) { Icon(painterResource(icon), label, tint = tint) }
+fun IconAction(@DrawableRes icon: Int, label: String, onClick: () -> Unit, modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.onSurface, enabled: Boolean = true) =
+    IconButton(onClick, modifier, enabled) { Icon(painterResource(icon), label, tint = tint) }
 
 /** One choice in a row of choices. */
 @Composable

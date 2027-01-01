@@ -1,0 +1,102 @@
+<resources>
+    <string name="plan_title">My plan</string>
+    <string name="templates">Templates</string>
+    <string name="plan_empty_title">Start with a ready-made plan</string>
+    <string name="plan_empty">Pick one, then change any day. Or tap a day below to build your own.</string>
+    <string name="plan_choose">Choose a plan</string>
+    <string name="week_this">This week</string>
+    <string name="week_next">Next week</string>
+    <string name="week_in">In %1$d weeks</string>
+    <string name="week_range">%1$s to %2$s</string>
+    <string name="week_previous">Earlier week</string>
+    <string name="week_later">Later week</string>
+    <string name="rest">Rest</string>
+    <string name="workout">Workout</string>
+    <string name="rest_hint">Tap to add a workout</string>
+    <string name="today">Today</string>
+    <string name="changed">Changed this week only</string>
+    <plurals name="exercises"><item quantity="one">%1$d exercise</item><item quantity="other">%1$d exercises</item></plurals>
+    <plurals name="sets"><item quantity="one">%1$d set</item><item quantity="other">%1$d sets</item></plurals>
+    <string name="cardio_minutes">%1$d min cardio</string>
+    <string name="about_minutes">about %1$d min</string>
+
+    <string name="save_template">Save this week as my template</string>
+    <string name="save_template_text">You can use this week again later.</string>
+    <string name="template_name">Template name</string>
+    <string name="template_default_name">My template</string>
+    <string name="template_saved">Saved under Templates</string>
+    <string name="save">Save</string>
+
+    <string name="day_close">Close without saving</string>
+    <string name="day_name">Workout name</string>
+    <string name="day_rest">Rest day. Add an exercise to train instead.</string>
+    <string name="add_exercise">Add exercise</string>
+    <string name="move_up">Move %1$s up</string>
+    <string name="move">Move</string>
+    <string name="copy">Copy</string>
+    <string name="rest_day">Rest day</string>
+    <string name="leave_title">Leave without saving?</string>
+    <string name="leave_text">Your changes to this day will be lost.</string>
+    <string name="leave">Leave</string>
+    <string name="keep_editing">Keep editing</string>
+
+    <string name="move_title">Move to which day?</string>
+    <string name="move_text">The two days swap places.</string>
+    <string name="copy_title">Copy to which day?</string>
+    <string name="copy_text">The workout on that day is replaced.</string>
+
+    <string name="scope_title">Change which weeks?</string>
+    <string name="scope_text">Earlier weeks stay as they were.</string>
+    <string name="scope_this">Only this week</string>
+    <string name="scope_that">Only that week</string>
+    <string name="scope_all">This and all future weeks</string>
+
+    <string name="item_sets">Sets</string>
+    <string name="item_reps">Reps</string>
+    <string name="item_seconds">Seconds</string>
+    <string name="item_minutes">Minutes</string>
+    <string name="item_rest">Rest (seconds)</string>
+    <string name="item_each_side">Each side</string>
+    <string name="item_form">Check the form in 3D</string>
+    <string name="item_swap">Swap for another exercise</string>
+    <string name="item_remove">Remove</string>
+    <string name="done">Done</string>
+
+    <string name="pick_title">Add exercises</string>
+    <string name="swap_title">Swap %1$s</string>
+    <string name="pick_hint">Tap a name to see it in 3D.</string>
+    <string name="pick_add">Add %1$s</string>
+    <string name="pick_remove">Take out %1$s</string>
+    <string name="pick_use">Use</string>
+    <string name="pick_swap">Use %1$s</string>
+    <string name="pick_none">Nothing matches. Try another word or level.</string>
+    <string name="all">All</string>
+    <string name="cardio">Cardio</string>
+    <string name="similar">Similar</string>
+    <string name="easier">Easier</string>
+    <string name="harder">Harder</string>
+
+    <string name="templates_title">Workout templates</string>
+    <string name="templates_mine">My templates</string>
+    <string name="home">Home</string>
+    <string name="gym">Gym</string>
+    <string name="yours">Yours</string>
+    <string name="with_cardio">With cardio</string>
+    <plurals name="days"><item quantity="one">%1$d day</item><item quantity="other">%1$d days</item></plurals>
+    <string name="templates_note">Levels are a guide. You can use any template and change everything in it. No trainer has checked these plans. If you have an injury or a health condition, ask a doctor first.</string>
+    <string name="template_use">Use this plan</string>
+    <string name="template_use_title">Use %1$s?</string>
+    <string name="template_use_text">It replaces your plan from the day you choose. You can change anything after.</string>
+    <string name="template_start_today">Start today</string>
+    <string name="template_start_next">Start next week</string>
+    <string name="not_now">Not now</string>
+    <string name="template_used">%1$s is now your plan</string>
+    <string name="template_delete">Delete my template</string>
+    <string name="template_delete_title">Delete %1$s?</string>
+    <string name="template_delete_text">Your plan stays as it is.</string>
+    <string name="delete">Delete</string>
+
+    <string name="add_title">Add to which day?</string>
+    <string name="add_already">%1$s · already there</string>
+    <string name="add_done">Added to your plan</string>
+</resources>

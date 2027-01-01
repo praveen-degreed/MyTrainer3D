@@ -1,0 +1,732 @@
+[
+ {
+  "id": "B1",
+  "name": "Full body",
+  "level": "Beginner",
+  "suits": "New or coming back to training, with 3 days a week.",
+  "days": [
+   {
+    "name": "Full Body A",
+    "exercises": [
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-chest-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-seated-cable-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "seated-leg-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-lateral-raise", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 2, "goal": {"min": 20, "max": 40, "unit": "Seconds"}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Full Body B",
+    "exercises": [
+     {"exercise": "dumbbell-goblet-squat", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "selectorized-overhead-press-machine", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-hip-thrust", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "standing-calf-raise-machine", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dead-bug", "sets": 2, "goal": {"min": 6, "max": 10, "eachSide": true}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Full Body C",
+    "exercises": [
+     {"exercise": "dumbbell-deadlift", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "chest-supported-dumbbell-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-leg-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-face-pulls", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 15, "max": 30, "unit": "Seconds", "eachSide": true}, "rest": 60}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "B2",
+  "name": "Home, no equipment",
+  "level": "Beginner",
+  "home": true,
+  "suits": "Training at home. Needs a towel and a solid closed door.",
+  "days": [
+   {
+    "name": "Home A",
+    "exercises": [
+     {"exercise": "bodyweight-squat", "sets": 3, "goal": {"min": 12, "max": 20}, "rest": 60},
+     {"exercise": "bodyweight-knee-push-ups", "sets": 3, "goal": {"min": 6, "max": 15}, "rest": 90},
+     {"exercise": "towel-doorframe-row", "sets": 3, "goal": {"min": 8, "max": 15}, "rest": 90},
+     {"exercise": "single-leg-glute-bridge", "sets": 3, "goal": {"min": 8, "max": 12, "eachSide": true}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 20, "max": 40, "unit": "Seconds"}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Home B",
+    "exercises": [
+     {"exercise": "bodyweight-reverse-lunge", "sets": 3, "goal": {"min": 8, "max": 12, "eachSide": true}, "rest": 60},
+     {"exercise": "towel-doorframe-row", "sets": 3, "goal": {"min": 8, "max": 15}, "rest": 90},
+     {"exercise": "pike-push-up", "sets": 2, "goal": {"min": 5, "max": 10}, "rest": 90},
+     {"exercise": "single-legged-romanian-deadlifts", "sets": 3, "goal": {"min": 8, "max": 12, "eachSide": true}, "rest": 60},
+     {"exercise": "prone-y-t-raises", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 60},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 15, "max": 30, "unit": "Seconds", "eachSide": true}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Home C",
+    "exercises": [
+     {"exercise": "squat-to-calf-raise", "sets": 4, "goal": {"min": 12, "max": 20}, "rest": 60},
+     {"exercise": "push-up", "sets": 3, "goal": {"min": 5, "max": 12}, "rest": 90},
+     {"exercise": "towel-doorframe-row", "sets": 3, "goal": {"min": 8, "max": 15}, "rest": 90},
+     {"exercise": "towel-slide-leg-curl", "sets": 3, "goal": {"min": 6, "max": 12}, "rest": 90},
+     {"exercise": "supermans", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dead-bug", "sets": 3, "goal": {"min": 6, "max": 10, "eachSide": true}, "rest": 60}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "B3",
+  "name": "Easy mixed plan",
+  "level": "Beginner",
+  "suits": "Beginners who like a 5-day gym routine. Machines and dumbbells, fewer sets.",
+  "days": [
+   {
+    "name": "Chest + Triceps + Core",
+    "exercises": [
+     {"exercise": "machine-chest-press", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-pushdown", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 2, "goal": {"min": 20, "max": 40, "unit": "Seconds"}, "rest": 45},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Back + Biceps",
+    "exercises": [
+     {"exercise": "lat-pulldown", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "chest-supported-dumbbell-row", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-face-pulls", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Legs + Core",
+    "exercises": [
+     {"exercise": "machine-leg-press", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "dumbbell-deadlift", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "seated-leg-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dead-bug", "sets": 2, "goal": {"min": 6, "max": 10, "eachSide": true}, "rest": 45},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Shoulders + Triceps + Light Chest",
+    "exercises": [
+     {"exercise": "selectorized-overhead-press-machine", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-pec-fly", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-lateral-raise", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Light Back + Legs + Core",
+    "exercises": [
+     {"exercise": "dumbbell-goblet-squat", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-seated-cable-row", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "lying-leg-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 1, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 15, "max": 30, "unit": "Seconds", "eachSide": true}, "rest": 45},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "B4",
+  "name": "Weights and cardio days",
+  "level": "Beginner",
+  "suits": "Beginners who like the classic gym layout: weights on Monday, Wednesday and Friday, cardio and abs on the days between. Fewer exercises than the gym joining chart.",
+  "days": [
+   {
+    "name": "Chest, shoulders, triceps",
+    "exercises": [
+     {"exercise": "machine-chest-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "selectorized-overhead-press-machine", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-lateral-raise", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Cardio and abs",
+    "exercises": [
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 20, "max": 40, "unit": "Seconds"}, "rest": 45},
+     {"exercise": "dead-bug", "sets": 3, "goal": {"min": 6, "max": 10, "eachSide": true}, "rest": 45}
+    ]
+   },
+   {
+    "name": "Back and biceps",
+    "exercises": [
+     {"exercise": "lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-seated-cable-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-face-pulls", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Cardio and abs",
+    "exercises": [
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0},
+     {"exercise": "crunches", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 45},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 15, "max": 30, "unit": "Seconds", "eachSide": true}, "rest": 45}
+    ]
+   },
+   {
+    "name": "Legs",
+    "exercises": [
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-deadlift", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-leg-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "seated-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Cardio and abs",
+    "exercises": [
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 30, "unit": "Minutes"}, "rest": 0},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 20, "max": 40, "unit": "Seconds"}, "rest": 45},
+     {"exercise": "dead-bug", "sets": 3, "goal": {"min": 6, "max": 10, "eachSide": true}, "rest": 45}
+    ]
+   },
+   {}
+  ]
+ },
+ {
+  "id": "G1",
+  "name": "Gym joining chart",
+  "level": "Intermediate",
+  "suits": "A chart a gym gives when you join: weights on Monday, Wednesday and Friday, cardio and abs on the other days. The chart did not name the cardio and abs exercises, so those are suggestions.",
+  "days": [
+   {
+    "name": "Chest, shoulders, triceps",
+    "exercises": [
+     {"exercise": "machine-chest-press", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-pec-fly", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-dips", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "dumbbell-pullover", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "barbell-front-raise", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "dumbbell-lateral-raise", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "barbell-close-grip-bench-press", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "dumbbell-seated-overhead-tricep-extension", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "cable-bar-pushdown", "sets": 3, "goal": {"min": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Cardio and abs",
+    "exercises": [
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0},
+     {"exercise": "crunches", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "lying-straight-leg-raise", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 30, "unit": "Seconds"}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Back and biceps",
+    "exercises": [
+     {"exercise": "machine-assisted-pull-up", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "lat-pulldown", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "neutral-grip-lat-pulldown", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "underhand-barbell-row", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "barbell-deadlift", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "barbell-curl", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "cable-rope-hammer-curl", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "cable-bar-reverse-grip-curl", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "ez-bar-preacher-curl", "sets": 3, "goal": {"min": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Cardio and abs",
+    "exercises": [
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0},
+     {"exercise": "crunches", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "lying-straight-leg-raise", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 30, "unit": "Seconds"}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Legs",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "dumbbell-walking-lunges", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "seated-leg-curl", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-leg-extension", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-seated-calf-raise", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-hip-adduction", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "machine-hip-abduction", "sets": 3, "goal": {"min": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Cardio and abs",
+    "exercises": [
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0},
+     {"exercise": "crunches", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "lying-straight-leg-raise", "sets": 3, "goal": {"min": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 30, "unit": "Seconds"}, "rest": 60}
+    ]
+   },
+   {}
+  ]
+ },
+ {
+  "id": "I1",
+  "name": "Mixed plan with cardio",
+  "level": "Intermediate",
+  "suits": "Regular gym users who want weights, core and cardio together. Saturday: optional 50 min walk or cycle.",
+  "days": [
+   {
+    "name": "Chest + Triceps + Core",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-pec-fly", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "kneeling-cable-crunch", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Back + Biceps",
+    "exercises": [
+     {"exercise": "lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "barbell-bent-over-row", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "cable-rope-face-pulls", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-lateral-raise", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Legs + Core",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "barbell-romanian-deadlift", "sets": 3, "goal": {"min": 8, "max": 10}, "rest": 120},
+     {"exercise": "machine-leg-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "seated-leg-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 20, "max": 40, "unit": "Seconds", "eachSide": true}, "rest": 45},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Shoulders + Triceps + Light Chest",
+    "exercises": [
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-chest-press", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "dumbbell-lateral-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-rear-delt-fly", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Light Back + Legs + Core",
+    "exercises": [
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "machine-seated-cable-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "neutral-grip-lat-pulldown", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "lying-leg-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "machine-seated-calf-raise", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 2, "goal": {"min": 30, "max": 60, "unit": "Seconds"}, "rest": 45},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "I5",
+  "name": "Two muscles a day",
+  "level": "Intermediate",
+  "suits": "Regular gym users who can train 6 days. Most muscles are trained twice a week, and every workout ends with 20 min of cardio. Take an extra rest day whenever you feel worn out.",
+  "days": [
+   {
+    "name": "Chest and triceps",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-pec-fly", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Back and biceps",
+    "exercises": [
+     {"exercise": "lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "barbell-bent-over-row", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "cable-rope-face-pulls", "sets": 2, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Legs and core",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "barbell-romanian-deadlift", "sets": 3, "goal": {"min": 8, "max": 10}, "rest": 120},
+     {"exercise": "machine-leg-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "kneeling-cable-crunch", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Shoulders and abs",
+    "exercises": [
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-lateral-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-rear-delt-fly", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 2, "goal": {"min": 30, "max": 60, "unit": "Seconds"}, "rest": 45},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 20, "max": 40, "unit": "Seconds", "eachSide": true}, "rest": 45},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Light upper body",
+    "exercises": [
+     {"exercise": "machine-chest-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "machine-seated-cable-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "neutral-grip-lat-pulldown", "sets": 2, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-pushdown", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Legs",
+    "exercises": [
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "machine-hip-thrust", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "lying-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "machine-seated-calf-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {}
+  ]
+ },
+ {
+  "id": "I2",
+  "name": "Upper and lower",
+  "level": "Intermediate",
+  "suits": "People with 4 days who want to train each area twice.",
+  "days": [
+   {
+    "name": "Upper A",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "barbell-bent-over-row", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-lateral-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Lower A + Core",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "barbell-romanian-deadlift", "sets": 3, "goal": {"min": 8, "max": 10}, "rest": 120},
+     {"exercise": "machine-leg-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "seated-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 4, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 30, "max": 60, "unit": "Seconds"}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Upper B",
+    "exercises": [
+     {"exercise": "neutral-grip-lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-seated-cable-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-chest-press", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "cable-rope-face-pulls", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Lower B + Core",
+    "exercises": [
+     {"exercise": "trap-bar-deadlift", "sets": 3, "goal": {"min": 6, "max": 8}, "rest": 150},
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "machine-hip-thrust", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "lying-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "machine-seated-calf-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-pallof-press", "sets": 3, "goal": {"min": 10, "max": 12, "eachSide": true}, "rest": 60}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "I3",
+  "name": "Push, pull, legs",
+  "level": "Intermediate",
+  "suits": "People with 3 days who like one clear theme per day.",
+  "days": [
+   {
+    "name": "Push",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 4, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-lateral-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Pull",
+    "exercises": [
+     {"exercise": "lat-pulldown", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "chest-supported-dumbbell-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "machine-seated-cable-row", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-face-pulls", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 20, "max": 40, "unit": "Seconds", "eachSide": true}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Legs + Core",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 4, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "barbell-romanian-deadlift", "sets": 4, "goal": {"min": 8, "max": 10}, "rest": 120},
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "seated-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 4, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "kneeling-cable-crunch", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "I4",
+  "name": "One muscle a day",
+  "level": "Intermediate",
+  "suits": "People who like a long focus on one area. If you miss leg day, do it next.",
+  "days": [
+   {
+    "name": "Chest + Cardio",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 4, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "machine-chest-press", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "machine-pec-fly", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "incline-treadmill-walk", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Back + Core",
+    "exercises": [
+     {"exercise": "lat-pulldown", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "barbell-bent-over-row", "sets": 4, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "machine-seated-cable-row", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-face-pulls", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "kneeling-cable-crunch", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elbow-side-plank", "sets": 2, "goal": {"min": 20, "max": 40, "unit": "Seconds", "eachSide": true}, "rest": 45}
+    ]
+   },
+   {
+    "name": "Legs + Cardio",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 4, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "barbell-romanian-deadlift", "sets": 4, "goal": {"min": 8, "max": 10}, "rest": 120},
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "seated-leg-curl", "sets": 4, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "standing-calf-raise-machine", "sets": 4, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "indoor-cycling-spin-bike", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {
+    "name": "Shoulders + Core",
+    "exercises": [
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "dumbbell-lateral-raise", "sets": 4, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-rear-delt-fly", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "front-plank-on-elbows", "sets": 3, "goal": {"min": 30, "max": 60, "unit": "Seconds"}, "rest": 60},
+     {"exercise": "dead-bug", "sets": 2, "goal": {"min": 8, "max": 12, "eachSide": true}, "rest": 45}
+    ]
+   },
+   {
+    "name": "Triceps + Biceps + Cardio",
+    "exercises": [
+     {"exercise": "barbell-close-grip-bench-press", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "cable-bar-curl", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-rope-pushdown", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-incline-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "elliptical", "sets": 1, "goal": {"min": 20, "unit": "Minutes"}, "rest": 0}
+    ]
+   },
+   {},
+   {}
+  ]
+ },
+ {
+  "id": "A1",
+  "name": "Push, pull, legs twice",
+  "level": "Advanced",
+  "suits": "Experienced lifters who recover well and can train 6 days.",
+  "days": [
+   {
+    "name": "Push A",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 4, "goal": {"min": 5, "max": 8}, "rest": 180},
+     {"exercise": "dumbbell-seated-overhead-press", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "machine-pec-fly", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-lateral-raise", "sets": 3, "goal": {"min": 12, "max": 20}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90}
+    ]
+   },
+   {
+    "name": "Pull A",
+    "exercises": [
+     {"exercise": "weighted-pull-ups", "sets": 4, "goal": {"min": 5, "max": 8}, "rest": 180},
+     {"exercise": "barbell-bent-over-row", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "cable-rope-face-pulls", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "wide-grip-barbell-curl", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "cable-pallof-press", "sets": 3, "goal": {"min": 10, "max": 12, "eachSide": true}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Legs A",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 4, "goal": {"min": 5, "max": 8}, "rest": 180},
+     {"exercise": "barbell-romanian-deadlift", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "machine-leg-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "seated-leg-curl", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "standing-calf-raise-machine", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Push B",
+    "exercises": [
+     {"exercise": "barbell-overhead-press", "sets": 3, "goal": {"min": 5, "max": 8}, "rest": 150},
+     {"exercise": "dumbbell-incline-bench-press", "sets": 4, "goal": {"min": 6, "max": 10}, "rest": 120},
+     {"exercise": "cable-low-to-high-fly", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-low-single-arm-lateral-raise", "sets": 3, "goal": {"min": 12, "max": 20, "eachSide": true}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Pull B",
+    "exercises": [
+     {"exercise": "chest-supported-dumbbell-row", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "neutral-grip-lat-pulldown", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "dumbbell-rear-delt-fly", "sets": 3, "goal": {"min": 12, "max": 20}, "rest": 60},
+     {"exercise": "dumbbell-incline-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "hanging-leg-raise", "sets": 3, "goal": {"min": 8, "max": 15}, "rest": 90}
+    ]
+   },
+   {
+    "name": "Legs B",
+    "exercises": [
+     {"exercise": "front-squat", "sets": 3, "goal": {"min": 5, "max": 8}, "rest": 180},
+     {"exercise": "barbell-hip-thrust", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "dumbbell-bulgarian-split-squat", "sets": 2, "goal": {"min": 8, "max": 12, "eachSide": true}, "rest": 90},
+     {"exercise": "lying-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "machine-seated-calf-raise", "sets": 4, "goal": {"min": 12, "max": 15}, "rest": 60}
+    ]
+   },
+   {}
+  ]
+ },
+ {
+  "id": "A2",
+  "name": "Upper, lower, push, pull, legs",
+  "level": "Advanced",
+  "suits": "Experienced lifters who want heavy and lighter days in 5 sessions.",
+  "days": [
+   {
+    "name": "Upper (heavy)",
+    "exercises": [
+     {"exercise": "barbell-bench-press", "sets": 4, "goal": {"min": 4, "max": 6}, "rest": 180},
+     {"exercise": "weighted-pull-ups", "sets": 4, "goal": {"min": 4, "max": 6}, "rest": 180},
+     {"exercise": "barbell-overhead-press", "sets": 3, "goal": {"min": 5, "max": 8}, "rest": 150},
+     {"exercise": "barbell-bent-over-row", "sets": 3, "goal": {"min": 6, "max": 8}, "rest": 150}
+    ]
+   },
+   {
+    "name": "Lower (heavy) + Core",
+    "exercises": [
+     {"exercise": "barbell-squat", "sets": 4, "goal": {"min": 4, "max": 6}, "rest": 180},
+     {"exercise": "barbell-romanian-deadlift", "sets": 3, "goal": {"min": 6, "max": 8}, "rest": 150},
+     {"exercise": "lying-leg-curl", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 90},
+     {"exercise": "standing-calf-raise-machine", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 60},
+     {"exercise": "hanging-leg-raise", "sets": 3, "goal": {"min": 8, "max": 15}, "rest": 60}
+    ]
+   },
+   {},
+   {
+    "name": "Push",
+    "exercises": [
+     {"exercise": "dumbbell-incline-bench-press", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "machine-chest-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "dumbbell-lateral-raise", "sets": 4, "goal": {"min": 12, "max": 20}, "rest": 60},
+     {"exercise": "cable-rope-pushdown", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "cable-rope-overhead-tricep-extension", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Pull",
+    "exercises": [
+     {"exercise": "chest-supported-dumbbell-row", "sets": 4, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "neutral-grip-lat-pulldown", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "cable-rope-face-pulls", "sets": 3, "goal": {"min": 12, "max": 20}, "rest": 60},
+     {"exercise": "dumbbell-incline-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "dumbbell-hammer-curl", "sets": 2, "goal": {"min": 10, "max": 15}, "rest": 60}
+    ]
+   },
+   {
+    "name": "Legs + Core",
+    "exercises": [
+     {"exercise": "front-squat", "sets": 3, "goal": {"min": 6, "max": 10}, "rest": 150},
+     {"exercise": "barbell-hip-thrust", "sets": 3, "goal": {"min": 8, "max": 12}, "rest": 120},
+     {"exercise": "machine-leg-press", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 90},
+     {"exercise": "seated-leg-curl", "sets": 3, "goal": {"min": 10, "max": 15}, "rest": 60},
+     {"exercise": "machine-seated-calf-raise", "sets": 3, "goal": {"min": 12, "max": 15}, "rest": 60},
+     {"exercise": "cable-pallof-press", "sets": 3, "goal": {"min": 10, "max": 12, "eachSide": true}, "rest": 60}
+    ]
+   },
+   {}
+  ]
+ }
+]

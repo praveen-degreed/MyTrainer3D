@@ -2,6 +2,7 @@ package app.fitness
 
 import android.app.Application
 import app.fitness.core.data.ExerciseRepository
+import app.fitness.core.data.PlanRepository
 import app.fitness.core.data.Preferences
 import app.fitness.core.download.Exercise3dFiles
 import kotlinx.coroutines.CoroutineScope
@@ -12,6 +13,7 @@ import kotlinx.coroutines.SupervisorJob
 class FitnessApp : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val exercises by lazy { ExerciseRepository(this, scope) }
+    val plans by lazy { PlanRepository(this, scope) }
     val preferences by lazy { Preferences(this) }
     val files by lazy { Exercise3dFiles(this, scope) }
 

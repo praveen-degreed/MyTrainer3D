@@ -9,12 +9,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,7 +24,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,12 +47,13 @@ import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.Preferences
 import app.fitness.core.download.DownloadState
 import app.fitness.core.download.Exercise3dFiles
-import app.fitness.core.model.Exercise
 import app.fitness.core.model.ExerciseSection
 import app.fitness.core.model.GroupBy
 import app.fitness.core.ui.ExerciseRow
+import app.fitness.core.ui.ExerciseSearchField
 import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.Pill
+import app.fitness.core.ui.summary
 import app.fitness.core.ui.R as UiR
 
 private const val PREVIEW = 5
@@ -93,10 +90,10 @@ internal fun ExerciseListScreen(
             Text(stringResource(R.string.exercises_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             IconAction(UiR.drawable.ic_info, stringResource(R.string.about), onAbout)
         }
-        Search(filter.query, onSearch)
+        ExerciseSearchField(filter.query, onSearch, Modifier.padding(horizontal = Side, vertical = 8.dp))
         Groupings(filter.by, onGroupBy)
         if (filter.by != GroupBy.Saved) Sections(state.keys, filter, onSection)
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, WindowInsets.navigationBars.asPaddingValues()) {
+        LazyColumn(Modifier.weight(1f).fillMaxWidth(), list) {
             if (download !is DownloadState.Ready) item(key = "files") { FilesNotice(download, onGetFiles) }
             for (section in state.sections) section(section, state.filter, { onSection(ExerciseFilter.Section(section.key)) }, onExercise)
             if (!state.loading && state.sections.isEmpty()) item(key = "nothing") {
@@ -128,16 +125,6 @@ private fun LazyListScope.section(
         }
     }
 }
-
-@Composable
-private fun Search(query: String, onSearch: (String) -> Unit) = OutlinedTextField(
-    query, onSearch, Modifier.fillMaxWidth().padding(horizontal = Side, vertical = 8.dp),
-    placeholder = { Text(stringResource(R.string.exercises_search)) },
-    trailingIcon = if (query.isEmpty()) null else {
-        { IconAction(UiR.drawable.ic_close, stringResource(R.string.exercises_clear_search), { onSearch("") }) }
-    },
-    singleLine = true, shape = RoundedCornerShape(12.dp),
-)
 
 @Composable
 private fun Groupings(selected: GroupBy, onSelect: (GroupBy) -> Unit) {
@@ -202,9 +189,4 @@ private val GroupBy.title
 /** The words for a section of this grouping. */
 @Composable
 private fun GroupBy.label(key: String?) =
-    key ?: stringResource(if (this == GroupBy.Level) R.string.level_not_set else R.string.value_not_set)
-
-@Composable
-private fun Exercise.summary() = listOfNotNull(
-    trainedMuscles.first().name, equipment.joinToString().ifEmpty { null }, level?.name ?: stringResource(R.string.level_not_set),
-).joinToString(" · ")
+    key ?: stringResource(if (this == GroupBy.Level) UiR.string.level_not_set else R.string.value_not_set)

@@ -1,7 +1,5 @@
 <resources>
     <string name="exercises_title">Exercises</string>
-    <string name="exercises_search">Search by name or muscle</string>
-    <string name="exercises_clear_search">Clear search</string>
     <string name="by_muscle">Muscle</string>
     <string name="by_equipment">Equipment</string>
     <string name="by_level">Level</string>
@@ -9,7 +7,6 @@
     <string name="by_saved">Saved</string>
     <string name="value_all">All</string>
     <string name="value_not_set">Not set</string>
-    <string name="level_not_set">Level not set</string>
     <string name="section_title">%1$s (%2$d)</string>
     <string name="section_see_all">See all %1$d</string>
     <string name="exercises_none_found">No exercise matches “%1$s”. Try a muscle, such as chest.</string>
@@ -17,7 +14,7 @@
     <string name="files_missing">3D is not downloaded yet. Tap to get it.</string>
     <string name="files_running">Getting 3D files: %1$d%%</string>
     <string name="about">About and credits</string>
-    <string name="back">Back</string>
+    <string name="add_to_plan">Add to my plan</string>
     <string name="save">Save exercise</string>
     <string name="unsave">Remove from saved</string>
     <string name="stage_hint">Drag to turn. Pinch to zoom.</string>

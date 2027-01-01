@@ -1,0 +1,8 @@
+<resources>
+    <string name="back">Back</string>
+    <string name="search_exercises">Search by name or muscle</string>
+    <string name="clear_search">Clear search</string>
+    <string name="level_not_set">Level not set</string>
+    <string name="less">Less: %1$s</string>
+    <string name="more">More: %1$s</string>
+</resources>

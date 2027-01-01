@@ -1,3 +1,6 @@
 plugins { id("fitness.compose") }
 
-dependencies { implementation(libs.coil) }
+dependencies {
+    implementation(project(":core:model"))
+    implementation(libs.coil)
+}

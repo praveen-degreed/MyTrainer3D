@@ -16,5 +16,5 @@ dependencyResolutionManagement {
 rootProject.name = "MyTrainer3D"
 include(":app")
 include(":core:model", ":core:data", ":core:ui", ":core:player3d", ":core:download")
-include(":feature:setup", ":feature:exercises", ":feature:about")
+include(":feature:setup", ":feature:exercises", ":feature:about", ":feature:plan")
 include(":third_party:exercise-player")

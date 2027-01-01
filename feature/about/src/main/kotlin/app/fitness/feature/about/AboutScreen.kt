@@ -41,7 +41,7 @@ private enum class Credit(@param:StringRes val title: Int, @param:StringRes val 
 @Composable
 fun AboutRoute(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        IconAction(UiR.drawable.ic_back, stringResource(R.string.about_back), onBack, Modifier.padding(horizontal = 8.dp))
+        IconAction(UiR.drawable.ic_back, stringResource(UiR.string.back), onBack, Modifier.padding(horizontal = 8.dp))
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding()) {
             Text(stringResource(R.string.about_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             Text(stringResource(R.string.about_independent), Modifier.padding(top = 8.dp))

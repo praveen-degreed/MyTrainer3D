@@ -5,7 +5,7 @@ description: Creates or edits workout templates and South Indian diet charts. Us
 
 # Plans and meals
 
-Templates and charts are data files, not code. Both use the shared week-schedule model.
+Templates and charts are data files, not code. Workout templates are in `core/data/src/main/assets/templates.json`, and `BundledTemplatesTest` checks them. Both use `WeekSchedule`.
 
 ## Workout templates
 - Start from `docs/research/workout-plans.md`, which has 9 plans and their sources. The other 3 are in `docs/research/gym-chart.md` and `docs/research/extra-templates.md`.

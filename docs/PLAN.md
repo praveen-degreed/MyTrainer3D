@@ -22,7 +22,7 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 
 ## Build order
 1. Exercise list with search, grouping and live 3D. **Done 1 January 2027.**
-2. Weekly planner and templates.
+2. Weekly planner and templates. **Done 1 January 2027.** Weights are not planned: the workout screen will remember the last ones.
 3. Workout screen, timers and history.
 4. Today and progress.
 5. Diet chart.

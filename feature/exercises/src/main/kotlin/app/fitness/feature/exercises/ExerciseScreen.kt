@@ -57,19 +57,20 @@ private val stageHeight
     @Composable get() = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.42f).toDp() }.coerceAtMost(360.dp)
 
 @Composable
-fun ExerciseRoute(id: String, repository: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles, onBack: () -> Unit, onGetFiles: () -> Unit) {
+fun ExerciseRoute(id: String, repository: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles, onBack: () -> Unit, onGetFiles: () -> Unit, onAddToPlan: (() -> Unit)?) {
     val model = viewModel(key = id) { ExerciseViewModel(id, repository, preferences) }
     val state by model.state.collectAsStateWithLifecycle()
     val download by files.state.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        state?.let { ExerciseScreen(it, files.folder, download, onBack, model::toggleSaved, model::show, onGetFiles) }
+        state?.let { ExerciseScreen(it, files.folder, download, onBack, model::toggleSaved, model::show, onGetFiles, onAddToPlan) }
     }
 }
 
+/** [onAddToPlan] is null when the exercise was opened while planning a day. */
 @Composable
 internal fun ExerciseScreen(
     state: ExerciseState, files: File?, download: DownloadState,
-    onBack: () -> Unit, onSave: () -> Unit, onBody: (Body) -> Unit, onGetFiles: () -> Unit,
+    onBack: () -> Unit, onSave: () -> Unit, onBody: (Body) -> Unit, onGetFiles: () -> Unit, onAddToPlan: (() -> Unit)?,
 ) {
     val exercise = state.exercise
     val is3d = download is DownloadState.Ready
@@ -83,6 +84,7 @@ internal fun ExerciseScreen(
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp).navigationBarsPadding()) {
             Text(exercise.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             Text(exercise.facts(), Modifier.padding(top = 2.dp, bottom = 14.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (onAddToPlan != null) QuietButton(stringResource(R.string.add_to_plan), onAddToPlan, Modifier.fillMaxWidth().padding(bottom = 10.dp))
             if (is3d) Form(exercise.mistakes, wrong) { wrong = it }
             Heading(R.string.muscles_worked)
             for (muscle in exercise.trainedMuscles.take(5)) ShareBar(muscle.name, muscle.share)
@@ -99,7 +101,7 @@ internal fun ExerciseScreen(
 
 @Composable
 private fun TopBar(saved: Boolean, onBack: () -> Unit, onSave: () -> Unit) = Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), Arrangement.SpaceBetween) {
-    IconAction(UiR.drawable.ic_back, stringResource(R.string.back), onBack)
+    IconAction(UiR.drawable.ic_back, stringResource(UiR.string.back), onBack)
     IconAction(
         if (saved) UiR.drawable.ic_heart_filled else UiR.drawable.ic_heart, stringResource(if (saved) R.string.unsave else R.string.save), onSave,
         tint = if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
@@ -166,4 +168,4 @@ private fun Heading(text: Int) =
 
 @Composable
 private fun Exercise.facts() =
-    listOfNotNull(equipment.joinToString().ifEmpty { null }, level?.name ?: stringResource(R.string.level_not_set), movement).joinToString(" · ")
+    listOfNotNull(equipment.joinToString().ifEmpty { null }, level?.name ?: stringResource(UiR.string.level_not_set), movement).joinToString(" · ")

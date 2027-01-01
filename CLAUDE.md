@@ -3,10 +3,10 @@
 A free, offline Android fitness app. No login, server, ads or tracking. Shared through GitHub Releases, not the Play Store.
 What to build and what is still undecided: `docs/PLAN.md`. Read it before starting a feature.
 
-Status: step 1 of the build order is done (exercise list and live 3D).
+Status: steps 1 and 2 of the build order are done (exercises in 3D, weekly planner).
 
 ## Stack
-Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices. Room comes with plans and history. Android 12 and newer.
+Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and for the plan, which is one file. Room comes with workout history. Android 12 and newer.
 
 ## Two versions
 `full` is the main one: the 3D files are inside and it works with no internet. `small` downloads them once. Only `Exercise3dFiles` knows the difference. Every feature must work offline.
@@ -26,7 +26,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices. Room 
 | `:core:player3d` | The only module that touches the 3D player. |
 | `:core:download` | The one-time 3D download, and later the app update. The only module that uses the network. It keeps the 3D files. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `setup`, `exercises` and `about` (credits and licences) now; `today`, `plan`, `workout`, `diet`, `progress`, `settings` later. |
+| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates) and `about` (credits and licences) now; `today`, `workout`, `diet`, `progress`, `settings` later. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 
@@ -38,7 +38,7 @@ Rules:
 ## No repeated code
 - Search for an existing type, function or component before writing one. Extend it when it fits.
 - When the same logic is needed in a second place, move it to the right `core` module in the same change.
-- Weekly workouts and weekly meals share one week-schedule model: base week, per-week changes, and "this week" or "all future weeks" edits. Never write it twice.
+- Weekly workouts and weekly meals share one week-schedule model, `WeekSchedule`: repeating weeks, per-week changes, and "this week" or "all future weeks" edits. Never write it twice.
 - Colours, sizes and text styles come from `:core:ui`. Words on screen come from `strings.xml`.
 - Do not add an abstraction for something used once.
 
