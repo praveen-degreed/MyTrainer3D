@@ -1,4 +1,4 @@
-# Exercise app
+# MyTrainer3D
 
 A free, offline Android fitness app. No login, server, ads or tracking. Shared through GitHub Releases, not the Play Store.
 What to build and what is still undecided: `docs/PLAN.md`. Read it before starting a feature.
@@ -26,7 +26,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices. Room 
 | `:core:player3d` | The only module that touches the 3D player. |
 | `:core:download` | The one-time 3D download, and later the app update. The only module that uses the network. It keeps the 3D files. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `setup` and `exercises` now; `today`, `plan`, `workout`, `diet`, `progress`, `settings` later. |
+| `:feature:*` | One screen area each: `setup`, `exercises` and `about` (credits and licences) now; `today`, `plan`, `workout`, `diet`, `progress`, `settings` later. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 
@@ -48,6 +48,7 @@ Build, unit tests and lint pass, the change was seen working on a device or emul
 ## Never
 - Commit signing keys, passwords or personal data.
 - Send user data off the phone.
+- Ship something new without its credit on the About screen and in `NOTICE.md`, and its licence text in `third_party/assets/licences/`.
 - Use the TalktoFit name or logo, or MoveKit's videos and images.
 
 ## Skills

@@ -1,0 +1,21 @@
+<resources>
+    <string name="about_title">About and credits</string>
+    <string name="about_back">Back</string>
+    <string name="about_independent">MyTrainer3D is a free, independent app. It is not made, approved or sponsored by the people and projects below, or by any other fitness app with a similar name.</string>
+    <string name="about_health_title">Train safely</string>
+    <string name="about_health">This app gives general exercise information, not medical advice. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</string>
+    <string name="about_credits">Made with the work of</string>
+    <string name="about_read_licence">Read the licence</string>
+    <string name="about_hide_licence">Hide the licence</string>
+
+    <string name="credit_player">3D player, movements and bodies</string>
+    <string name="credit_player_text">Mustafa Cihat Aykaş, github.com/cihataykas/talktofit-3d-exercises. MIT licence. Also the exercise names, muscles and common mistakes. The small pictures were made with it.</string>
+    <string name="credit_gym3d">Gym machines in 3D</string>
+    <string name="credit_gym3d_text">devteamdrew, github.com/devteamdrew/gym3d. MIT licence.</string>
+    <string name="credit_movekit">Exercise levels, equipment and steps</string>
+    <string name="credit_movekit_text">Exercise data © MoveKit (https://movekit.com). Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/hasaneyldrm/exercises-dataset. Changes: matched to our exercise list, and only some of the fields are used.</string>
+    <string name="credit_barlow">Barlow fonts</string>
+    <string name="credit_barlow_text">The Barlow Project Authors, github.com/jpt/barlow. SIL Open Font License 1.1.</string>
+    <string name="credit_libraries">Software libraries</string>
+    <string name="credit_libraries_text">AndroidX and Jetpack Compose by the Android Open Source Project, Kotlin by JetBrains, Coil by its contributors, Okio by Square, Guava and Accompanist by Google, and JSpecify. Apache License 2.0.</string>
+</resources>

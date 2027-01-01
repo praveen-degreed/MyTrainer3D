@@ -63,6 +63,7 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:download"))
     implementation(project(":core:ui"))
+    implementation(project(":feature:about"))
     implementation(project(":feature:setup"))
     implementation(project(":feature:exercises"))
     implementation(platform(libs.compose.bom))

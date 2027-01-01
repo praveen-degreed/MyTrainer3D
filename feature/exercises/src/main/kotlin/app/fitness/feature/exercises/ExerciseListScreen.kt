@@ -65,20 +65,20 @@ private val Side = 20.dp
 @Composable
 fun ExerciseListRoute(
     repository: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles,
-    onExercise: (String) -> Unit, onGetFiles: () -> Unit,
+    onExercise: (String) -> Unit, onGetFiles: () -> Unit, onAbout: () -> Unit,
 ) {
     val model = viewModel { ExerciseListViewModel(repository, preferences) }
     val state by model.state.collectAsStateWithLifecycle()
     val filter by model.filter.collectAsStateWithLifecycle()
     val download by files.state.collectAsStateWithLifecycle()
-    ExerciseListScreen(state, filter, download, model::search, model::groupBy, model::show, onExercise, onGetFiles)
+    ExerciseListScreen(state, filter, download, model::search, model::groupBy, model::show, onExercise, onGetFiles, onAbout)
 }
 
 @Composable
 internal fun ExerciseListScreen(
     state: ExerciseListState, filter: ExerciseFilter, download: DownloadState,
     onSearch: (String) -> Unit, onGroupBy: (GroupBy) -> Unit, onSection: (ExerciseFilter.Section?) -> Unit,
-    onExercise: (String) -> Unit, onGetFiles: () -> Unit,
+    onExercise: (String) -> Unit, onGetFiles: () -> Unit, onAbout: () -> Unit,
 ) {
     val list = rememberLazyListState()
     // New results start at the top. Coming back from an exercise does not. The list would otherwise follow the row it showed before.
@@ -89,10 +89,10 @@ internal fun ExerciseListScreen(
         shown = state.filter.toString()
     }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        Text(
-            stringResource(R.string.exercises_title), Modifier.padding(start = Side, end = Side, top = 12.dp).semantics { heading() },
-            style = MaterialTheme.typography.headlineLarge,
-        )
+        Row(Modifier.padding(start = Side, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.exercises_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+            IconAction(UiR.drawable.ic_info, stringResource(R.string.about), onAbout)
+        }
         Search(filter.query, onSearch)
         Groupings(filter.by, onGroupBy)
         if (filter.by != GroupBy.Saved) Sections(state.keys, filter, onSection)

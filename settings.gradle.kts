@@ -13,8 +13,8 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "exercise-app"
+rootProject.name = "MyTrainer3D"
 include(":app")
 include(":core:model", ":core:data", ":core:ui", ":core:player3d", ":core:download")
-include(":feature:setup", ":feature:exercises")
+include(":feature:setup", ":feature:exercises", ":feature:about")
 include(":third_party:exercise-player")

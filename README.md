@@ -1,4 +1,4 @@
-# Exercise app
+# MyTrainer3D
 
 A free, offline Android fitness app: 684 exercises in 3D. No login, ads or tracking.
 
@@ -12,4 +12,6 @@ Build with JDK 17 and Android SDK 37: `./gradlew assembleFullDebug`. The full ap
 - Exercise levels, equipment and steps: © [MoveKit](https://movekit.com), CC BY 4.0, changed.
 - Fonts: Barlow, SIL Open Font License.
 
-Full details: [NOTICE.md](NOTICE.md). This app is not made or endorsed by these projects.
+Full details: [NOTICE.md](NOTICE.md). MyTrainer3D is independent. It is not made or endorsed by these projects, or by any other app with a similar name.
+
+The app gives general exercise information, not medical advice.
