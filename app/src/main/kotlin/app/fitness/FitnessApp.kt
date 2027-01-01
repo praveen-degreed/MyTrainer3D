@@ -4,6 +4,7 @@ import android.app.Application
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.PlanRepository
 import app.fitness.core.data.Preferences
+import app.fitness.core.download.AppUpdates
 import app.fitness.core.download.Exercise3dFiles
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +17,8 @@ class FitnessApp : Application() {
     val plans by lazy { PlanRepository(this, scope) }
     val preferences by lazy { Preferences(this) }
     val files by lazy { Exercise3dFiles(this, scope) }
+
+    val updates by lazy { AppUpdates(this, scope, small = !files.bundled) }
 
     override fun onCreate() {
         super.onCreate()

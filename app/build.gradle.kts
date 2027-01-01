@@ -66,6 +66,7 @@ dependencies {
     implementation(project(":feature:about"))
     implementation(project(":feature:plan"))
     implementation(project(":feature:setup"))
+    implementation(project(":feature:update"))
     implementation(project(":feature:exercises"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)

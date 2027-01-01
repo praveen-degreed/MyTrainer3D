@@ -1,4 +1,7 @@
-plugins { id("fitness.library") }
+plugins {
+    id("fitness.library")
+    id("org.jetbrains.kotlin.plugin.serialization")
+}
 
 dependencies {
     api(project(":core:model"))

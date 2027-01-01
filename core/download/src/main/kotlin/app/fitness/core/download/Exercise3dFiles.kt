@@ -22,7 +22,8 @@ sealed interface DownloadState {
 
 /** The 3D files. The full app has them inside. The small app downloads them once, when the user asks for it. */
 class Exercise3dFiles(context: Context, private val scope: CoroutineScope, baseUrl: String = BuildConfig.PACKS_URL) {
-    private val bundled = !context.assets.list("3d").isNullOrEmpty()
+    /** True in the full app. */
+    val bundled = !context.assets.list("3d").isNullOrEmpty()
 
     /** Outside Android's backup: these files can be downloaded again. */
     private val downloaded = context.noBackupFilesDir.resolve("3d")

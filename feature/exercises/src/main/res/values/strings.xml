@@ -13,7 +13,6 @@
     <string name="exercises_none_saved">Nothing saved yet. Tap the heart on any exercise.</string>
     <string name="files_missing">3D is not downloaded yet. Tap to get it.</string>
     <string name="files_running">Getting 3D files: %1$d%%</string>
-    <string name="about">About and credits</string>
     <string name="add_to_plan">Add to my plan</string>
     <string name="save">Save exercise</string>
     <string name="unsave">Remove from saved</string>

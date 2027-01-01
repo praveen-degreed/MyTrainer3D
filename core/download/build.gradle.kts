@@ -5,10 +5,16 @@ plugins {
 
 android {
     buildFeatures { buildConfig = true }
-    defaultConfig { buildConfigField("String", "PACKS_URL", "\"${providers.gradleProperty("app.packsUrl").get()}\"") }
+    defaultConfig {
+        for (name in listOf("packsUrl", "releasesUrl")) {
+            val field = name.replace("Url", "_URL").uppercase()
+            buildConfigField("String", field, "\"${providers.gradleProperty("app.$name").get()}\"")
+        }
+    }
 }
 
 dependencies {
+    implementation(libs.core)
     implementation(libs.coroutines)
     implementation(libs.serialization)
     testImplementation(libs.coroutines.test)

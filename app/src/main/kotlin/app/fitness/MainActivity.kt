@@ -12,4 +12,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent { AppTheme { AppNavigation(application as FitnessApp) } }
     }
+
+    override fun onStart() {
+        super.onStart()
+        (application as FitnessApp).updates.checkDaily()
+    }
 }

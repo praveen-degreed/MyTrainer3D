@@ -12,11 +12,13 @@ Publish only when the user asks for that release.
 3. Increase `versionCode` and set `versionName`.
 4. Build the signed release APK. Use the same signing key every time: Android refuses an update signed with another key. The key and its passwords stay outside the repository, with a backup the user controls.
 5. Check the licences page against the `exercise-data` skill.
-6. Show the user the version, notes and files. After their yes, create the GitHub release with the APK and its SHA-256.
+6. Show the user the version, notes and files. After their yes, create the GitHub release. Installed apps find it only when:
+   - it is a normal release, not a draft or prerelease, with the tag `v<version>`
+   - the files are named `MyTrainer3D-<version>.apk` (full) and `MyTrainer3D-<version>-small.apk`
+   - the changes are lines that start with `- `. The app shows the first five.
 
 ## In-app update
 - Check GitHub's latest release at most once a day, and when the user taps "Check for updates". Offline is normal, so never show it as an error.
 - Send no user data with the request.
 - Show the version, notes and size, and let the user choose. Never download without asking.
-- Verify the SHA-256 and that the APK has our package name and signing certificate before opening Android's installer. The user confirms the install there.
-- Suggest a backup first.
+- The app checks the SHA-256 that GitHub gives. Android checks the package name and the signing key.

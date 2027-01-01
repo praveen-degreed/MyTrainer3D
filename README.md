@@ -2,6 +2,8 @@
 
 A free, offline Android fitness app: 684 exercises in 3D. No login, ads or tracking.
 
+**[Website and download](https://praveen-degreed.github.io/MyTrainer3D/)**
+
 Plan: [docs/PLAN.md](docs/PLAN.md). Rules for the code: [CLAUDE.md](CLAUDE.md).
 
 Build with JDK 17 and Android SDK 37: `./gradlew assembleFullDebug`. The full app has all 3D files inside and needs no internet. `assembleSmallDebug` makes a small app that downloads them once.

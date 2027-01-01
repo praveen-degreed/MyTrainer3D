@@ -31,11 +31,9 @@ data class Plan(val schedule: WeekSchedule<Workout> = WeekSchedule(), val templa
     }
 
     fun deleteTemplate(id: String) = copy(templates = templates.filter { it.id != id })
-
-    private companion object {
-        const val OWN = "own-"
-    }
 }
+
+private const val OWN = "own-"
 
 /** What changes when [workout] of one day moves to [to]: the two days swap. */
 fun List<Workout>.moving(workout: Workout, from: DayOfWeek, to: DayOfWeek) = mapOf(to to workout, from to this[to.ordinal])

@@ -26,10 +26,10 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 3. Workout screen, timers and history.
 4. Today and progress.
 5. Diet chart.
-6. Backup and in-app update. (The credits page is done.)
+6. Backup. (Done early: in-app update, settings, credits and the landing page.)
 
 ## Still to decide
-- The repository may move to another owner. Do it before sharing the app, then change `app.packsUrl` in `gradle.properties`: installed apps keep the old address.
+- The repository may move to another owner. Do it before sharing the app, then change `app.packsUrl` and `app.releasesUrl` in `gradle.properties`: installed apps keep the old address.
 - The licence of our own code.
 - Name: MyTrainer3D, `app.mytrainer3d`, chosen 1 January 2027. Other apps are called MyTrainer. A web search found no active trademark, but the official registers were not searched.
 - The 11 exercises with no level, equipment or steps yet.

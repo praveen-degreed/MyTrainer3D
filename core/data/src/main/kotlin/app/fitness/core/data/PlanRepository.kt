@@ -2,8 +2,11 @@ package app.fitness.core.data
 
 import android.content.Context
 import androidx.datastore.core.CorruptionException
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.Serializer
-import androidx.datastore.dataStore
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
+import androidx.datastore.dataStoreFile
 import app.fitness.core.model.Plan
 import app.fitness.core.model.WorkoutTemplate
 import kotlinx.coroutines.CoroutineScope
@@ -13,14 +16,31 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
-private val Context.planStore by dataStore("plan.json", PlanSerializer)
+private const val FILE = "plan.json"
+
+private var store: DataStore<Plan>? = null
+
+/** One for the whole app: DataStore allows a file to be open only once. */
+private fun planStore(context: Context): DataStore<Plan> = synchronized(PlanSerializer) {
+    store ?: openPlan(context.dataStoreFile(FILE)).also { store = it }
+}
+
+/** A file that cannot be read must not stop the app at every start. It is kept aside and the plan starts empty. */
+internal fun openPlan(file: File): DataStore<Plan> = DataStoreFactory.create(
+    PlanSerializer,
+    ReplaceFileCorruptionHandler {
+        file.copyTo(file.resolveSibling("${file.name}.broken"), overwrite = true)
+        Plan()
+    },
+) { file }
 
 /** The user's weeks and own templates, and the ready-made templates inside the app. */
 class PlanRepository(context: Context, scope: CoroutineScope) {
-    private val store = context.applicationContext.planStore
+    private val store = planStore(context)
     private val readyMade = scope.async(Dispatchers.IO, CoroutineStart.LAZY) { parseTemplates(context.readAsset("templates.json")) }
 
     val plan: Flow<Plan> = store.data

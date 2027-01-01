@@ -62,20 +62,20 @@ private val Side = 20.dp
 @Composable
 fun ExerciseListRoute(
     repository: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles,
-    onExercise: (String) -> Unit, onGetFiles: () -> Unit, onAbout: () -> Unit,
+    onExercise: (String) -> Unit, onGetFiles: () -> Unit, onSettings: () -> Unit,
 ) {
     val model = viewModel { ExerciseListViewModel(repository, preferences) }
     val state by model.state.collectAsStateWithLifecycle()
     val filter by model.filter.collectAsStateWithLifecycle()
     val download by files.state.collectAsStateWithLifecycle()
-    ExerciseListScreen(state, filter, download, model::search, model::groupBy, model::show, onExercise, onGetFiles, onAbout)
+    ExerciseListScreen(state, filter, download, model::search, model::groupBy, model::show, onExercise, onGetFiles, onSettings)
 }
 
 @Composable
 internal fun ExerciseListScreen(
     state: ExerciseListState, filter: ExerciseFilter, download: DownloadState,
     onSearch: (String) -> Unit, onGroupBy: (GroupBy) -> Unit, onSection: (ExerciseFilter.Section?) -> Unit,
-    onExercise: (String) -> Unit, onGetFiles: () -> Unit, onAbout: () -> Unit,
+    onExercise: (String) -> Unit, onGetFiles: () -> Unit, onSettings: () -> Unit,
 ) {
     val list = rememberLazyListState()
     // New results start at the top. Coming back from an exercise does not. The list would otherwise follow the row it showed before.
@@ -88,7 +88,7 @@ internal fun ExerciseListScreen(
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
         Row(Modifier.padding(start = Side, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.exercises_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-            IconAction(UiR.drawable.ic_info, stringResource(R.string.about), onAbout)
+            IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings)
         }
         ExerciseSearchField(filter.query, onSearch, Modifier.padding(horizontal = Side, vertical = 8.dp))
         Groupings(filter.by, onGroupBy)

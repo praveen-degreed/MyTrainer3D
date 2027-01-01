@@ -15,6 +15,8 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and fo
 - `./gradlew test lint assembleFullDebug`
 - `python3 tools/import_exercises.py` writes the exercise list. `python3 tools/build_packs.py` writes the 3D packs in `3d/`.
 - To test the 3D download from this computer: serve `3d/` on port 8099, run `adb reverse tcp:8099 tcp:8099`, and build with `-Papp.packsUrl=http://localhost:8099/`. Use `assembleSmallDebug`.
+- To test the app update: serve a copy of GitHub's answer as `latest.json` the same way, and build with `-Papp.releasesUrl=http://localhost:8099/latest.json`. `-Papp.versionCode` and `-Papp.versionName` make a newer one.
+- The landing page is `docs/index.html`, with its files in `docs/site/`. GitHub Pages serves `docs/` from `main`. It has no scripts and loads nothing from other sites. Its pictures are real app screens: take them again when a screen changes.
 
 ## Modules
 | Module | Owns |
@@ -24,9 +26,9 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and fo
 | `:core:data` | Room, bundled data, repositories, backup. The only module that stores user data. |
 | `:core:ui` | Theme, tokens and shared components. |
 | `:core:player3d` | The only module that touches the 3D player. |
-| `:core:download` | The one-time 3D download, and later the app update. The only module that uses the network. It keeps the 3D files. |
+| `:core:download` | The one-time 3D download and the app update (`AppUpdates`). The only module that uses the network. It keeps the 3D files. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates) and `about` (credits and licences) now; `today`, `workout`, `diet`, `progress`, `settings` later. |
+| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates) `about` (settings, credits and licences) and `update` (the update card) now; `today`, `workout`, `diet`, `progress` later. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 

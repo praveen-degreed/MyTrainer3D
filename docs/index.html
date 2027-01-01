@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MyTrainer3D for Android</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A free Android app with 684 exercises in 3D and a weekly workout planner. Works with no internet. No login, no ads.">
+<meta property="og:title" content="MyTrainer3D for Android">
+<meta property="og:description" content="684 exercises in 3D and a weekly planner. Free, and works with no internet.">
+<meta property="og:image" content="https://praveen-degreed.github.io/MyTrainer3D/site/preview.jpg">
+<meta name="theme-color" content="#e8eaec">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(site/barlow_regular.ttf)}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(site/barlow_semibold.ttf)}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(site/barlowcondensed_bold.ttf)}
+:root{color-scheme:light;--ink:#14171c;--soft:#4a525d;--steel:#e8eaec;--red:#d3352b;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(46px,7.2vw,104px)}
+h2{font-size:clamp(36px,4.6vw,64px)}
+h3{font-size:26px}
+a{color:inherit}a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:1240px;margin:auto}
+section,footer{padding:clamp(56px,8vw,112px) var(--gut)}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:34em;margin-top:18px}
+.get{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:19px;text-decoration:none;padding:17px 28px;border-radius:12px}
+.get:hover{background:#b92a21}
+
+.top{background:var(--steel);padding:0 var(--gut);overflow:hidden}
+nav{display:flex;align-items:center;gap:28px;padding-block:18px;position:relative;z-index:1}
+nav a{text-decoration:none;font-weight:600;padding-block:8px}nav a:hover{text-decoration:underline}
+nav .logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:19px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
+.hero .get{margin-top:30px}
+.hero small{display:block;margin-top:14px;font-size:16px;color:var(--soft)}
+.figure{margin:-70px -5vw 0 -7vw;-webkit-mask:radial-gradient(closest-side,#000 72%,#0000);mask:radial-gradient(closest-side,#000 72%,#0000)}
+.figure img{width:100%}
+
+.facts{background:var(--ink);color:#fff;padding-block:clamp(32px,4vw,52px)}
+.facts ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.num{display:block;font-size:clamp(44px,5.4vw,76px)}
+
+.form{background:var(--red);color:#fff;padding-block:0}
+.form .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.form .pic{align-self:stretch;margin-left:calc(-1*max(var(--gut),(100vw - 1240px)/2));background:#dfe3e7;position:relative;overflow:hidden;min-height:clamp(340px,46vw,620px)}
+.form .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.form .txt{padding-block:clamp(48px,7vw,96px)}
+.form li{font-weight:600;font-size:20px;padding-block:13px;border-bottom:1px solid #ffffff66}
+.form ul{margin-top:24px}
+
+.plan{overflow:clip}
+.plan .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+.phones{display:flex;justify-content:center;gap:clamp(12px,2vw,26px)}
+.phones img{width:min(46%,290px);border:7px solid var(--ink);border-radius:34px;box-shadow:0 26px 50px -22px #14171c80}
+.phones img+img{margin-top:56px;margin-bottom:-56px}
+dl{margin-top:30px}dt{font-weight:600;font-size:20px;margin-top:20px}dd{color:var(--soft);max-width:30em}
+
+.ready{background:var(--steel)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:40px}
+.cols li{display:flex;justify-content:space-between;gap:14px;padding-block:12px;border-bottom:1px solid #b4bbc5;font-weight:600}
+.cols h3{margin-bottom:8px}.cols span{font-weight:400;color:var(--soft);white-space:nowrap}
+
+.moves{background:var(--ink);color:#fff}
+.moves ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 18px;margin-top:44px}
+.moves li{font-size:16px;line-height:1.3;text-align:center}
+.moves img{width:100%;margin-bottom:10px}
+
+.own .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,96px)}
+.own ol{counter-reset:s;margin-top:26px}
+.own li{padding-block:14px;border-bottom:1px solid #dfe3e8}
+.own .lead{color:var(--soft)}.own .get{margin-top:30px}
+.own b{font-weight:600}
+
+footer{background:var(--steel);font-size:16px;padding-block:56px}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+footer h3{font-size:22px;margin-bottom:8px}
+
+@media(max-width:860px){
+  nav a:not(.logo){display:none}nav a.keep{display:block}
+  .hero{grid-template-columns:minmax(0,1fr)}.hero .figure{margin:-10px -12vw -6px}.hero>div:first-child{padding-top:14px}
+  .facts ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form .in,.plan .in,.own .in,.cols,footer .in{grid-template-columns:minmax(0,1fr)}
+  .form .in{gap:0}.form .pic{margin-inline:calc(-1*var(--gut));min-height:86vw}
+  .phones{padding-bottom:56px}
+  .moves ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Motion. Without support for scroll animations, or with motion turned off, everything is simply there. */
+@media(prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lead,.hero .get,.hero small{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+  .hero .lead{animation-delay:.12s}.hero .get{animation-delay:.22s}.hero small{animation-delay:.3s}
+  .figure{animation:near 1s cubic-bezier(.2,.8,.2,1) backwards}
+  .get{transition:transform .18s,background .18s}.get:hover{transform:translateY(-3px)}.get:active{transform:scale(.97)}
+  .moves li{transition:transform .25s}.moves li:hover{transform:translateY(-8px)}
+  @supports(animation-timeline:view()){
+    .facts li,.form h2,.form .lead,.form li,.plan h2,.plan dt,.plan dd,.ready h2,.ready .lead,.cols li,.cols h3,.moves h2,.moves .lead,.moves li,.own h2,.own li,.own .lead{
+      animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 95%}
+    .form li{animation-name:side}
+    .moves li{animation-name:pop;animation-range:entry 0% entry 80%}
+    .phones img{animation:left linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .phones img+img{animation-name:right}
+    .form .pic img{animation:close linear both;animation-timeline:view();animation-range:cover 0% cover 60%}
+  }
+}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes near{from{opacity:0;transform:scale(.86)}}
+@keyframes side{from{opacity:0;transform:translateX(70px)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes left{from{opacity:0;transform:translate(-60px,90px) rotate(-9deg)}}
+@keyframes right{from{opacity:0;transform:translate(60px,150px) rotate(9deg)}}
+@keyframes close{from{transform:scale(1.18)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <nav>
+    <a class="logo" href="#top" id="top"><img src="site/icon.svg" alt="" width="38" height="38">MyTrainer3D</a>
+    <a href="#planner">Planner</a><a href="#exercises">Exercises</a><a class="keep" href="#install">Install</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>See the move in 3D. Then do it right.</h1>
+      <p class="lead">A free Android app with 684 exercises and a weekly planner. Everything is inside the app, so it works in a gym with no signal.</p>
+      <a class="get" href="https://github.com/praveen-degreed/MyTrainer3D/releases/latest">Download for Android</a>
+      <small>Free. About 170 MB. Android 12 or newer.</small>
+    </div>
+    <picture class="figure">
+      <source media="(prefers-reduced-motion: reduce)" srcset="site/squat-still.webp">
+      <img src="site/squat.webp" width="820" height="880" alt="A 3D figure doing a barbell squat. The working leg muscles are red.">
+    </picture>
+  </div>
+</div></header>
+<main>
+<section class="facts"><ul class="in">
+  <li><span class="num">684</span>exercises, each on a male and a female body</li>
+  <li><span class="num">12</span>ready-made weekly plans</li>
+  <li><span class="num">0</span>logins, ads or trackers</li>
+  <li><span class="num">Offline</span>3D, plans and search need no internet</li>
+</ul></section>
+
+<section class="form"><div class="in">
+  <picture class="pic">
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/knees-still.webp">
+    <img src="site/knees.webp" width="864" height="720" alt="The same squat with the knees falling inward. The knees are marked in red.">
+  </picture>
+  <div class="txt">
+    <h2>It also shows you the wrong way</h2>
+    <p class="lead">Every exercise has its common mistakes in 3D, with the problem marked in red. For the barbell squat, you can see what happens when:</p>
+    <ul><li>Knees cave in</li><li>Chest falls forward</li><li>Squat is too shallow</li></ul>
+    <p class="lead">Turn the body, zoom in, or slow it down to look closer.</p>
+  </div>
+</div></section>
+
+<section class="plan" id="planner"><div class="in">
+  <div>
+    <h2>A week that bends when your week does</h2>
+    <dl>
+      <dt>Change one week, or all of them</dt><dd>Busy on Monday? Change only this week. Or keep the change for every week after it.</dd>
+      <dt>Swap for an easier or harder exercise</dt><dd>The app suggests others for the same muscle: similar, easier or harder.</dd>
+      <dt>Move, copy or rest</dt><dd>Move a workout to another day, copy it, or make it a rest day.</dd>
+      <dt>Keep your own version</dt><dd>Save a week as your own template and use it again.</dd>
+    </dl>
+  </div>
+  <div class="phones">
+    <img src="site/screen-plan.webp" width="540" height="1200" alt="The plan screen: a workout for each day from Monday to Friday, and rest at the weekend." loading="lazy">
+    <img src="site/screen-day.webp" width="540" height="1200" alt="One day: bench press, incline press, pec fly, pushdown, cable crunch and a 20 minute walk, with sets and reps." loading="lazy">
+  </div>
+</div></section>
+
+<section class="ready"><div class="in">
+  <h2>Start from a ready-made plan</h2>
+  <p class="lead">Pick one, then change anything you like. Several mix in core work and about 20 minutes of cardio.</p>
+  <div class="cols">
+    <div><h3>Beginner</h3><ul>
+      <li>Full body <span>3 days</span></li>
+      <li>Home, no equipment <span>3 days, at home</span></li>
+      <li>Easy mixed plan <span>5 days</span></li>
+      <li>Weights and cardio days <span>6 days</span></li>
+    </ul></div>
+    <div><h3>Intermediate</h3><ul>
+      <li>Gym joining chart <span>6 days</span></li>
+      <li>Mixed plan with cardio <span>5 days</span></li>
+      <li>Two muscles a day <span>6 days</span></li>
+      <li>Upper and lower <span>4 days</span></li>
+      <li>Push, pull, legs <span>3 days</span></li>
+      <li>One muscle a day <span>5 days</span></li>
+    </ul></div>
+    <div><h3>Advanced</h3><ul>
+      <li>Push, pull, legs twice <span>6 days</span></li>
+      <li>Upper, lower, push, pull, legs <span>5 days</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="moves" id="exercises"><div class="in">
+  <h2>Find it by muscle, equipment, level or movement</h2>
+  <p class="lead">Here are 12 of the 684. Muscles that work are red in the app too.</p>
+  <ul>
+    <li><img src="site/moves/barbell-bench-press.webp" alt="" width="240" height="240" loading="lazy">Barbell Bench Press</li>
+    <li><img src="site/moves/lat-pulldown.webp" alt="" width="240" height="240" loading="lazy">Lat Pulldown</li>
+    <li><img src="site/moves/dumbbell-seated-overhead-press.webp" alt="" width="240" height="240" loading="lazy">Dumbbell Seated Overhead Press</li>
+    <li><img src="site/moves/machine-leg-press.webp" alt="" width="240" height="240" loading="lazy">Machine Leg Press</li>
+    <li><img src="site/moves/dumbbell-curl.webp" alt="" width="240" height="240" loading="lazy">Dumbbell Curl</li>
+    <li><img src="site/moves/barbell-romanian-deadlift.webp" alt="" width="240" height="240" loading="lazy">Barbell Romanian Deadlift</li>
+    <li><img src="site/moves/cable-rope-pushdown.webp" alt="" width="240" height="240" loading="lazy">Cable Rope Pushdown</li>
+    <li><img src="site/moves/machine-pec-fly.webp" alt="" width="240" height="240" loading="lazy">Machine Pec Fly</li>
+    <li><img src="site/moves/push-up.webp" alt="" width="240" height="240" loading="lazy">Push Up</li>
+    <li><img src="site/moves/standing-calf-raise-machine.webp" alt="" width="240" height="240" loading="lazy">Standing Calf Raise</li>
+    <li><img src="site/moves/elbow-side-plank.webp" alt="" width="240" height="240" loading="lazy">Elbow Side Plank</li>
+    <li><img src="site/moves/incline-treadmill-walk.webp" alt="" width="240" height="240" loading="lazy">Incline Treadmill Walk</li>
+  </ul>
+</div></section>
+
+<section class="own" id="install"><div class="in">
+  <div>
+    <h2>Install it</h2>
+    <ol>
+      <li><b>Download.</b> On your phone, open the download page and tap the file that ends in <b>.apk</b>.</li>
+      <li><b>Allow it.</b> Android asks if your browser may install apps. Allow it, then go back.</li>
+      <li><b>Install.</b> Tap Install and open MyTrainer3D. You can turn on airplane mode now; it still works.</li>
+    </ol>
+    <a class="get" href="https://github.com/praveen-degreed/MyTrainer3D/releases/latest">Download for Android</a>
+  </div>
+  <div>
+    <h2>Updates come inside the app</h2>
+    <p class="lead">When you are online, the app asks GitHub once a day if there is a new version. You see what is new and decide. Your plan and saved exercises stay.</p>
+    <p class="lead">That check, and the update if you want it, is all the app uses the internet for. It sends nothing about you. Your plan stays on your phone, unless Android’s own backup saves a copy to your Google account.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="in">
+  <div><h3>Train safely</h3><p>The app gives general exercise information, not medical advice. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</p></div>
+  <div><h3>Made with open work</h3><p>3D player and bodies by <a href="https://github.com/cihataykas/talktofit-3d-exercises">Mustafa Cihat Aykaş</a> (MIT). Gym machines by <a href="https://github.com/devteamdrew/gym3d">devteamdrew</a> (MIT). Levels and steps © <a href="https://movekit.com">MoveKit</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed). <a href="site/barlow-licence.txt">Barlow fonts</a> (OFL). <a href="https://github.com/praveen-degreed/MyTrainer3D/blob/main/NOTICE.md">All credits</a>.</p></div>
+  <div><h3>Independent</h3><p>MyTrainer3D is not made, approved or sponsored by these projects, or by any other app with a similar name. <a href="https://github.com/praveen-degreed/MyTrainer3D">See the code on GitHub</a>.</p></div>
+</div></footer>
+</body>
+</html>

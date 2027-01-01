@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -48,23 +49,29 @@ import app.fitness.core.ui.Sheet
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
+/** [notice] is news about the app itself, shown above the week. */
 @Composable
-fun PlanRoute(plans: PlanRepository, onDay: (LocalDate) -> Unit, onTemplates: () -> Unit) {
+fun PlanRoute(plans: PlanRepository, onDay: (LocalDate) -> Unit, onTemplates: () -> Unit, onSettings: () -> Unit, notice: @Composable () -> Unit) {
     val model = viewModel { PlanViewModel(plans) }
     val state by model.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        state?.let { PlanScreen(it, model::moveWeek, onDay, onTemplates, model::saveTemplate) }
+        state?.let { PlanScreen(it, model::moveWeek, onDay, onTemplates, onSettings, model::saveTemplate, notice) }
     }
 }
 
 @Composable
-internal fun PlanScreen(state: PlanState, onMoveWeek: (Int) -> Unit, onDay: (LocalDate) -> Unit, onTemplates: () -> Unit, onSaveTemplate: (String) -> Unit) {
+internal fun PlanScreen(
+    state: PlanState, onMoveWeek: (Int) -> Unit, onDay: (LocalDate) -> Unit, onTemplates: () -> Unit, onSettings: () -> Unit,
+    onSaveTemplate: (String) -> Unit, notice: @Composable () -> Unit,
+) {
     var naming by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.plan_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             if (!state.empty) QuietButton(stringResource(R.string.templates), onTemplates)
+            IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings, Modifier.offset(x = 12.dp))
         }
+        notice()
         if (state.empty) NoPlan(onTemplates)
         WeekPicker(state, onMoveWeek)
         for (day in state.days) DayRow(day, day.date == state.today) { onDay(day.date) }

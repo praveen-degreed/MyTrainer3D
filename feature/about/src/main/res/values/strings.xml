@@ -1,5 +1,6 @@
 <resources>
     <string name="about_title">About and credits</string>
+    <string name="about_hint">Safety, licences and who made the 3D</string>
     <string name="about_independent">MyTrainer3D is a free, independent app. It is not made, approved or sponsored by the people and projects below, or by any other fitness app with a similar name.</string>
     <string name="about_health_title">Train safely</string>
     <string name="about_health">This app gives general exercise information, not medical advice. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</string>

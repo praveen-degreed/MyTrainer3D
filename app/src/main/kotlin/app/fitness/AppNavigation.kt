@@ -25,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import app.fitness.core.download.DownloadState
 import app.fitness.feature.about.AboutRoute
+import app.fitness.feature.about.SettingsRoute
 import app.fitness.feature.exercises.ExerciseListRoute
 import app.fitness.feature.exercises.ExerciseRoute
 import app.fitness.feature.plan.AddToPlanRoute
@@ -33,6 +34,8 @@ import app.fitness.feature.plan.PlanRoute
 import app.fitness.feature.plan.TemplateRoute
 import app.fitness.feature.plan.TemplatesRoute
 import app.fitness.feature.setup.SetupRoute
+import app.fitness.feature.update.UpdateCard
+import app.fitness.feature.update.VersionInfo
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
@@ -40,6 +43,7 @@ private const val SETUP = "setup"
 private const val PLAN = "plan"
 private const val TEMPLATES = "templates"
 private const val EXERCISES = "exercises"
+private const val SETTINGS = "settings"
 private const val ABOUT = "about"
 
 private enum class Tab(val route: String, @param:StringRes val title: Int, @param:DrawableRes val icon: Int) {
@@ -65,7 +69,9 @@ fun AppNavigation(app: FitnessApp) {
                     else controller.navigate(PLAN) { popUpTo(SETUP) { inclusive = true } }
                 })
             }
-            composable(PLAN) { PlanRoute(app.plans, { open("$PLAN/${it.toEpochDay()}") }, { open(TEMPLATES) }) }
+            composable(PLAN) {
+                PlanRoute(app.plans, { open("$PLAN/${it.toEpochDay()}") }, { open(TEMPLATES) }, { open(SETTINGS) }, notice = { UpdateCard(app.updates) })
+            }
             composable("$PLAN/{day}", listOf(navArgument("day") { type = NavType.LongType })) { entry ->
                 DayRoute(LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.plans, app.exercises, { open("$EXERCISES/$it?planning=true") }, back)
             }
@@ -77,7 +83,7 @@ fun AppNavigation(app: FitnessApp) {
                 )
             }
             composable(EXERCISES) {
-                ExerciseListRoute(app.exercises, app.preferences, app.files, { open("$EXERCISES/$it") }, openSetup, { open(ABOUT) })
+                ExerciseListRoute(app.exercises, app.preferences, app.files, { open("$EXERCISES/$it") }, openSetup, { open(SETTINGS) })
             }
             composable("$EXERCISES/{id}?planning={planning}", id + navArgument("planning") { type = NavType.BoolType; defaultValue = false }) { entry ->
                 val exercise = entry.arguments!!.getString("id")!!
@@ -85,7 +91,8 @@ fun AppNavigation(app: FitnessApp) {
                 ExerciseRoute(exercise, app.exercises, app.preferences, app.files, back, openSetup, addToPlan)
             }
             composable("$EXERCISES/{id}/add", id) { entry -> AddToPlanRoute(entry.arguments!!.getString("id")!!, app.plans, app.exercises, back) }
-            composable(ABOUT) { AboutRoute(onBack = back) }
+            composable(ABOUT) { AboutRoute(back) }
+            composable(SETTINGS) { SettingsRoute(back, { open(ABOUT) }, version = { VersionInfo(app.updates) }) }
         }
         if (Tab.entries.any { it.route == route }) Tabs(route, controller)
     }
