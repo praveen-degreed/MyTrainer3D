@@ -1,37 +1,33 @@
-# Checks every push to main. When `app.versionName` is new, it also makes the GitHub release.
+# Tests every pull request. A tag such as v1.2.3 makes the GitHub release.
 name: Build and release
 on:
+  pull_request:
   push:
-    branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: read
 
-concurrency: release
+concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    outputs:
-      version: ${{ steps.version.outputs.version }}
-      new: ${{ steps.version.outputs.new }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - id: version
-        name: Is this version new?
+      - name: Check the tag
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(sed -n 's/^app.versionName=//p' gradle.properties)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::app.versionName is not like 1.2.3"; exit 1; }
-          new=true
-          if gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name' | grep -qxF "v$version"; then new=false; fi
-          if $new && ! grep -q '^- ' "docs/releases/$version.md"; then echo "::error::docs/releases/$version.md needs lines that start with '- '"; exit 1; fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "new=$new" >> "$GITHUB_OUTPUT"
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "::error::The tag is $GITHUB_REF_NAME but app.versionName is $version"; exit 1; }
+          grep -q '^- ' "docs/releases/$version.md" || { echo "::error::docs/releases/$version.md needs lines that start with '- '"; exit 1; }
+          place=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .status)
+          [[ "$place" = identical || "$place" = behind ]] || { echo "::error::Merge into main first, then tag main"; exit 1; }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -40,10 +36,10 @@ jobs:
       - name: Test
         run: ./gradlew --console=plain test lint
       - name: Build both versions
-        if: steps.version.outputs.new == 'true'
+        if: github.ref_type == 'tag'
         run: ./gradlew --console=plain :app:assembleFullRelease :app:assembleSmallRelease
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.version.outputs.new == 'true'
+        if: github.ref_type == 'tag'
         with:
           name: unsigned
           path: app/build/outputs/apk/*/release/*-unsigned.apk
@@ -53,13 +49,11 @@ jobs:
   # Apart from the build, so that no build tool can read the signing key.
   release:
     needs: build
-    if: needs.build.outputs.new == 'true'
+    if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
-    env:
-      VERSION: ${{ needs.build.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -72,8 +66,10 @@ jobs:
         env:
           SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-        run: bash .github/sign.sh
+        run: VERSION="${GITHUB_REF_NAME#v}" bash .github/sign.sh
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v$VERSION" signed/*.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "MyTrainer3D $VERSION" --notes-file "docs/releases/$VERSION.md" --latest
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "v$version" signed/*.apk --repo "$GITHUB_REPOSITORY" --verify-tag --title "MyTrainer3D $version" --notes-file "docs/releases/$version.md" --latest

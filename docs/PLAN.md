@@ -28,6 +28,9 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 5. Diet chart.
 6. Backup. (Done early: in-app update, settings, credits and the landing page.)
 
+## Later
+- A Play Store version (decided 1 January 2027: not now). It needs a build without our own updater, an AAB file, a privacy policy and the same signing key.
+
 ## Still to decide
 - The repository may move to another owner. Do it before sharing the app, then change `app.packsUrl` and `app.releasesUrl` in `gradle.properties`: installed apps keep the old address.
 - Name: MyTrainer3D, `app.mytrainer3d`, chosen 1 January 2027. Other apps are called MyTrainer. A web search found no active trademark, but the official registers were not searched.
