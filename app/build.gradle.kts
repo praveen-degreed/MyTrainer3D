@@ -89,6 +89,7 @@ dependencies {
     implementation(project(":feature:today"))
     implementation(project(":feature:update"))
     implementation(project(":feature:workout"))
+    implementation(project(":feature:diet"))
     implementation(project(":feature:exercises"))
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)

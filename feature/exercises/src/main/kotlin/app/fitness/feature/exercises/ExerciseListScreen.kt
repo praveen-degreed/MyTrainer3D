@@ -29,8 +29,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,9 +50,9 @@ import app.fitness.core.download.Exercise3dFiles
 import app.fitness.core.model.ExerciseSection
 import app.fitness.core.model.GroupBy
 import app.fitness.core.ui.ExerciseRow
-import app.fitness.core.ui.ExerciseSearchField
 import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.Pill
+import app.fitness.core.ui.SearchField
 import app.fitness.core.ui.summary
 import app.fitness.core.ui.R as UiR
 
@@ -90,7 +90,7 @@ internal fun ExerciseListScreen(
             Text(stringResource(R.string.exercises_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings)
         }
-        ExerciseSearchField(filter.query, onSearch, Modifier.padding(horizontal = Side, vertical = 8.dp))
+        SearchField(filter.query, stringResource(UiR.string.search_exercises), onSearch, Modifier.padding(horizontal = Side, vertical = 8.dp))
         Groupings(filter.by, onGroupBy)
         if (filter.by != GroupBy.Saved) Sections(state.keys, filter, onSection)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), list) {

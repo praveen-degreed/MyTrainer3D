@@ -15,6 +15,7 @@ Templates and charts are data files, not code. Workout templates are in `core/da
 - Write our own plans. Do not copy a named program.
 
 ## Diet charts
+Dishes and charts are in `core/data/src/main/assets/food.json`, and `BundledFoodTest` checks them. Never rename or remove a dish `id`: saved meals use it.
 - Four types: vegetarian, vegetarian with egg, non-vegetarian, vegan. Four slots: breakfast, lunch, evening snack, dinner.
 - Use real South Indian dishes. Tag each with type, slot and region: Tamil Nadu, Kerala, Karnataka, Andhra and Telangana, or all.
 - Check every ingredient against the type. Ghee, curd, buttermilk and paneer are not vegan.

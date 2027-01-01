@@ -28,4 +28,19 @@
     <string name="kg">kg</string>
     <string name="rest_day">Rest day</string>
     <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="day_close">Close without saving</string>
+    <string name="leave_title">Leave without saving?</string>
+    <string name="leave_text">Your changes to this day will be lost.</string>
+    <string name="leave">Leave</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="copy">Copy</string>
+    <string name="copy_title">Copy to which day?</string>
+    <string name="changed">Changed this week only</string>
+    <string name="scope_title">Change which weeks?</string>
+    <string name="scope_text">Earlier weeks stay as they were.</string>
+    <string name="scope_this">Only this week</string>
+    <string name="scope_that">Only that week</string>
+    <string name="scope_all">This and all future weeks</string>
+    <string name="not_now">Not now</string>
 </resources>

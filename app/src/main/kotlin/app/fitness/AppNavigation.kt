@@ -28,6 +28,10 @@ import androidx.navigation.navArgument
 import app.fitness.core.download.DownloadState
 import app.fitness.feature.about.AboutRoute
 import app.fitness.feature.about.SettingsRoute
+import app.fitness.feature.diet.DietRoute
+import app.fitness.feature.diet.MealDayRoute
+import app.fitness.feature.diet.MealWeek
+import app.fitness.feature.diet.MealsToday
 import app.fitness.feature.exercises.ExerciseListRoute
 import app.fitness.feature.exercises.ExerciseRoute
 import app.fitness.feature.plan.AddToPlanRoute
@@ -52,6 +56,7 @@ private const val TODAY = "today"
 private const val PROGRESS = "progress"
 private const val PLAN = "plan"
 private const val TEMPLATES = "templates"
+private const val MEALS = "meals"
 private const val EXERCISES = "exercises"
 private const val WORKOUT = "workout"
 private const val HISTORY = "history"
@@ -73,6 +78,7 @@ fun AppNavigation(app: FitnessApp) {
     val back: () -> Unit = { controller.popBackStack() }
     val openSetup = { open(SETUP) }
     val openDay = { date: LocalDate -> open("$PLAN/${date.toEpochDay()}") }
+    val openMeals = { date: LocalDate -> open("$MEALS/${date.toEpochDay()}") }
     val openFinished = { start: Long -> open("$HISTORY/$start") }
     /** From a place where "Add to plan" makes no sense. */
     val openWhileBusy = { exercise: String -> open("$EXERCISES/$exercise?planning=true") }
@@ -91,17 +97,24 @@ fun AppNavigation(app: FitnessApp) {
                 TodayRoute(
                     app.plans, app.workouts, app.diary, app.exercises, app.preferences, app.files, openDay, openFinished, openWhileBusy,
                     onWorkout = { open(WORKOUT) }, onTemplates = { open(TEMPLATES) }, onSettings = { open(SETTINGS) }, notice = { UpdateCard(app.updates) },
+                    meals = { MealsToday(app.meals, app.diary, openMeals) },
                 )
             }
             composable(PROGRESS) { ProgressRoute(app.workouts, app.diary, app.exercises) { open(HISTORY) } }
             composable(PLAN) {
-                PlanRoute(app.plans, app.workouts, openDay, openFinished, { open(TEMPLATES) }, { open(SETTINGS) })
+                PlanRoute(app.plans, app.workouts, app.meals, openDay, openFinished, { open(TEMPLATES) }, { open(MEALS) }, { open(SETTINGS) }) { week ->
+                    MealWeek(week, app.meals, openMeals)
+                }
             }
             composable("$PLAN/{day}", listOf(navArgument("day") { type = NavType.LongType })) { entry ->
                 DayRoute(
                     LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.plans, app.workouts, app.exercises, openWhileBusy,
                     onWorkout = { controller.navigate(WORKOUT) { popUpTo("$PLAN/{day}") { inclusive = true } } }, back,
                 )
+            }
+            composable(MEALS) { DietRoute(app.meals, back) }
+            composable("$MEALS/{day}", listOf(navArgument("day") { type = NavType.LongType })) { entry ->
+                MealDayRoute(LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.meals, back)
             }
             composable(WORKOUT) {
                 WorkoutRoute(

@@ -1,0 +1,45 @@
+<resources>
+    <string name="diet_title">Diet chart</string>
+    <string name="diet_intro">South Indian meals for the whole week. Pick one, then change any meal. There is no calorie counting.</string>
+    <string name="diet_ask">Ask a doctor or dietitian first if you are under 18, pregnant or breastfeeding, have diabetes or kidney disease, or have had an eating disorder. Check every meal for your allergies.</string>
+    <string name="diet_sample">These are sample meals, not personal advice. No dietitian has checked them. In vegan dishes, use oil and not ghee, and no curd. Vegans need a planned source of vitamin B12 and iodine.</string>
+    <string name="diet_in_use">In use · %1$s</string>
+    <string name="diet_use">Use</string>
+    <string name="diet_use_label">Use the %1$s chart</string>
+    <string name="diet_replace">Use the %1$s chart?</string>
+    <string name="diet_replace_text">It replaces your meals from today on. Earlier days stay as they were.</string>
+    <string name="diet_replace_yes">Use this chart</string>
+    <string name="diet_off">Turn off the diet chart</string>
+    <string name="diet_on">Show my meals again</string>
+
+    <string name="vegan">Vegan</string>
+    <string name="vegetarian">Vegetarian</string>
+    <string name="with_egg">Vegetarian with egg</string>
+    <string name="non_vegetarian">Non-vegetarian</string>
+    <string name="breakfast">Breakfast</string>
+    <string name="lunch">Lunch</string>
+    <string name="snack">Evening snack</string>
+    <string name="dinner">Dinner</string>
+    <string name="south_india">All South India</string>
+    <string name="tamil_nadu">Tamil Nadu</string>
+    <string name="kerala">Kerala</string>
+    <string name="karnataka">Karnataka</string>
+    <string name="andhra_telangana">Andhra, Telangana</string>
+
+    <string name="meals_today">Meals today</string>
+    <string name="eaten">Eaten: %1$s</string>
+    <string name="no_meal">No meal planned</string>
+    <string name="no_meals">No meals planned</string>
+    <string name="no_meals_hint">Tap to add meals</string>
+    <string name="own_meal">Your own meal</string>
+    <string name="copy_meals">Copy to another day</string>
+    <string name="copy_meals_text">All meals on that day are replaced.</string>
+
+    <string name="meal_search">Search, or type your own meal</string>
+    <string name="meal_any">Show all food</string>
+    <string name="meal_mine">Only my diet</string>
+    <string name="meal_own">Use “%1$s”</string>
+    <string name="meal_clear">No meal here</string>
+    <string name="meal_clear_hint">Leave this one empty</string>
+    <string name="meal_none">Nothing found. Try All South India, or type your own meal.</string>
+</resources>

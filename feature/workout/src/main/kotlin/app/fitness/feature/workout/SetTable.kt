@@ -1,7 +1,6 @@
 package app.fitness.feature.workout
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,11 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,18 +20,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.fitness.core.model.Goal
 import app.fitness.core.model.hasWeight
 import app.fitness.core.ui.NumberField
+import app.fitness.core.ui.Tick
 import app.fitness.core.ui.kg
 import app.fitness.core.ui.text
 import app.fitness.core.ui.R as UiR
@@ -74,7 +66,7 @@ internal fun SetTable(state: WorkoutState, model: WorkoutViewModel) {
                     NumberField(set.amount.toDouble().takeIf { it > 0 }, stringResource(R.string.set_amount, i + 1, unit), false, Modifier.weight(1f)) { amount ->
                         model.change { it.setAmount(i, amount?.toInt() ?: 0) }
                     }
-                    Tick(i, set.done, set.done || set.amount > 0) { model.tick(i) }
+                    Tick(set.done, stringResource(if (set.done) R.string.set_undo else R.string.set_finish, i + 1), set.done || set.amount > 0) { model.tick(i) }
                 }
                 if (!wide && before != null) Text(stringResource(R.string.last_time_was, before), Modifier.padding(start = 8.dp), MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -89,15 +81,3 @@ private fun Line(content: @Composable RowScope.() -> Unit) =
 @Composable
 private fun Head(text: Int, modifier: Modifier, align: TextAlign = TextAlign.Start) =
     Text(stringResource(text), modifier, MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align, softWrap = false, overflow = TextOverflow.Visible, style = MaterialTheme.typography.bodyMedium)
-
-@Composable
-private fun Tick(index: Int, done: Boolean, enabled: Boolean, onTick: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    val label = stringResource(if (done) R.string.set_undo else R.string.set_finish, index + 1)
-    val focus = LocalFocusManager.current
-    Box(
-        Modifier.size(48.dp).clip(Corner).background(if (done) colors.primary else colors.surface).border(2.dp, if (done) colors.primary else colors.outline, Corner)
-            .toggleable(done, enabled, Role.Checkbox) { focus.clearFocus(); onTick() }.semantics { contentDescription = label },
-        Alignment.Center,
-    ) { Icon(painterResource(UiR.drawable.ic_check), null, tint = if (done) colors.onPrimary else if (enabled) colors.onSurface else colors.outline) }
-}

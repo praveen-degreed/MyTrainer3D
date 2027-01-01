@@ -8,14 +8,14 @@ import app.fitness.core.model.Exercise
 import app.fitness.core.model.Plan
 import app.fitness.core.model.Week
 import app.fitness.core.model.WorkoutTemplate
+import java.time.DayOfWeek
+import java.time.LocalDate
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.DayOfWeek
-import java.time.LocalDate
 
 /** The user's own come first, then the ready-made ones from easy to hard. */
 internal data class TemplatesState(val templates: List<WorkoutTemplate>, val exercises: Map<String, Exercise>)
