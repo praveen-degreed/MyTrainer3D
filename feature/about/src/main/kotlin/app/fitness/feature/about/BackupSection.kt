@@ -26,11 +26,9 @@ import app.fitness.core.model.Backup
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
+import app.fitness.core.ui.lastSaved
 import app.fitness.core.ui.long
-import app.fitness.core.ui.short
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import app.fitness.core.ui.R as UiR
 
 @Composable
@@ -72,11 +70,17 @@ private fun Automatic(status: AutoBackupStatus, onChoose: () -> Unit, onTurnOff:
         return
     }
     Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }) {
-        Text(stringResource(if (status.failed) R.string.backup_automatic_failed else R.string.backup_automatic_is_on), style = MaterialTheme.typography.titleMedium)
-        status.savedAt?.let {
-            val time = Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())
-            Text(stringResource(R.string.backup_automatic_last, time.toLocalDate().long, time.toLocalTime().short))
+        val text = when {
+            status.inCloud -> if (status.failed) R.string.backup_cloud_failed else R.string.backup_cloud_is_on
+            else -> if (status.failed) R.string.backup_automatic_failed else R.string.backup_automatic_is_on
         }
+        Text(stringResource(text), style = MaterialTheme.typography.titleMedium)
+        status.savedAt?.let { Text(lastSaved(it)) }
+    }
+    if (status.inCloud) {
+        QuietButton(stringResource(R.string.backup_cloud_off), onTurnOff, Modifier.fillMaxWidth())
+        Text(stringResource(R.string.backup_cloud_off_text), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+        return
     }
     if (status.failed) MainButton(stringResource(R.string.backup_automatic_again), onChoose, Modifier.fillMaxWidth())
     QuietButton(stringResource(R.string.backup_automatic_off), onTurnOff, Modifier.fillMaxWidth())

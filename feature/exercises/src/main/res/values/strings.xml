@@ -22,8 +22,8 @@
     <string name="speed_normal">1×</string>
     <string name="speed_slow">0.5×</string>
     <string name="speed_label">Speed %1$s</string>
-    <string name="body_male">Male</string>
-    <string name="body_female">Female</string>
+    <string name="full_screen">Full screen</string>
+    <string name="full_screen_close">Close full screen</string>
     <string name="form_correct">Correct form</string>
     <string name="form_wrong">Wrong form</string>
     <string name="muscles_worked">Muscles worked</string>

@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -43,11 +44,12 @@ import app.fitness.core.data.Preferences
 import app.fitness.core.data.WorkoutRepository
 import app.fitness.core.download.Exercise3dFiles
 import app.fitness.core.player3d.ExerciseScene
+import app.fitness.core.ui.Avatar
 import app.fitness.core.ui.ExerciseRow
-import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.amount
+import app.fitness.core.ui.greeting
 import app.fitness.core.ui.long
 import app.fitness.core.ui.shortName
 import app.fitness.core.ui.target
@@ -60,7 +62,7 @@ import app.fitness.core.ui.R as UiR
 fun TodayRoute(
     plans: PlanRepository, workouts: WorkoutRepository, diary: DiaryRepository, exercises: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles,
     onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit, onExercise: (String) -> Unit, onWorkout: () -> Unit,
-    onTemplates: () -> Unit, onSettings: () -> Unit, notice: @Composable () -> Unit, meals: @Composable () -> Unit,
+    onTemplates: () -> Unit, onProfile: () -> Unit, notice: @Composable () -> Unit, meals: @Composable () -> Unit,
 ) {
     val model = viewModel { TodayViewModel(plans, workouts, diary, exercises, preferences) }
     val state by model.state.collectAsStateWithLifecycle()
@@ -72,13 +74,17 @@ fun TodayRoute(
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant)) {
                 Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(now.date.long, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-                    IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings)
+                    Column(Modifier.weight(1f)) {
+                        Text(now.date.long, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(now.part.greeting(now.profile.name), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
+                    }
+                    val profile = stringResource(UiR.string.profile)
+                    Box(Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onProfile).padding(8.dp).semantics { contentDescription = profile }) { Avatar(now.profile.name, 44.dp) }
                 }
                 WeekStrip(now) { day -> day.done?.let { onFinished(it.startedAt) } ?: onDay(day.date) }
                 val first = (today.done?.exercises?.first()?.exercise ?: today.workout.exercises.firstOrNull()?.exercise)?.let(now.exercises::get)
                 if (first != null) Box {
-                    ExerciseScene(first, files, now.body)
+                    ExerciseScene(first, files, now.profile.body)
                     // A drag here scrolls the page. The figure can be turned on the page of the exercise.
                     Box(Modifier.matchParentSize().clickable { onExercise(first.id) }.semantics { contentDescription = first.name })
                 }

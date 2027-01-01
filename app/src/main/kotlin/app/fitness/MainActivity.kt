@@ -15,6 +15,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        (application as FitnessApp).updates.checkDaily()
+        val app = application as FitnessApp
+        app.lock.opened()
+        app.updates.checkDaily()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Turning the phone also stops the screen for a moment.
+        if (!isChangingConfigurations) (application as FitnessApp).lock.left()
     }
 }

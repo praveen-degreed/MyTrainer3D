@@ -80,6 +80,21 @@ class AutoBackupTest {
     }
 
     @Test
+    fun `after a backup is loaded it is on at once, even without internet`() = runBlocking {
+        val auto = start()
+        auto.turnOn("old")
+        drive.works = false
+        auto.resume("a")
+        assertEquals("a", auto.status.first().file)
+        assertEquals(listOf("old"), drive.released)
+        until { auto.status.first().failed }
+        drive.works = true
+        content.value = minutes(2)
+        until { !auto.status.first().failed }
+        assertEquals(minutes(2), drive.written.last())
+    }
+
+    @Test
     fun `an app without data does not replace a backup`() = runBlocking {
         start().turnOn("a")
         content.value = empty

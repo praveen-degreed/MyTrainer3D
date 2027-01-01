@@ -2,7 +2,10 @@ package app.fitness
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -12,11 +15,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -28,10 +33,18 @@ import androidx.navigation.navArgument
 import app.fitness.core.download.DownloadState
 import app.fitness.feature.about.AboutRoute
 import app.fitness.feature.about.SettingsRoute
+import app.fitness.feature.account.FirstStart
+import app.fitness.feature.account.HideInRecents
+import app.fitness.feature.account.LockOffer
+import app.fitness.feature.account.LockScreen
+import app.fitness.feature.account.NameAndBodyRoute
+import app.fitness.feature.account.ProfileRoute
 import app.fitness.feature.diet.DietRoute
+import app.fitness.feature.diet.DietRow
 import app.fitness.feature.diet.MealDayRoute
 import app.fitness.feature.diet.MealWeek
 import app.fitness.feature.diet.MealsToday
+import app.fitness.feature.diet.NextMeal
 import app.fitness.feature.exercises.ExerciseListRoute
 import app.fitness.feature.exercises.ExerciseRoute
 import app.fitness.feature.plan.AddToPlanRoute
@@ -60,6 +73,8 @@ private const val WORKOUT = "workout"
 private const val HISTORY = "history"
 private const val SETTINGS = "settings"
 private const val ABOUT = "about"
+private const val PROFILE = "profile"
+private const val NAME = "name"
 
 private enum class Tab(val route: String, @param:StringRes val title: Int, @param:DrawableRes val icon: Int) {
     Today(TODAY, UiR.string.today, UiR.drawable.ic_today),
@@ -68,8 +83,39 @@ private enum class Tab(val route: String, @param:StringRes val title: Int, @para
     Progress(PROGRESS, R.string.tab_progress, UiR.drawable.ic_progress),
 }
 
+/** The lock comes before everything else, and then the questions of the first start. */
 @Composable
 fun AppNavigation(app: FitnessApp) {
+    val locked by app.lock.locked.collectAsStateWithLifecycle()
+    // Brings the user back to the screen that they left.
+    val screens = rememberSaveableStateHolder()
+    HideInRecents(app.preferences)
+    when (locked) {
+        null -> Blank()
+        true -> LockScreen(app.lock::unlock)
+        false -> screens.SaveableStateProvider("open") { Opened(app) }
+    }
+}
+
+@Composable
+private fun Blank() = Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+
+@Composable
+private fun Opened(app: FitnessApp) {
+    val introduced by app.introduced.collectAsStateWithLifecycle()
+    when (introduced) {
+        null -> Blank()
+        // The app opens by itself as soon as the answers are saved.
+        false -> FirstStart(app.google, app.backups, app.autoBackup, app.preferences, app.exercises, app.files)
+        true -> {
+            Screens(app)
+            LockOffer(app.preferences, app.autoBackup)
+        }
+    }
+}
+
+@Composable
+private fun Screens(app: FitnessApp) {
     val controller = rememberNavController()
     val start = remember { if (app.files.state.value is DownloadState.Ready) TODAY else SETUP }
     val open = { route: String -> controller.navigate(route) { launchSingleTop = true } }
@@ -94,7 +140,7 @@ fun AppNavigation(app: FitnessApp) {
             composable(TODAY) {
                 TodayRoute(
                     app.plans, app.workouts, app.diary, app.exercises, app.preferences, app.files, openDay, openFinished, openWhileBusy,
-                    onWorkout = { open(WORKOUT) }, onTemplates = { open(TEMPLATES) }, onSettings = { open(SETTINGS) }, notice = { app.updates.Notice() },
+                    onWorkout = { open(WORKOUT) }, onTemplates = { open(TEMPLATES) }, onProfile = { open(PROFILE) }, notice = { app.updates.Notice() },
                     meals = { MealsToday(app.meals, app.diary, openMeals) },
                 )
             }
@@ -142,6 +188,14 @@ fun AppNavigation(app: FitnessApp) {
             }
             composable("$EXERCISES/{id}/add", id) { entry -> AddToPlanRoute(entry.arguments!!.getString("id")!!, app.plans, app.exercises, back) }
             composable(ABOUT) { AboutRoute(back) }
+            composable(PROFILE) {
+                ProfileRoute(
+                    app.plans, app.workouts, app.diary, app.preferences, app.autoBackup, app.backups, app.google, back,
+                    onWorkout = { open(WORKOUT) }, onPlans = { open(TEMPLATES) }, onEdit = { open(NAME) }, onSettings = { open(SETTINGS) },
+                    meal = { NextMeal(app.meals, app.diary, openMeals) }, diet = { DietRow(app.meals) { open(MEALS) } },
+                )
+            }
+            composable(NAME) { NameAndBodyRoute(app.preferences, app.exercises, app.files, back) }
             composable(SETTINGS) { SettingsRoute(app.backups, app.autoBackup, back, { open(ABOUT) }, version = { app.updates.Version() }) }
         }
         if (Tab.entries.any { it.route == route }) {

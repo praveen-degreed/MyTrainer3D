@@ -5,7 +5,7 @@
     <string name="about_health_title">Train safely</string>
     <string name="about_health">This app gives general exercise information, not medical advice. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">What you write down stays on this phone. The app has no login, ads or tracking, and sends us nothing about you. If you turn on automatic backup, a copy is also in the file you chose, such as in your Google Drive. Android’s own backup may keep a copy in your Google account.</string>
+    <string name="about_privacy">What you write down stays on this phone. There are no ads and no tracking, and we receive nothing about you. If you log in with Google, the app reads your name and keeps a backup in a hidden folder of your own Google Drive. If you choose a file for automatic backup, a copy is there. Android’s own backup may keep a copy in your Google account.</string>
     <string name="about_privacy_open">Read the privacy policy</string>
     <string name="about_credits">Made with the work of</string>
     <string name="about_read_licence">Read the licence</string>
@@ -21,13 +21,18 @@
     <string name="credit_barlow_text">The Barlow Project Authors, github.com/jpt/barlow. SIL Open Font License 1.1.</string>
     <string name="credit_libraries">Software libraries</string>
     <string name="credit_libraries_text">AndroidX and Jetpack Compose by the Android Open Source Project, Kotlin by JetBrains, Coil by its contributors, Okio by Square, Guava and Accompanist by Google, and JSpecify. Apache License 2.0.</string>
+    <string name="credit_play">Google login</string>
+    <string name="credit_play_text">Google Play services libraries by Google. Android Software Development Kit License, https://developer.android.com/studio/terms.html. “Google” and the G logo are trademarks of Google LLC. Google did not make or approve this app.</string>
 
     <string name="backup_title">Backup</string>
     <string name="backup_text">Your plan, meals, workouts and daily tracker are on this phone. Keep a copy in your Google Drive, and load it on a new phone. The file is not locked, so keep it in a private place.</string>
     <string name="backup_automatic_text">Choose Google Drive and tap Save, only once. After that the app saves there by itself when something changes.</string>
     <string name="backup_automatic_on">Turn on automatic backup</string>
     <string name="backup_automatic_is_on">Automatic backup is on</string>
-    <string name="backup_automatic_last">Last saved: %1$s, %2$s</string>
+    <string name="backup_cloud_is_on">Automatic backup to your Google Drive is on</string>
+    <string name="backup_cloud_failed">The last automatic backup did not work. Check your internet. The app tries again after your next change, and when you open it. If this stays, log in again in your profile.</string>
+    <string name="backup_cloud_off">Log out of Google</string>
+    <string name="backup_cloud_off_text">Your data stays on this phone, and the last backup stays in your Google Drive.</string>
     <string name="backup_automatic_failed">The last automatic backup did not work. The app tries again. If this stays, choose the file again.</string>
     <string name="backup_automatic_again">Choose the file again</string>
     <string name="backup_automatic_off">Turn off automatic backup</string>

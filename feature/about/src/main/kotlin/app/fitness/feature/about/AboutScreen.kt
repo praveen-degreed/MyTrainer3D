@@ -39,6 +39,7 @@ private enum class Credit(@param:StringRes val title: Int, @param:StringRes val 
     MoveKit(R.string.credit_movekit, R.string.credit_movekit_text, null),
     Barlow(R.string.credit_barlow, R.string.credit_barlow_text, "barlow.txt"),
     Libraries(R.string.credit_libraries, R.string.credit_libraries_text, "apache-2.0.txt"),
+    Play(R.string.credit_play, R.string.credit_play_text, null),
 }
 
 @Composable

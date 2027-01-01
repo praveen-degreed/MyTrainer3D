@@ -5,6 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalTime
 import java.time.DayOfWeek
 import java.time.LocalDate
 
@@ -57,5 +58,16 @@ class MealsTest {
         val old = Json.decodeFromString<Diary>("""{"days":{"${friday.toEpochDay()}":{"weight":74.5,"minutes":15}}}""")
         assertEquals(DayLog(weight = 74.5, minutes = 15), old[friday])
         assertEquals(setOf(MealSlot.Lunch), old.change(friday) { it.toggle(MealSlot.Lunch) }[friday].eaten)
+    }
+
+    @Test
+    fun `the next meal is the first one that is not too late and not eaten`() {
+        val day = DayMeals(mapOf(MealSlot.Breakfast to Meal("idli"), MealSlot.Lunch to Meal("rice"), MealSlot.Dinner to Meal("dosa")))
+        fun next(time: String, vararg eaten: MealSlot) = day.next(LocalTime.parse(time), eaten.toSet())
+        assertEquals(MealSlot.Breakfast, next("08:00"))
+        assertEquals(MealSlot.Lunch, next("08:00", MealSlot.Breakfast))
+        assertEquals(MealSlot.Lunch, next("11:00"))
+        assertEquals(MealSlot.Dinner, next("17:00"))
+        assertEquals(null, next("21:00", MealSlot.Dinner))
     }
 }

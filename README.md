@@ -1,6 +1,6 @@
 # MyTrainer3D
 
-A free Android fitness app with 684 exercises in 3D, a weekly workout planner and a workout screen with timers. It works with no internet. No login, no ads, no tracking.
+A free Android fitness app with 684 exercises in 3D, a weekly workout planner and a workout screen with timers. It works with no internet. No login needed, no ads, no tracking.
 
 **[Website](https://praveen-degreed.github.io/MyTrainer3D/)** · **[Download for Android](https://github.com/praveen-degreed/MyTrainer3D/releases/latest)**
 
@@ -45,6 +45,11 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 - South Indian meals for the whole week: vegetarian, vegetarian with egg, non-vegetarian or vegan.
 - Swap any meal, mix in other food, type your own, or copy a day. Portions are in idli, cups and pieces. No calorie counting.
 
+**Your profile**
+- A greeting with your name, and your day in one look: workout, next meal, water, active minutes and weight.
+- A male or female body in 3D, and every exercise in full screen.
+- An optional lock with your fingerprint or the PIN of your phone.
+
 **Backup**
 - Automatic: choose a file in your Google Drive once, and the app saves to it after every change. No login in the app.
 - Or save a file yourself when you want. Load either one on a new phone.
@@ -82,7 +87,7 @@ cd MyTrainer3D
 |---|---|
 | `./gradlew assembleFullDebug` | The main app, with all 3D files inside |
 | `./gradlew assembleSmallDebug` | A small app that downloads the 3D files once |
-| `./gradlew bundlePlayRelease` | The file for Google Play: no internet permission and no updater |
+| `./gradlew bundlePlayRelease` | The file for Google Play: no updater of its own |
 | `./gradlew test lint` | Tests and code checks |
 
 Built with Kotlin and Jetpack Compose.

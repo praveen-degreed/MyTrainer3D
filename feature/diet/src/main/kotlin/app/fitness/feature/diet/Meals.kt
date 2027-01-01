@@ -28,9 +28,11 @@ import app.fitness.core.model.Meal
 import app.fitness.core.model.MealSlot
 import app.fitness.core.model.Week
 import app.fitness.core.ui.DayRow
+import app.fitness.core.ui.LinkRow
 import app.fitness.core.ui.Tick
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 
 /** The meals of today with a box to tick. Shows nothing without a diet chart. */
 @Composable
@@ -45,6 +47,29 @@ fun MealsToday(meals: MealRepository, diary: DiaryRepository, onDay: (LocalDate)
     for (slot in MealSlot.entries) MealRow(slot, day[slot], food, { onDay(today) }) {
         if (day[slot] != null) Tick(slot in written[today].eaten, stringResource(R.string.eaten, slot.label())) { diary.change(today) { it.toggle(slot) } }
     }
+}
+
+/** The next planned meal of today. Shows nothing without a diet chart, or when nothing is left. */
+@Composable
+fun NextMeal(meals: MealRepository, diary: DiaryRepository, onDay: (LocalDate) -> Unit) {
+    val model = viewModel { DietViewModel(meals) }
+    val state by model.state.collectAsStateWithLifecycle()
+    val written by diary.diary.collectAsStateWithLifecycle(Diary())
+    val (today, plan, food) = state ?: return
+    if (!plan.on) return
+    val day = plan.day(today)
+    val slot = day.next(LocalTime.now(), written[today].eaten) ?: return
+    LinkRow(food.title(day[slot]), stringResource(R.string.next_meal, slot.label()), { onDay(today) })
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+}
+
+/** The diet chart that is in use. */
+@Composable
+fun DietRow(meals: MealRepository, onOpen: () -> Unit) {
+    val model = viewModel { DietViewModel(meals) }
+    val state by model.state.collectAsStateWithLifecycle()
+    val plan = state?.plan ?: return
+    LinkRow(stringResource(R.string.diet_title), if (plan.on) plan.kind.label() else stringResource(R.string.diet_none), onOpen)
 }
 
 /** The meals of a week, one row for each day. */

@@ -3,14 +3,18 @@ package app.fitness.core.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import app.fitness.core.model.Body
+import app.fitness.core.model.DayPart
 import app.fitness.core.model.DoneSet
 import app.fitness.core.model.FinishedWorkout
 import app.fitness.core.model.Goal
 import app.fitness.core.model.PlannedExercise
 import app.fitness.core.model.Workout
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
@@ -72,3 +76,26 @@ fun PlannedExercise.target() = (if (isCardio && sets == 1) "" else "$sets × ") 
 
 @Composable
 fun FinishedWorkout.title() = name.ifBlank { stringResource(R.string.workout) }
+
+/** Such as "Good morning, Asha". */
+@Composable
+fun DayPart.greeting(name: String): String {
+    val text = stringResource(
+        when (this) {
+            DayPart.Morning -> R.string.good_morning
+            DayPart.Afternoon -> R.string.good_afternoon
+            DayPart.Evening -> R.string.good_evening
+        },
+    )
+    return if (name.isEmpty()) text else "$text, $name"
+}
+
+/** When the last backup was made. [at] is in milliseconds. */
+@Composable
+fun lastSaved(at: Long): String {
+    val time = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())
+    return stringResource(R.string.last_saved, time.toLocalDate().long, time.toLocalTime().short)
+}
+
+val Body.label
+    @Composable get() = stringResource(if (this == Body.Male) R.string.body_male else R.string.body_female)

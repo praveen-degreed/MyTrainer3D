@@ -3,6 +3,7 @@ package app.fitness.core.data
 import android.content.Context
 import android.net.Uri
 import app.fitness.core.model.Backup
+import app.fitness.core.model.Profile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -37,8 +38,8 @@ class BackupRepository(
         combine(plans.plan, meals.plan, diary.diary, workouts.history) { plan, meals, diary, history ->
             Backup(Backup.APP, Backup.VERSION, LocalDate.now().toEpochDay(), plan, meals, diary, history)
         },
-        preferences.savedExercises, preferences.body, preferences.trackers,
-    ) { backup, saved, body, trackers -> backup.copy(savedExercises = saved, body = body, trackers = trackers) }
+        preferences.savedExercises, preferences.profile, preferences.trackers,
+    ) { backup, saved, profile, trackers -> backup.copy(savedExercises = saved, body = profile.body, trackers = trackers, name = profile.name) }
 
     /** False when the file could not be written. */
     suspend fun write(file: Uri): Boolean = write(file, content.first())
@@ -56,13 +57,16 @@ class BackupRepository(
         input.use { readBackup(it) }
     }
 
+    /** The same for the text of a [CloudFile]. */
+    fun read(text: String): BackupFile = decodeBackup(text)
+
     /** Replaces everything of the user. */
     suspend fun restore(backup: Backup) {
         plans.update { backup.plan }
         meals.update { backup.meals }
         diary.replace(backup.diary)
         workouts.replaceHistory(backup.history)
-        preferences.replace(backup.savedExercises, backup.body, backup.trackers)
+        preferences.replace(backup.savedExercises, Profile(backup.name, backup.body), backup.trackers)
     }
 
     /** The app that keeps the chosen file can fail in its own ways. */

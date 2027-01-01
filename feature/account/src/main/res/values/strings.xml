@@ -1,0 +1,56 @@
+<resources>
+    <string name="profile_welcome">Welcome to MyTrainer3D</string>
+    <string name="profile_name">Your name (optional)</string>
+    <string name="profile_body">Show the exercises on</string>
+    <string name="profile_private">You can change this later in your profile.</string>
+    <string name="profile_start">Start</string>
+    <string name="profile_edit">Name and 3D body</string>
+
+    <string name="login_google">Continue with Google</string>
+    <string name="login_text">Log in to fill in your name and keep a backup in your own Google Drive.</string>
+    <string name="login_private">We never receive your data. It goes only to your phone and your own Google Drive.</string>
+    <string name="login_without">Continue without login</string>
+    <string name="login_busy">Talking to Google…</string>
+    <string name="login_no_internet">Google could not be reached. Check your internet and try again.</string>
+    <string name="login_not_allowed">You are not logged in. To keep a backup, allow the app to save its own file in your Google Drive.</string>
+    <string name="login_not_possible">Google login does not work on this phone. You can use the app without it.</string>
+    <string name="login_too_new">Your backup is from a newer version of the app. Update the app first, then log in again. Nothing was changed.</string>
+    <string name="login_not_loaded">The backup was not fully loaded. Make some space on your phone and try again.</string>
+    <string name="login_found">Welcome back</string>
+    <string name="login_found_text">We found your backup from %1$s %2$d. Loading it replaces what is in the app on this phone.</string>
+    <string name="login_load">Load my backup</string>
+    <string name="login_keep">Keep what is on this phone</string>
+    <string name="login_keep_text">If you keep what is on this phone, it replaces your old backup.</string>
+
+    <string name="my_plans">My plans</string>
+    <string name="my_workouts">Workout plan</string>
+    <plurals name="workouts_this_week"><item quantity="one">%1$d workout this week</item><item quantity="other">%1$d workouts this week</item></plurals>
+    <string name="my_plan_none">Pick a ready-made plan</string>
+    <string name="nothing_planned">Nothing planned today</string>
+    <string name="finished_today">Done today</string>
+    <string name="tile_water">Water</string>
+    <string name="tile_glasses">glasses</string>
+    <string name="tile_active">Active</string>
+    <string name="tile_minutes">minutes</string>
+    <string name="tile_sleep">Sleep</string>
+    <string name="tile_hours">hours</string>
+    <string name="tile_weight">Weight</string>
+    <string name="start_short">Start</string>
+    <string name="continue_short">Continue</string>
+
+    <string name="my_backup">Backup</string>
+    <string name="my_backup_on">Backup is on</string>
+    <string name="my_backup_soon">Saves in a moment</string>
+    <string name="my_backup_off">Backup is off</string>
+    <string name="my_backup_off_hint">Keep a copy in your Google Drive</string>
+    <string name="my_backup_failed">The last backup did not work</string>
+    <string name="my_backup_failed_hint">The app tries again after your next change</string>
+
+    <string name="lock_title">Lock with your fingerprint</string>
+    <string name="lock_hint">Or the PIN of your phone. Asks when you open the app, and never in the middle of a workout.</string>
+    <string name="lock_offer">Lock the app with your fingerprint?</string>
+    <string name="lock_turn_on">Turn on the lock</string>
+    <string name="lock_locked">MyTrainer3D is locked</string>
+    <string name="lock_open">Unlock</string>
+    <string name="lock_none">First set a fingerprint or a PIN in the settings of your phone.</string>
+</resources>
