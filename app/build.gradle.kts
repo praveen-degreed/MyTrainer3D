@@ -24,7 +24,11 @@ android {
         create("full") { isDefault = true }
         // Downloads the 3D files once.
         create("small")
+        // For Google Play. Everything inside, no internet permission, and Play does the updates.
+        create("play")
     }
+    // What only the two versions from GitHub have: the app updates itself.
+    for (name in listOf("full", "small")) sourceSets[name].kotlin.srcDir("src/github/kotlin")
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -56,7 +60,7 @@ val packNames = Regex("\"file\": \"([^\"]+)\"").findAll(rootProject.file("core/d
 val unpackPacks = tasks.register<UnpackPacks>("unpackPacks") { packs.from(packNames.map { rootProject.file("3d/$it") }) }
 
 androidComponents {
-    onVariants(selector().withFlavor("files" to "full")) { it.sources.assets?.addGeneratedSourceDirectory(unpackPacks, UnpackPacks::output) }
+    for (name in listOf("full", "play")) onVariants(selector().withFlavor("files" to name)) { it.sources.assets?.addGeneratedSourceDirectory(unpackPacks, UnpackPacks::output) }
 }
 
 /** All modules share one list of texts in the app. Of two with the same name Android keeps only one, without a warning. */
@@ -74,7 +78,7 @@ abstract class CheckTextNames : DefaultTask() {
 }
 
 val checkTextNames = tasks.register<CheckTextNames>("checkTextNames") {
-    texts.from(rootProject.fileTree(rootDir) { include("app/src/main/res/values/strings.xml", "core/*/src/main/res/values/strings.xml", "feature/*/src/main/res/values/strings.xml") })
+    texts.from(rootProject.fileTree(rootDir) { include("app/src/*/res/values/strings.xml", "core/*/src/main/res/values/strings.xml", "feature/*/src/main/res/values/strings.xml") })
 }
 tasks.named("preBuild") { dependsOn(checkTextNames) }
 
@@ -87,7 +91,7 @@ dependencies {
     implementation(project(":feature:progress"))
     implementation(project(":feature:setup"))
     implementation(project(":feature:today"))
-    implementation(project(":feature:update"))
+    for (name in listOf("full", "small")) "${name}Implementation"(project(":feature:update"))
     implementation(project(":feature:workout"))
     implementation(project(":feature:diet"))
     implementation(project(":feature:exercises"))

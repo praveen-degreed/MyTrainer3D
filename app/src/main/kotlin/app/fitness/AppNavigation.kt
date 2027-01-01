@@ -42,8 +42,6 @@ import app.fitness.feature.plan.TemplatesRoute
 import app.fitness.feature.progress.ProgressRoute
 import app.fitness.feature.setup.SetupRoute
 import app.fitness.feature.today.TodayRoute
-import app.fitness.feature.update.UpdateCard
-import app.fitness.feature.update.VersionInfo
 import app.fitness.feature.workout.FinishedRoute
 import app.fitness.feature.workout.HistoryRoute
 import app.fitness.feature.workout.ResumeBar
@@ -96,7 +94,7 @@ fun AppNavigation(app: FitnessApp) {
             composable(TODAY) {
                 TodayRoute(
                     app.plans, app.workouts, app.diary, app.exercises, app.preferences, app.files, openDay, openFinished, openWhileBusy,
-                    onWorkout = { open(WORKOUT) }, onTemplates = { open(TEMPLATES) }, onSettings = { open(SETTINGS) }, notice = { UpdateCard(app.updates) },
+                    onWorkout = { open(WORKOUT) }, onTemplates = { open(TEMPLATES) }, onSettings = { open(SETTINGS) }, notice = { app.updates.Notice() },
                     meals = { MealsToday(app.meals, app.diary, openMeals) },
                 )
             }
@@ -144,7 +142,7 @@ fun AppNavigation(app: FitnessApp) {
             }
             composable("$EXERCISES/{id}/add", id) { entry -> AddToPlanRoute(entry.arguments!!.getString("id")!!, app.plans, app.exercises, back) }
             composable(ABOUT) { AboutRoute(back) }
-            composable(SETTINGS) { SettingsRoute(app.backups, back, { open(ABOUT) }, version = { VersionInfo(app.updates) }) }
+            composable(SETTINGS) { SettingsRoute(app.backups, back, { open(ABOUT) }, version = { app.updates.Version() }) }
         }
         if (Tab.entries.any { it.route == route }) {
             // Today has its own button for it.

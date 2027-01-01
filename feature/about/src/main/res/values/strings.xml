@@ -1,9 +1,12 @@
 <resources>
     <string name="about_title">About and credits</string>
-    <string name="about_hint">Safety, licences and who made the 3D</string>
+    <string name="about_hint">Safety, privacy, licences and who made the 3D</string>
     <string name="about_independent">MyTrainer3D is a free, independent app. It is not made, approved or sponsored by the people and projects below, or by any other fitness app with a similar name.</string>
     <string name="about_health_title">Train safely</string>
-    <string name="about_health">This app gives general exercise information, not medical advice. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</string>
+    <string name="about_health">This app gives general exercise information, not medical advice. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Ask a doctor first if you have an injury or a health condition. Stop if something hurts.</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy">Everything you write down stays on this phone. The app has no login, ads or tracking, and sends nothing about you. Android’s own backup may keep a copy in your Google account.</string>
+    <string name="about_privacy_open">Read the privacy policy</string>
     <string name="about_credits">Made with the work of</string>
     <string name="about_read_licence">Read the licence</string>
     <string name="about_hide_licence">Hide the licence</string>

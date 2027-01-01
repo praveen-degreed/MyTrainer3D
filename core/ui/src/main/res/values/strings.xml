@@ -43,4 +43,5 @@
     <string name="scope_that">Only that week</string>
     <string name="scope_all">This and all future weeks</string>
     <string name="not_now">Not now</string>
+    <string name="version_title">App version %1$s</string>
 </resources>

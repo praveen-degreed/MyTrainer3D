@@ -29,7 +29,7 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 6. Backup. **Done 1 January 2027.** One file with everything except the workout that is going on. The user picks the place in Android's own file screen, such as Google Drive, so the app needs no login. Loading replaces what is on the phone. (Done early: in-app update, settings, credits and the landing page.)
 
 ## Later
-- A Play Store version (decided 1 January 2027: not now). It needs a build without our own updater, an AAB file, a privacy policy and the same signing key.
+- Publish on Google Play. The app, listing and privacy policy are ready since 1 January 2027. The account, the closed test and the forms are for the owner: `docs/play/README.md`.
 
 ## Still to decide
 - The repository may move to another owner. Do it before sharing the app, then change `app.packsUrl` and `app.releasesUrl` in `gradle.properties`: installed apps keep the old address.

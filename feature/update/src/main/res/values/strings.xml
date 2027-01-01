@@ -9,7 +9,6 @@
     <string name="update_problem_connection">The connection stopped. Tap Update to carry on.</string>
     <string name="update_problem_space">There is not enough free space. Delete something, then try again.</string>
     <string name="update_problem_install">Android could not install it. Try again.</string>
-    <string name="version_title">App version %1$s</string>
     <string name="version_text">The app asks GitHub for a new version once a day when it is online. Nothing about you is sent.</string>
     <string name="version_check">Check for updates</string>
     <string name="version_checking">Checking…</string>

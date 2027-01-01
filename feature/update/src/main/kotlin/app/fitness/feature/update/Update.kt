@@ -32,6 +32,7 @@ import app.fitness.core.download.UpdateState
 import app.fitness.core.download.UpdateState.Step
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
+import app.fitness.core.ui.R as UiR
 
 /** Tells that a newer version is ready. Hidden after "Later", until the next version. */
 @Composable
@@ -47,7 +48,7 @@ fun VersionInfo(updates: AppUpdates) {
     val state by updates.state.collectAsStateWithLifecycle()
     val release = state.release
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.version_title, updates.installedVersion), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(UiR.string.version_title, updates.installedVersion), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
         Text(stringResource(R.string.version_text))
         if (release != null) UpdateOffer(state, release, updates, onLater = null)
         else {

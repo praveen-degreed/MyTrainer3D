@@ -8,7 +8,6 @@ import app.fitness.core.data.MealRepository
 import app.fitness.core.data.PlanRepository
 import app.fitness.core.data.Preferences
 import app.fitness.core.data.WorkoutRepository
-import app.fitness.core.download.AppUpdates
 import app.fitness.core.download.Exercise3dFiles
 import app.fitness.feature.workout.WorkoutHost
 import kotlinx.coroutines.CoroutineScope
@@ -27,7 +26,7 @@ class FitnessApp : Application(), WorkoutHost {
     val backups by lazy { BackupRepository(this, plans, meals, diary, workouts, preferences) }
     val files by lazy { Exercise3dFiles(this, scope) }
 
-    val updates by lazy { AppUpdates(this, scope, small = !files.bundled) }
+    val updates by lazy { Updates(this, scope, small = !files.bundled) }
 
     override fun onCreate() {
         super.onCreate()
