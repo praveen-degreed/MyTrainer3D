@@ -1,3 +1,5 @@
+import javax.inject.Inject
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -16,6 +18,13 @@ android {
         versionName = property("app.versionName")
     }
     buildFeatures { compose = true }
+    flavorDimensions += "files"
+    productFlavors {
+        // Everything inside. Needs no internet.
+        create("full") { isDefault = true }
+        // Downloads the 3D files once.
+        create("small")
+    }
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -23,6 +32,31 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
+}
+
+/** Unpacks the 3D packs, so the app can read them straight from its own file and nothing is stored twice. */
+abstract class UnpackPacks @Inject constructor(private val files: FileSystemOperations, private val archives: ArchiveOperations) : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val packs: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun unpack() {
+        files.sync {
+            for (pack in packs) from(archives.zipTree(pack)) { into("3d") }
+            into(output)
+        }
+    }
+}
+
+val packNames = Regex("\"file\": \"([^\"]+)\"").findAll(rootProject.file("core/download/src/main/assets/packs.json").readText()).map { it.groupValues[1] }.toList()
+val unpackPacks = tasks.register<UnpackPacks>("unpackPacks") { packs.from(packNames.map { rootProject.file("3d/$it") }) }
+
+androidComponents {
+    onVariants(selector().withFlavor("files" to "full")) { it.sources.assets?.addGeneratedSourceDirectory(unpackPacks, UnpackPacks::output) }
 }
 
 dependencies {

@@ -4,7 +4,7 @@
 | Part | What it does |
 |---|---|
 | Exercises | 684 in 3D, male and female, correct and wrong form. Group by muscle, equipment, level, movement or saved. |
-| 3D files | In `3d/` of this same repository, as 10 zip packs: 161 MB to download, 308 MB on the phone. Downloaded once, when the user taps. A stopped download continues. |
+| 3D files | In `3d/` of this same repository, as 10 zip packs. The main app, **full**, has them inside (170 MB) and never needs internet. The optional **small** app (9 MB) downloads them once, when the user taps; a dropped connection is tried again, and a stopped download continues. |
 | Workout templates | 12 plans: 4 beginner, 6 intermediate (one is the chart from `docs/research/gym-chart.md`), 2 advanced. Originals never change. Users can save their own. |
 | Main plan | 5 mixed days, core on 3 days, 20 min cardio after each workout. |
 | Weekly planner | Add, swap, move, copy, rest day. Change one week or all future weeks. Finished workouts stay as they were. |

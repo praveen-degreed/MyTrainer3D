@@ -20,16 +20,21 @@ sealed interface DownloadState {
     enum class Problem { Connection, Space }
 }
 
-/** The 3D files. They are downloaded once, when the user asks for it, and then work offline. */
+/** The 3D files. The full app has them inside. The small app downloads them once, when the user asks for it. */
 class Exercise3dFiles(context: Context, private val scope: CoroutineScope, baseUrl: String = BuildConfig.PACKS_URL) {
+    private val bundled = !context.assets.list("3d").isNullOrEmpty()
+
     /** Outside Android's backup: these files can be downloaded again. */
-    val folder: File = context.noBackupFilesDir.resolve("3d")
+    private val downloaded = context.noBackupFilesDir.resolve("3d")
+
+    /** Where the files are, or null when they are inside the app. */
+    val folder: File? = if (bundled) null else downloaded
 
     private val installer = PackInstaller(
         Json.decodeFromString<PackList>(context.assets.open("packs.json").use { it.readBytes() }.decodeToString()).packs,
-        baseUrl, folder, context.noBackupFilesDir.resolve("3d-download"),
+        baseUrl, downloaded, context.noBackupFilesDir.resolve("3d-download"),
     )
-    private val current = MutableStateFlow(if (installer.isComplete) DownloadState.Ready else missing())
+    private val current = MutableStateFlow(if (bundled || installer.isComplete) DownloadState.Ready else missing())
     val state: StateFlow<DownloadState> = current.asStateFlow()
 
     fun download() {

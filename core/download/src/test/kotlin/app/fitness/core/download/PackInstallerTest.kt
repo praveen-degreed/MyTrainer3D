@@ -5,6 +5,7 @@ import mockwebserver3.Dispatcher
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import mockwebserver3.RecordedRequest
+import mockwebserver3.SocketEffect
 import okio.Buffer
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -30,6 +31,7 @@ class PackInstallerTest {
     private val served = mutableMapOf("one.zip" to one, "two.zip" to two)
     private val ranges = mutableListOf<String?>()
     private var ranged = true
+    private var drops = 0
 
     @Before
     fun start() {
@@ -37,6 +39,11 @@ class PackInstallerTest {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 val range = request.headers["Range"].also { ranges += it }
                 val body = served[request.url.pathSegments.last()] ?: return MockResponse(404)
+                if (drops-- > 0) {
+                    val cut = range?.removePrefix("bytes=")?.removeSuffix("-")?.toInt() ?: 0
+                    return MockResponse.Builder().code(if (range == null) 200 else 206).body(Buffer().write(body, cut, body.size - cut))
+                        .onResponseBody(SocketEffect.ShutdownConnection).build()
+                }
                 if (range == null || !ranged) return MockResponse.Builder().body(Buffer().write(body)).build()
                 val from = range.removePrefix("bytes=").removeSuffix("-").toInt()
                 return MockResponse.Builder().code(206).body(Buffer().write(body, from, body.size - from)).build()
@@ -70,6 +77,14 @@ class PackInstallerTest {
         assertEquals(10L, installer().doneBytes)
         installer().install {}
         assertEquals("bytes=10-", ranges.first())
+        assertEquals("aaaa", text("clips/a.bin"))
+    }
+
+    @Test
+    fun `tries again by itself when the connection drops`() = runTest {
+        drops = 3
+        installer().install {}
+        assertTrue(installer().isComplete)
         assertEquals("aaaa", text("clips/a.bin"))
     }
 

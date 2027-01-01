@@ -7,7 +7,7 @@ description: Prepares a GitHub release and the in-app update. Use when changing 
 
 Publish only when the user asks for that release.
 
-1. Check that `app.packsUrl` is set and that every file in `packs.json` opens from that address. Without it, the app cannot get its 3D files.
+1. Check that `app.packsUrl` is set and that every file in `packs.json` opens from that address. The small version needs this. Build both `assembleFullRelease` and `assembleSmallRelease`, and update each installed version with its own kind.
 2. Run tests and lint. Install the new build over the previous version and confirm that history and plans are still there.
 3. Increase `versionCode` and set `versionName`.
 4. Build the signed release APK. Use the same signing key every time: Android refuses an update signed with another key. The key and its passwords stay outside the repository, with a backup the user controls.

@@ -68,7 +68,7 @@ fun ExerciseRoute(id: String, repository: ExerciseRepository, preferences: Prefe
 
 @Composable
 internal fun ExerciseScreen(
-    state: ExerciseState, files: File, download: DownloadState,
+    state: ExerciseState, files: File?, download: DownloadState,
     onBack: () -> Unit, onSave: () -> Unit, onBody: (Body) -> Unit, onGetFiles: () -> Unit,
 ) {
     val exercise = state.exercise
@@ -107,7 +107,7 @@ private fun TopBar(saved: Boolean, onBack: () -> Unit, onSave: () -> Unit) = Row
 }
 
 @Composable
-private fun Stage3d(state: ExerciseState, files: File, mistake: Exercise.Mistake?, onBody: (Body) -> Unit) {
+private fun Stage3d(state: ExerciseState, files: File?, mistake: Exercise.Mistake?, onBody: (Body) -> Unit) {
     var playing by rememberSaveable { mutableStateOf(true) }
     var slow by rememberSaveable { mutableStateOf(false) }
     var failed by remember(state.exercise, state.body) { mutableStateOf(false) }

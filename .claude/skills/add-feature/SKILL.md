@@ -15,6 +15,6 @@ description: Adds or changes a feature in the exercise app with clean modules an
 4. Write the ViewModel state, then the screen. Cover empty, loading, error and filled states.
 5. If the database changes, add a Room migration and a test for it. Never use destructive migration: it deletes the user's history.
 6. Check the diff for repeats: copied blocks, near-identical composables, literal colours, text outside `strings.xml`, an import from another feature.
-7. Run `./gradlew test lint assembleDebug`, then use the feature on a device. Report what you ran and what you did not.
+7. Run `./gradlew test lint assembleFullDebug`, then use the feature on a device. Report what you ran and what you did not.
 
 A bug fix starts with a test that fails because of the bug.

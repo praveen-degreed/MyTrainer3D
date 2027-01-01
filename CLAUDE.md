@@ -8,10 +8,13 @@ Status: step 1 of the build order is done (exercise list and live 3D).
 ## Stack
 Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices. Room comes with plans and history. Android 12 and newer.
 
+## Two versions
+`full` is the main one: the 3D files are inside and it works with no internet. `small` downloads them once. Only `Exercise3dFiles` knows the difference. Every feature must work offline.
+
 ## Commands
-- `./gradlew test lint assembleDebug`
+- `./gradlew test lint assembleFullDebug`
 - `python3 tools/import_exercises.py` writes the exercise list. `python3 tools/build_packs.py` writes the 3D packs in `3d/`.
-- To test the 3D download from this computer: serve `3d/` on port 8099, run `adb reverse tcp:8099 tcp:8099`, and build with `-Papp.packsUrl=http://localhost:8099/`. Debug builds only.
+- To test the 3D download from this computer: serve `3d/` on port 8099, run `adb reverse tcp:8099 tcp:8099`, and build with `-Papp.packsUrl=http://localhost:8099/`. Use `assembleSmallDebug`.
 
 ## Modules
 | Module | Owns |

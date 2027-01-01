@@ -1,6 +1,7 @@
 package app.fitness.core.download
 
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.serialization.Serializable
 import java.io.File
@@ -9,6 +10,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.zip.ZipFile
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 @Serializable
 internal data class Pack(val file: String, val bytes: Long, val unpackedBytes: Long, val sha256: String)
@@ -22,7 +25,10 @@ internal class NoSpaceException : IOException("Not enough free space")
  * Puts the packs into [folder]. A finished pack leaves a marker, and a partly downloaded one stays in [temporary],
  * so a stopped download carries on from where it was.
  */
-internal class PackInstaller(private val packs: List<Pack>, private val baseUrl: String, private val folder: File, private val temporary: File) {
+internal class PackInstaller(
+    private val packs: List<Pack>, private val baseUrl: String, private val folder: File, private val temporary: File,
+    private val retryDelay: Duration = 2.seconds,
+) {
     val totalBytes = packs.sumOf { it.bytes }
     private val missing get() = packs.filterNot { marker(it).exists() }
     val isComplete get() = missing.isEmpty()
@@ -37,7 +43,7 @@ internal class PackInstaller(private val packs: List<Pack>, private val baseUrl:
         if (folder.usableSpace in 0 until needed) throw NoSpaceException()
         for (pack in left) {
             val part = partial(pack)
-            if (part.length() != pack.bytes) download(pack, part, onProgress)
+            if (part.length() != pack.bytes) downloadWithRetries(pack, part, onProgress)
             if (part.sha256() != pack.sha256) {
                 part.delete()
                 throw IOException("${pack.file} arrived damaged")
@@ -46,6 +52,22 @@ internal class PackInstaller(private val packs: List<Pack>, private val baseUrl:
             marker(pack).createNewFile()
             part.delete()
             onProgress(doneBytes)
+        }
+    }
+
+    /** Mobile connections drop often. Each try carries on from the last byte, and only tries that bring nothing new are counted. */
+    private suspend fun downloadWithRetries(pack: Pack, part: File, onProgress: (Long) -> Unit) {
+        var failures = 0
+        while (part.length() != pack.bytes) {
+            val before = part.length()
+            try {
+                download(pack, part, onProgress)
+                if (part.length() < pack.bytes) throw IOException("${pack.file} ended early")
+            } catch (error: IOException) {
+                failures = if (part.length() > before) 1 else failures + 1
+                if (failures > RETRIES) throw error
+                delay(retryDelay * failures)
+            }
         }
     }
 
@@ -108,5 +130,6 @@ internal class PackInstaller(private val packs: List<Pack>, private val baseUrl:
 
     private companion object {
         const val TIMEOUT = 20_000
+        const val RETRIES = 4
     }
 }
