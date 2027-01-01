@@ -13,17 +13,20 @@ key=$(mktemp)
 trap 'rm -f "$key"' EXIT
 printf %s "$SIGNING_KEY" | base64 --decode > "$key"
 mkdir -p signed
+# The certificates are read in full before the search: grep -q stops at the first match, and with pipefail the cut-off program counts as a failure.
 for kind in full small; do
   name="MyTrainer3D-$VERSION"
   if [ "$kind" = small ]; then name="$name-small"; fi
   "$tools/apksigner" sign --ks "$key" --ks-key-alias mytrainer3d --ks-pass env:SIGNING_PASSWORD --v4-signing-enabled false \
     --out "signed/$name.apk" "unsigned/apk/$kind/release/app-$kind-release-unsigned.apk"
-  "$tools/apksigner" verify --print-certs "signed/$name.apk" | grep -q "certificate SHA-256 digest: $CERTIFICATE" ||
+  found=$("$tools/apksigner" verify --print-certs "signed/$name.apk")
+  grep -q "certificate SHA-256 digest: $CERTIFICATE" <<< "$found" ||
     { echo "::error::$name.apk is signed with the wrong key"; exit 1; }
 done
 
 bundle="signed/MyTrainer3D-$VERSION-play.aab"
 jarsigner -keystore "$key" -storepass:env SIGNING_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 \
   -signedjar "$bundle" unsigned/bundle/playRelease/app-play-release.aab mytrainer3d > /dev/null
-keytool -printcert -jarfile "$bundle" | tr -d ':' | grep -qi "SHA256 *$CERTIFICATE" ||
+found=$(keytool -printcert -jarfile "$bundle" | tr -d ':')
+grep -qi "SHA256 *$CERTIFICATE" <<< "$found" ||
   { echo "::error::$bundle is signed with the wrong key"; exit 1; }
