@@ -1,6 +1,7 @@
 package app.fitness
 
 import android.app.Application
+import app.fitness.core.data.AutoBackup
 import app.fitness.core.data.BackupRepository
 import app.fitness.core.data.DiaryRepository
 import app.fitness.core.data.ExerciseRepository
@@ -25,6 +26,7 @@ class FitnessApp : Application(), WorkoutHost {
     val diary by lazy { DiaryRepository(this, scope) }
     val preferences by lazy { Preferences(this) }
     val backups by lazy { BackupRepository(this, plans, meals, diary, workouts, preferences) }
+    val autoBackup by lazy { AutoBackup(this, backups, scope) }
     val files by lazy { Exercise3dFiles(this, scope) }
 
     val updates by lazy { AppUpdates(this, scope, small = !files.bundled) }
@@ -32,5 +34,6 @@ class FitnessApp : Application(), WorkoutHost {
     override fun onCreate() {
         super.onCreate()
         exercises // Starts reading the list before the first screen needs it.
+        autoBackup // Saves what changed since the last backup.
     }
 }
