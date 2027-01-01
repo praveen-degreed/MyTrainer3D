@@ -55,12 +55,12 @@ import app.fitness.core.ui.title
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
-/** [notice] is news about the app itself. */
+/** [notice] is news about the app itself. [meals] are the meals of today. */
 @Composable
 fun TodayRoute(
     plans: PlanRepository, workouts: WorkoutRepository, diary: DiaryRepository, exercises: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles,
     onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit, onExercise: (String) -> Unit, onWorkout: () -> Unit,
-    onTemplates: () -> Unit, onSettings: () -> Unit, notice: @Composable () -> Unit,
+    onTemplates: () -> Unit, onSettings: () -> Unit, notice: @Composable () -> Unit, meals: @Composable () -> Unit,
 ) {
     val model = viewModel { TodayViewModel(plans, workouts, diary, exercises, preferences) }
     val state by model.state.collectAsStateWithLifecycle()
@@ -77,7 +77,11 @@ fun TodayRoute(
                 }
                 WeekStrip(now) { day -> day.done?.let { onFinished(it.startedAt) } ?: onDay(day.date) }
                 val first = (today.done?.exercises?.first()?.exercise ?: today.workout.exercises.firstOrNull()?.exercise)?.let(now.exercises::get)
-                if (first != null) ExerciseScene(first, files, now.body)
+                if (first != null) Box {
+                    ExerciseScene(first, files, now.body)
+                    // A drag here scrolls the page. The figure can be turned on the page of the exercise.
+                    Box(Modifier.matchParentSize().clickable { onExercise(first.id) }.semantics { contentDescription = first.name })
+                }
                 Workout(now, { model.start(onWorkout) }, onWorkout, onFinished, onTemplates)
             }
             Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
@@ -85,6 +89,7 @@ fun TodayRoute(
                 if (today.done == null) for (item in today.workout.exercises) {
                     ExerciseRow(item.exercise, now.exercises[item.exercise]?.name.orEmpty(), item.target(), { onExercise(item.exercise) })
                 }
+                meals()
                 DailyTracker(now, model::write, model::toggle)
             }
         }

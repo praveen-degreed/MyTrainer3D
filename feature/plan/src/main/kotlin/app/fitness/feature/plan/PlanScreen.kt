@@ -2,22 +2,18 @@ package app.fitness.feature.plan
 
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -31,61 +27,71 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import app.fitness.core.data.MealRepository
 import app.fitness.core.data.PlanRepository
 import app.fitness.core.data.WorkoutRepository
+import app.fitness.core.model.Week
+import app.fitness.core.ui.DayRow
 import app.fitness.core.ui.ExercisePicture
 import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
+import app.fitness.core.ui.Segments
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.short
-import app.fitness.core.ui.shortName
 import app.fitness.core.ui.title
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
+/** [meals] draws the meals of a week. It is only shown when the user has a diet chart. */
 @Composable
 fun PlanRoute(
-    plans: PlanRepository, workouts: WorkoutRepository, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
-    onTemplates: () -> Unit, onSettings: () -> Unit,
+    plans: PlanRepository, workouts: WorkoutRepository, food: MealRepository, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
+    onTemplates: () -> Unit, onDiet: () -> Unit, onSettings: () -> Unit, meals: @Composable (Week) -> Unit,
 ) {
-    val model = viewModel { PlanViewModel(plans, workouts) }
+    val model = viewModel { PlanViewModel(plans, workouts, food) }
     val state by model.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        state?.let { PlanScreen(it, model::moveWeek, onDay, onFinished, onTemplates, onSettings, model::saveTemplate) }
+        state?.let { PlanScreen(it, model::moveWeek, onDay, onFinished, onTemplates, onDiet, onSettings, model::saveTemplate, meals) }
     }
 }
+
+private enum class Part { Workouts, Meals }
 
 @Composable
 internal fun PlanScreen(
     state: PlanState, onMoveWeek: (Int) -> Unit, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
-    onTemplates: () -> Unit, onSettings: () -> Unit, onSaveTemplate: (String) -> Unit,
+    onTemplates: () -> Unit, onDiet: () -> Unit, onSettings: () -> Unit, onSaveTemplate: (String) -> Unit, meals: @Composable (Week) -> Unit,
 ) {
     var naming by rememberSaveable { mutableStateOf(false) }
+    var wanted by rememberSaveable { mutableStateOf(Part.Workouts) }
+    val part = if (state.hasMeals) wanted else Part.Workouts
     Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.plan_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-            if (!state.empty) QuietButton(stringResource(R.string.templates), onTemplates)
+            if (part == Part.Meals) QuietButton(stringResource(R.string.change_chart), onDiet)
+            else if (!state.empty) QuietButton(stringResource(R.string.templates), onTemplates)
             IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings, Modifier.offset(x = 12.dp))
         }
-        if (state.empty) NoPlan(onTemplates)
+        if (state.hasMeals) {
+            Segments(Part.entries, part, { stringResource(if (it == Part.Workouts) R.string.workouts else R.string.meals) }, { wanted = it }, Modifier.padding(top = 8.dp))
+        }
+        if (state.empty && part == Part.Workouts) NoPlan(onTemplates)
         WeekPicker(state, onMoveWeek)
-        for (day in state.days) DayRow(day, day.date == state.today) { day.done?.let { onFinished(it.startedAt) } ?: onDay(day.date) }
+        if (part == Part.Meals) return@Column meals(state.week)
+        for (day in state.days) WorkoutDay(day, day.date == state.today) { day.done?.let { onFinished(it.startedAt) } ?: onDay(day.date) }
         if (state.days.any { !it.workout.isRest }) {
             QuietButton(stringResource(R.string.save_template), { naming = true }, Modifier.fillMaxWidth().padding(top = 20.dp))
         }
+        if (!state.hasMeals) QuietButton(stringResource(R.string.add_diet), { wanted = Part.Meals; onDiet() }, Modifier.fillMaxWidth().padding(top = 20.dp))
     }
     if (naming) TemplateName({ naming = false }, onSaveTemplate)
 }
@@ -118,35 +124,22 @@ private fun WeekPicker(state: PlanState, onMove: (Int) -> Unit) = Row(Modifier.f
 }
 
 @Composable
-private fun DayRow(day: PlanState.Day, today: Boolean, onClick: () -> Unit) {
+private fun WorkoutDay(day: PlanState.Day, today: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val done = day.done
     val workout = day.workout
-    Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 76.dp).padding(vertical = 8.dp),
-        Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
-    ) {
-        // Grows with the text size, so the names stay in line.
-        Column(Modifier.width(with(LocalDensity.current) { 44.sp.toDp() }), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(day.date.dayOfWeek.shortName, softWrap = false, overflow = TextOverflow.Visible, color = if (today) colors.primary else colors.onSurface, style = MaterialTheme.typography.labelLarge)
-            Text("${day.date.dayOfMonth}", color = if (today) colors.primary else colors.onSurface, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center)
-        }
-        Column(Modifier.weight(1f)) {
-            val title = done?.title() ?: workout.title()
-            Text(title, style = MaterialTheme.typography.titleMedium, color = if (done == null && workout.isRest) colors.onSurfaceVariant else colors.onSurface)
-            val count = workout.exercises.size
-            val detail = if (done != null) listOfNotNull(stringResource(UiR.string.done), if (today) stringResource(UiR.string.today) else null) else listOfNotNull(
-                if (workout.isRest) stringResource(R.string.rest_hint) else pluralStringResource(R.plurals.exercises, count, count),
-                if (today) stringResource(UiR.string.today) else null, if (day.changed) stringResource(R.string.changed) else null,
-            )
-            Text(detail.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-        }
+    val count = workout.exercises.size
+    val detail = when {
+        done != null -> stringResource(UiR.string.done)
+        workout.isRest -> stringResource(R.string.rest_hint)
+        else -> pluralStringResource(R.plurals.exercises, count, count)
+    }
+    DayRow(day.date, today, done?.title() ?: workout.title(), detail, onClick, changed = day.changed && done == null, quiet = done == null && workout.isRest) {
         if (done != null) Icon(painterResource(UiR.drawable.ic_check), null, tint = colors.primary)
         (done?.exercises?.first()?.exercise ?: workout.exercises.firstOrNull()?.exercise)?.let {
             ExercisePicture(it, Modifier.size(56.dp).clip(RoundedCornerShape(10.dp)).background(colors.surfaceVariant))
         }
     }
-    HorizontalDivider(color = colors.outlineVariant)
 }
 
 @Composable
@@ -157,7 +150,7 @@ private fun TemplateName(onClose: () -> Unit, onSave: (String) -> Unit) {
     val context = LocalContext.current
     Sheet(stringResource(R.string.save_template), stringResource(R.string.save_template_text), onClose) {
         OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.template_name)) }, singleLine = true)
-        MainButton(stringResource(R.string.save), {
+        MainButton(stringResource(UiR.string.save), {
             onSave(name.trim().ifEmpty { fallback })
             Toast.makeText(context, saved, Toast.LENGTH_SHORT).show()
             onClose()

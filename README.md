@@ -33,10 +33,14 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 - The workout of the day, your week, and a daily tracker: body weight, active minutes and a note. Water and sleep if you want them.
 - Weeks in a row with 3 or more workouts, a calendar, sets for each muscle group, best weights and body weight over time.
 
+**Diet chart (optional)**
+- South Indian meals for the whole week: vegetarian, vegetarian with egg, non-vegetarian or vegan.
+- Swap any meal, mix in other food, type your own, or copy a day. Portions are in idli, cups and pieces. No calorie counting.
+
 **Updates**
 - When online, the app checks GitHub for a new version once a day. You decide whether to install it.
 
-**Planned:** a South Indian diet chart, and backup. See [docs/PLAN.md](docs/PLAN.md).
+**Planned:** backup. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Install
 
@@ -50,7 +54,7 @@ Later versions come inside the app. Version 0.1.0 cannot update itself: install 
 
 ## Privacy
 
-Your plan, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
+Your plan, meals, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
 
 ## Build it
 

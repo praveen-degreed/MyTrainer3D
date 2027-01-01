@@ -10,9 +10,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun ExerciseSearchField(query: String, onSearch: (String) -> Unit, modifier: Modifier = Modifier) = OutlinedTextField(
+fun SearchField(query: String, hint: String, onSearch: (String) -> Unit, modifier: Modifier = Modifier) = OutlinedTextField(
     query, onSearch, modifier.fillMaxWidth(),
-    placeholder = { Text(stringResource(R.string.search_exercises)) },
+    placeholder = { Text(hint) },
     trailingIcon = if (query.isEmpty()) null else {
         { IconAction(R.drawable.ic_close, stringResource(R.string.clear_search), { onSearch("") }) }
     },

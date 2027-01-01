@@ -30,6 +30,8 @@ import app.fitness.core.model.EditScope
 import app.fitness.core.model.Exercise
 import app.fitness.core.model.Week
 import app.fitness.core.model.Workout
+import app.fitness.core.ui.DayChoice
+import app.fitness.core.ui.ScopeSheet
 import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.title
 import java.time.DayOfWeek

@@ -30,7 +30,7 @@ fun <F> ExercisePicker(
     actions: @Composable RowScope.() -> Unit = {}, choose: @Composable (Exercise) -> Unit,
 ) {
     TitleBar(title, onClose, actions = actions)
-    ExerciseSearchField(query, onQuery, Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+    SearchField(query, stringResource(R.string.search_exercises), onQuery, Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
     LazyRow(Modifier.fillMaxWidth(), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(filters) { Pill(label(it), it == filter, { onFilter(it) }) }
     }

@@ -140,10 +140,10 @@ private fun TemplateScreen(
     if (using) Sheet(stringResource(R.string.template_use_title, template.name), stringResource(R.string.template_use_text), { using = false }) {
         MainButton(stringResource(R.string.template_start_today), { onUse(false) }, Modifier.fillMaxWidth())
         QuietButton(stringResource(R.string.template_start_next), { onUse(true) }, Modifier.fillMaxWidth())
-        QuietButton(stringResource(R.string.not_now), { using = false }, Modifier.fillMaxWidth())
+        QuietButton(stringResource(UiR.string.not_now), { using = false }, Modifier.fillMaxWidth())
     }
     if (deleting) Sheet(stringResource(R.string.template_delete_title, template.name), stringResource(R.string.template_delete_text), { deleting = false }) {
         MainButton(stringResource(UiR.string.delete), onDelete, Modifier.fillMaxWidth())
-        QuietButton(stringResource(R.string.not_now), { deleting = false }, Modifier.fillMaxWidth())
+        QuietButton(stringResource(UiR.string.not_now), { deleting = false }, Modifier.fillMaxWidth())
     }
 }
