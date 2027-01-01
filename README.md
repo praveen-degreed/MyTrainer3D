@@ -45,10 +45,13 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 - South Indian meals for the whole week: vegetarian, vegetarian with egg, non-vegetarian or vegan.
 - Swap any meal, mix in other food, type your own, or copy a day. Portions are in idli, cups and pieces. No calorie counting.
 
+**Backup**
+- Save everything to one file, for example in your Google Drive, and load it on a new phone. No login in the app.
+
 **Updates**
 - When online, the app checks GitHub for a new version once a day. You decide whether to install it.
 
-**Planned:** backup. See [docs/PLAN.md](docs/PLAN.md).
+What was decided, and what may come later: see [docs/PLAN.md](docs/PLAN.md).
 
 ## Install
 

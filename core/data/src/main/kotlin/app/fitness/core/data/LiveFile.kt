@@ -27,4 +27,10 @@ internal class LiveFile<T : Any>(file: File, type: KSerializer<T>, empty: T, sco
 
     /** Nothing is on screen to change before the file is read, so an earlier change is left out. */
     fun update(change: (T) -> T) = current.update { it?.let(change) }
+
+    /** Waits until the file is read, because reading would undo it. */
+    suspend fun replace(new: T) {
+        value.first()
+        current.value = new
+    }
 }

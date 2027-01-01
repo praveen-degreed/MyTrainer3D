@@ -49,6 +49,10 @@ class WorkoutRepository internal constructor(sessionFile: File, historyFile: Fil
     /** Ends the workout without saving it. */
     fun stop() = running.update { Running() }
 
+    suspend fun replaceHistory(history: History) {
+        finished.updateData { history }
+    }
+
     suspend fun delete(startedAt: Long) {
         finished.updateData { it.remove(startedAt) }
     }

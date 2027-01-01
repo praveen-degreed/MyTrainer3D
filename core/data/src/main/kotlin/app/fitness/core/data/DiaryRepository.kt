@@ -17,4 +17,6 @@ class DiaryRepository internal constructor(file: File, scope: CoroutineScope) {
     val diary: Flow<Diary> = this.file.value
 
     fun change(date: LocalDate, change: (DayLog) -> DayLog) = file.update { it.change(date, change) }
+
+    suspend fun replace(diary: Diary) = file.replace(diary)
 }

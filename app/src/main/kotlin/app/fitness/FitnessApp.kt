@@ -1,6 +1,7 @@
 package app.fitness
 
 import android.app.Application
+import app.fitness.core.data.BackupRepository
 import app.fitness.core.data.DiaryRepository
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.MealRepository
@@ -23,6 +24,7 @@ class FitnessApp : Application(), WorkoutHost {
     override val workouts by lazy { WorkoutRepository(this, scope) }
     val diary by lazy { DiaryRepository(this, scope) }
     val preferences by lazy { Preferences(this) }
+    val backups by lazy { BackupRepository(this, plans, meals, diary, workouts, preferences) }
     val files by lazy { Exercise3dFiles(this, scope) }
 
     val updates by lazy { AppUpdates(this, scope, small = !files.bundled) }
