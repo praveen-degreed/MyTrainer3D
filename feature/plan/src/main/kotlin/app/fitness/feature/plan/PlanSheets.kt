@@ -16,6 +16,7 @@ import app.fitness.core.model.EditScope
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
+import app.fitness.core.ui.fullName
 import java.time.DayOfWeek
 
 /** Asks which weeks an edit is for. */

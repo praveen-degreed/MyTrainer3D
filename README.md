@@ -1,6 +1,6 @@
 # MyTrainer3D
 
-A free Android fitness app with 684 exercises in 3D and a weekly workout planner. It works with no internet. No login, no ads, no tracking.
+A free Android fitness app with 684 exercises in 3D, a weekly workout planner and a workout screen with timers. It works with no internet. No login, no ads, no tracking.
 
 **[Website](https://praveen-degreed.github.io/MyTrainer3D/)** · **[Download for Android](https://github.com/praveen-degreed/MyTrainer3D/releases/latest)**
 
@@ -23,10 +23,16 @@ A free Android fitness app with 684 exercises in 3D and a weekly workout planner
 - Change one week, or that week and all future weeks.
 - Save a week as your own template.
 
+**Workout**
+- Start the workout of the day and tick each set. Last time's weight and reps are filled in.
+- A rest timer starts after each set, and planks and cardio have their own. They also work when the phone is locked.
+- Swap an exercise for today, or check its form in 3D.
+- See past workouts and new best weights. An unfinished workout is kept when you close the app.
+
 **Updates**
 - When online, the app checks GitHub for a new version once a day. You decide whether to install it.
 
-**Planned:** workout screen with timers and history, daily progress, a South Indian diet chart, and backup. See [docs/PLAN.md](docs/PLAN.md).
+**Planned:** daily progress, a South Indian diet chart, and backup. See [docs/PLAN.md](docs/PLAN.md).
 
 ## Install
 
@@ -40,7 +46,7 @@ Later versions come inside the app. Version 0.1.0 cannot update itself: install 
 
 ## Privacy
 
-Your plan and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
+Your plan, workouts and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. Android's own backup may save a copy of your data to your Google account.
 
 ## Build it
 

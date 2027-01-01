@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.PlanRepository
+import app.fitness.core.data.WorkoutRepository
 import app.fitness.core.model.Difficulty
 import app.fitness.core.model.EditScope
 import app.fitness.core.model.Exercise
@@ -19,6 +20,8 @@ import app.fitness.core.model.matches
 import app.fitness.core.model.moving
 import app.fitness.core.model.suggestedFor
 import app.fitness.core.model.swapFor
+import java.time.DayOfWeek
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -29,13 +32,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.DayOfWeek
-import java.time.LocalDate
 
-/** [saved] is the day before editing. [pending] waits for the user to choose the weeks. */
+/** [saved] is the day before editing. [training] is true while a workout is going on. [pending] waits for the user to choose the weeks. */
 internal data class DayState(
     val date: LocalDate, val thisWeek: Boolean, val saved: Workout, val draft: Workout, val week: List<Workout>,
     val exercises: Map<String, Exercise>, val pending: Map<DayOfWeek, Workout>? = null, val picker: Picker? = null,
+    val training: Boolean = false,
 ) {
     val edited get() = draft != saved
 }
@@ -50,7 +52,7 @@ internal sealed interface PickFilter {
     data class Swap(val difficulty: Difficulty) : PickFilter
 }
 
-internal class DayViewModel(date: LocalDate, private val plans: PlanRepository, exercises: ExerciseRepository) : ViewModel() {
+internal class DayViewModel(date: LocalDate, private val plans: PlanRepository, private val workouts: WorkoutRepository, exercises: ExerciseRepository) : ViewModel() {
     private val week = Week.of(date)
     private val day = date.dayOfWeek
     private val current = MutableStateFlow<DayState?>(null)
@@ -67,6 +69,15 @@ internal class DayViewModel(date: LocalDate, private val plans: PlanRepository, 
             val plan = plans.plan.first()
             val saved = plan.workout(week, day)
             current.value = DayState(date, week == Week.of(LocalDate.now()), saved, saved, plan.week(week), exercises.exercises().associateBy { it.id })
+            workouts.session.collect { session -> update { it.copy(training = session != null) } }
+        }
+    }
+
+    fun start(onStarted: () -> Unit) {
+        val workout = current.value?.saved ?: return
+        viewModelScope.launch {
+            workouts.start(workout)
+            onStarted()
         }
     }
 

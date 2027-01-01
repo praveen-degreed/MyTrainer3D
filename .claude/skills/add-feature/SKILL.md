@@ -13,7 +13,7 @@ description: Adds or changes a feature in MyTrainer3D with clean modules and no 
    - something drawn on two screens goes in `:core:ui`;
    - everything else stays in the feature module.
 4. Write the ViewModel state, then the screen. Cover empty, loading, error and filled states.
-5. If the database changes, add a Room migration and a test for it. Never use destructive migration: it deletes the user's history.
+5. Saved files (`jsonStore`) must stay readable: give every new field a default, never rename or remove one, and test that an old file still opens. Otherwise the user loses their history.
 6. Check the diff for repeats: copied blocks, near-identical composables, literal colours, text outside `strings.xml`, an import from another feature.
 7. Run `./gradlew test lint assembleFullDebug`, then use the feature on a device. Report what you ran and what you did not.
 

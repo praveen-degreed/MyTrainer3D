@@ -6,4 +6,16 @@
     <string name="level_not_set">Level not set</string>
     <string name="less">Less: %1$s</string>
     <string name="more">More: %1$s</string>
+    <string name="swap_title">Swap %1$s</string>
+    <string name="pick_hint">Tap a name to see it in 3D.</string>
+    <string name="pick_use">Use</string>
+    <string name="pick_swap">Use %1$s</string>
+    <string name="pick_none">Nothing matches. Try another word or level.</string>
+    <string name="similar">Similar</string>
+    <string name="easier">Easier</string>
+    <string name="harder">Harder</string>
+    <string name="each_side">each side</string>
+    <string name="done">Done</string>
+    <string name="reps">%1$d reps</string>
+    <string name="last_time">Last time</string>
 </resources>

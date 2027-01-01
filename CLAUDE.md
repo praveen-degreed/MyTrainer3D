@@ -3,10 +3,10 @@
 A free, offline Android fitness app. No login, server, ads or tracking. Shared through GitHub Releases, not the Play Store.
 What to build and what is still undecided: `docs/PLAN.md`. Read it before starting a feature.
 
-Status: steps 1 and 2 of the build order are done (exercises in 3D, weekly planner).
+Status: steps 1 to 3 of the build order are done (exercises in 3D, weekly planner, workout screen).
 
 ## Stack
-Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and for the plan, which is one file. Room comes with workout history. Android 12 and newer.
+Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user saves: small choices, and one JSON file each for the plan, the workout that is going on and the finished workouts (`jsonStore`). No database. Android 12 and newer.
 
 ## Two versions
 `full` is the main one: the 3D files are inside and it works with no internet. `small` downloads them once. Only `Exercise3dFiles` knows the difference. Every feature must work offline.
@@ -16,6 +16,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and fo
 - `python3 tools/import_exercises.py` writes the exercise list. `python3 tools/build_packs.py` writes the 3D packs in `3d/`.
 - To test the 3D download from this computer: serve `3d/` on port 8099, run `adb reverse tcp:8099 tcp:8099`, and build with `-Papp.packsUrl=http://localhost:8099/`. Use `assembleSmallDebug`.
 - To test the app update: serve a copy of GitHub's answer as `latest.json` the same way, and build with `-Papp.releasesUrl=http://localhost:8099/latest.json`. `-Papp.versionCode` and `-Papp.versionName` make a newer one.
+- A push to `main` runs the tests on GitHub. With a new `app.versionName` it also makes the release (`.github/workflows/release.yml`).
 - The landing page is `docs/index.html`, with its files in `docs/site/`. GitHub Pages serves `docs/` from `main`. It has no scripts and loads nothing from other sites. Its pictures are real app screens: take them again when a screen changes.
 
 ## Modules
@@ -23,12 +24,12 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for small choices and fo
 |---|---|
 | `:app` | Start-up, navigation, wiring. No screens or rules. |
 | `:core:model` | Plain Kotlin types and rules. No Android imports. |
-| `:core:data` | Room, bundled data, repositories, backup. The only module that stores user data. |
+| `:core:data` | User files, bundled data, repositories, backup. The only module that stores user data. |
 | `:core:ui` | Theme, tokens and shared components. |
 | `:core:player3d` | The only module that touches the 3D player. |
 | `:core:download` | The one-time 3D download and the app update (`AppUpdates`). The only module that uses the network. It keeps the 3D files. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates), `about` (settings, credits and licences) and `update` (the update card) now; `today`, `workout`, `diet`, `progress` later. |
+| `:feature:*` | One screen area each: `setup`, `exercises`, `plan` (week, day, templates), `workout` (the workout, its timer service, past workouts), `about` (settings, credits and licences) and `update` (the update card) now; `today`, `diet`, `progress` later. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 

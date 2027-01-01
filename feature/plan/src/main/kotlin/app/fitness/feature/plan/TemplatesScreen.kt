@@ -38,6 +38,7 @@ import app.fitness.core.ui.Pill
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.TitleBar
+import app.fitness.core.ui.shortName
 import java.time.DayOfWeek
 
 /** Which templates to show. */

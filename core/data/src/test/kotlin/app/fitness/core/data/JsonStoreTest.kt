@@ -8,14 +8,14 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 
-class PlanFileTest {
+class JsonStoreTest {
     @get:Rule
     val files = TemporaryFolder()
 
     @Test
-    fun `a damaged plan is kept aside and the app starts empty`() = runBlocking {
+    fun `a damaged file is kept aside and the app starts empty`() = runBlocking {
         val file = files.root.resolve("plan.json").apply { writeText("{broken") }
-        assertEquals(Plan(), openPlan(file).data.first())
+        assertEquals(Plan(), jsonStore(file, Plan.serializer(), Plan()).data.first())
         assertEquals("{broken", files.root.resolve("plan.json.broken").readText())
     }
 }

@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.PlanRepository
+import app.fitness.core.data.WorkoutRepository
 import app.fitness.core.model.Goal
 import app.fitness.core.model.PlannedExercise
 import app.fitness.core.ui.ExerciseRow
@@ -38,20 +39,25 @@ import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Sheet
 import app.fitness.core.ui.Stepper
 import app.fitness.core.ui.TitleBar
+import app.fitness.core.ui.long
+import app.fitness.core.ui.range
 import java.time.DayOfWeek
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
 @Composable
-fun DayRoute(date: LocalDate, plans: PlanRepository, exercises: ExerciseRepository, onExercise: (String) -> Unit, onClose: () -> Unit) {
-    val model = viewModel { DayViewModel(date, plans, exercises) }
+fun DayRoute(
+    date: LocalDate, plans: PlanRepository, workouts: WorkoutRepository, exercises: ExerciseRepository,
+    onExercise: (String) -> Unit, onWorkout: () -> Unit, onClose: () -> Unit,
+) {
+    val model = viewModel { DayViewModel(date, plans, workouts, exercises) }
     val state by model.state.collectAsStateWithLifecycle()
     val choices by model.choices.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding().navigationBarsPadding().imePadding()) {
         val day = state ?: return@Column
         val picker = day.picker
         if (picker != null) PickerScreen(day, picker, choices, model::changePicker, model::choose, onExercise)
-        else DayScreen(day, model, onExercise, onClose)
+        else DayScreen(day, model, onExercise, onWorkout, onClose)
         if (day.pending != null) ScopeSheet(day.thisWeek, { model.commit(it, onClose) }, model::keepEditing)
     }
 }
@@ -60,7 +66,7 @@ fun DayRoute(date: LocalDate, plans: PlanRepository, exercises: ExerciseReposito
 private enum class Open { Nothing, Leave, Move, Copy }
 
 @Composable
-private fun DayScreen(state: DayState, model: DayViewModel, onExercise: (String) -> Unit, onClose: () -> Unit) {
+private fun DayScreen(state: DayState, model: DayViewModel, onExercise: (String) -> Unit, onWorkout: () -> Unit, onClose: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(Open.Nothing) }
     /** Index of the exercise being changed, or -1. */
     var item by rememberSaveable { mutableStateOf(-1) }
@@ -80,7 +86,12 @@ private fun DayScreen(state: DayState, model: DayViewModel, onExercise: (String)
                 }
             }
         }
-        MainButton(stringResource(R.string.add_exercise), { model.pick(null) }, Modifier.fillMaxWidth())
+        val add = { model.pick(null) }
+        if (state.edited || state.saved.isRest || state.training) MainButton(stringResource(R.string.add_exercise), add, Modifier.fillMaxWidth())
+        else {
+            MainButton(stringResource(R.string.start_now), { model.start(onWorkout) }, Modifier.fillMaxWidth())
+            QuietButton(stringResource(R.string.add_exercise), add, Modifier.fillMaxWidth())
+        }
         if (!state.draft.isRest) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             QuietButton(stringResource(R.string.move), { open = Open.Move }, Modifier.weight(1f))
             QuietButton(stringResource(R.string.copy), { open = Open.Copy }, Modifier.weight(1f))
@@ -129,7 +140,7 @@ private fun ItemSheet(
     }
     Stepper(stringResource(unit), item.goal.range, less(item.goal.step(up = false)?.let { item.copy(goal = it) }), { onChange(item.copy(goal = item.goal.step(up = true)!!)) })
     if (!item.isCardio) Stepper(stringResource(R.string.item_rest), "${item.rest}", less(item.copy(rest = item.rest - 15).takeIf { it.rest >= 0 }), { onChange(item.copy(rest = item.rest + 15)) })
-    MainButton(stringResource(R.string.done), onClose, Modifier.fillMaxWidth())
+    MainButton(stringResource(UiR.string.done), onClose, Modifier.fillMaxWidth())
     QuietButton(stringResource(R.string.item_form), onForm, Modifier.fillMaxWidth())
     QuietButton(stringResource(R.string.item_swap), onSwap, Modifier.fillMaxWidth())
     QuietButton(stringResource(R.string.item_remove), onRemove, Modifier.fillMaxWidth())

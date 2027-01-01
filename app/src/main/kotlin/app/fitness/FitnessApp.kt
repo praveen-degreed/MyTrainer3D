@@ -4,17 +4,20 @@ import android.app.Application
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.PlanRepository
 import app.fitness.core.data.Preferences
+import app.fitness.core.data.WorkoutRepository
 import app.fitness.core.download.AppUpdates
 import app.fitness.core.download.Exercise3dFiles
+import app.fitness.feature.workout.WorkoutHost
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 
 /** Holds the objects that live as long as the app. */
-class FitnessApp : Application() {
+class FitnessApp : Application(), WorkoutHost {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-    val exercises by lazy { ExerciseRepository(this, scope) }
+    override val exercises by lazy { ExerciseRepository(this, scope) }
     val plans by lazy { PlanRepository(this, scope) }
+    override val workouts by lazy { WorkoutRepository(this, scope) }
     val preferences by lazy { Preferences(this) }
     val files by lazy { Exercise3dFiles(this, scope) }
 

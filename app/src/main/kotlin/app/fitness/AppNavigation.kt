@@ -36,6 +36,10 @@ import app.fitness.feature.plan.TemplatesRoute
 import app.fitness.feature.setup.SetupRoute
 import app.fitness.feature.update.UpdateCard
 import app.fitness.feature.update.VersionInfo
+import app.fitness.feature.workout.FinishedRoute
+import app.fitness.feature.workout.HistoryRoute
+import app.fitness.feature.workout.ResumeBar
+import app.fitness.feature.workout.WorkoutRoute
 import java.time.LocalDate
 import app.fitness.core.ui.R as UiR
 
@@ -43,6 +47,8 @@ private const val SETUP = "setup"
 private const val PLAN = "plan"
 private const val TEMPLATES = "templates"
 private const val EXERCISES = "exercises"
+private const val WORKOUT = "workout"
+private const val HISTORY = "history"
 private const val SETTINGS = "settings"
 private const val ABOUT = "about"
 
@@ -70,10 +76,27 @@ fun AppNavigation(app: FitnessApp) {
                 })
             }
             composable(PLAN) {
-                PlanRoute(app.plans, { open("$PLAN/${it.toEpochDay()}") }, { open(TEMPLATES) }, { open(SETTINGS) }, notice = { UpdateCard(app.updates) })
+                PlanRoute(
+                    app.plans, app.workouts, { open("$PLAN/${it.toEpochDay()}") }, { open(TEMPLATES) }, { open(SETTINGS) },
+                    onWorkout = { open(WORKOUT) }, onFinished = { open("$HISTORY/$it") }, onHistory = { open(HISTORY) }, notice = { UpdateCard(app.updates) },
+                )
             }
             composable("$PLAN/{day}", listOf(navArgument("day") { type = NavType.LongType })) { entry ->
-                DayRoute(LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.plans, app.exercises, { open("$EXERCISES/$it?planning=true") }, back)
+                DayRoute(
+                    LocalDate.ofEpochDay(entry.arguments!!.getLong("day")), app.plans, app.workouts, app.exercises, { open("$EXERCISES/$it?planning=true") },
+                    onWorkout = { controller.navigate(WORKOUT) { popUpTo(PLAN) } }, back,
+                )
+            }
+            composable(WORKOUT) {
+                WorkoutRoute(
+                    app.workouts, app.exercises, app.preferences, app.files, { open("$EXERCISES/$it?planning=true") },
+                    onFinished = { controller.navigate("$HISTORY/$it?done=true") { popUpTo(WORKOUT) { inclusive = true } } }, back,
+                )
+            }
+            composable(HISTORY) { HistoryRoute(app.workouts, { open("$HISTORY/$it") }, back) }
+            composable("$HISTORY/{start}?done={done}", listOf(navArgument("start") { type = NavType.LongType }, navArgument("done") { type = NavType.BoolType; defaultValue = false })) { entry ->
+                val arguments = entry.arguments!!
+                FinishedRoute(arguments.getLong("start"), arguments.getBoolean("done"), app.workouts, app.exercises, { open("$EXERCISES/$it?planning=true") }, back)
             }
             composable(TEMPLATES) { TemplatesRoute(app.plans, app.exercises, { open("$TEMPLATES/$it") }, back) }
             composable("$TEMPLATES/{id}", id) { entry ->
@@ -88,13 +111,16 @@ fun AppNavigation(app: FitnessApp) {
             composable("$EXERCISES/{id}?planning={planning}", id + navArgument("planning") { type = NavType.BoolType; defaultValue = false }) { entry ->
                 val exercise = entry.arguments!!.getString("id")!!
                 val addToPlan = { open("$EXERCISES/$exercise/add") }.takeUnless { entry.arguments!!.getBoolean("planning") }
-                ExerciseRoute(exercise, app.exercises, app.preferences, app.files, back, openSetup, addToPlan)
+                ExerciseRoute(exercise, app.exercises, app.preferences, app.workouts, app.files, back, openSetup, addToPlan)
             }
             composable("$EXERCISES/{id}/add", id) { entry -> AddToPlanRoute(entry.arguments!!.getString("id")!!, app.plans, app.exercises, back) }
             composable(ABOUT) { AboutRoute(back) }
             composable(SETTINGS) { SettingsRoute(back, { open(ABOUT) }, version = { VersionInfo(app.updates) }) }
         }
-        if (Tab.entries.any { it.route == route }) Tabs(route, controller)
+        if (Tab.entries.any { it.route == route }) {
+            ResumeBar(app.workouts) { open(WORKOUT) }
+            Tabs(route, controller)
+        }
     }
 }
 

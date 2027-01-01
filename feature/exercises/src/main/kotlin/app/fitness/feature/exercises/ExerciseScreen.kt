@@ -21,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,10 +37,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.fitness.core.data.ExerciseRepository
 import app.fitness.core.data.Preferences
+import app.fitness.core.data.WorkoutRepository
 import app.fitness.core.download.DownloadState
 import app.fitness.core.download.Exercise3dFiles
 import app.fitness.core.model.Body
 import app.fitness.core.model.Exercise
+import app.fitness.core.model.FinishedWorkout
 import app.fitness.core.player3d.ExerciseStage
 import app.fitness.core.ui.ExercisePicture
 import app.fitness.core.ui.IconAction
@@ -49,6 +50,8 @@ import app.fitness.core.ui.Pill
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Segments
 import app.fitness.core.ui.ShareBar
+import app.fitness.core.ui.long
+import app.fitness.core.ui.text
 import java.io.File
 import app.fitness.core.ui.R as UiR
 
@@ -57,8 +60,8 @@ private val stageHeight
     @Composable get() = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.42f).toDp() }.coerceAtMost(360.dp)
 
 @Composable
-fun ExerciseRoute(id: String, repository: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles, onBack: () -> Unit, onGetFiles: () -> Unit, onAddToPlan: (() -> Unit)?) {
-    val model = viewModel(key = id) { ExerciseViewModel(id, repository, preferences) }
+fun ExerciseRoute(id: String, repository: ExerciseRepository, preferences: Preferences, workouts: WorkoutRepository, files: Exercise3dFiles, onBack: () -> Unit, onGetFiles: () -> Unit, onAddToPlan: (() -> Unit)?) {
+    val model = viewModel(key = id) { ExerciseViewModel(id, repository, preferences, workouts) }
     val state by model.state.collectAsStateWithLifecycle()
     val download by files.state.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
@@ -92,6 +95,7 @@ internal fun ExerciseScreen(
                 Heading(R.string.avoid_mistakes)
                 for (mistake in exercise.mistakes) Text(mistake.label, Modifier.padding(vertical = 3.dp))
             }
+            state.last?.let { LastTime(it, exercise.id) }
             Heading(R.string.how_to)
             if (exercise.steps.isEmpty()) Text(stringResource(R.string.how_to_missing))
             exercise.steps.forEachIndexed { i, step -> Text(stringResource(R.string.step, i + 1, step), Modifier.padding(vertical = 4.dp)) }
@@ -112,16 +116,7 @@ private fun TopBar(saved: Boolean, onBack: () -> Unit, onSave: () -> Unit) = Row
 private fun Stage3d(state: ExerciseState, files: File?, mistake: Exercise.Mistake?, onBody: (Body) -> Unit) {
     var playing by rememberSaveable { mutableStateOf(true) }
     var slow by rememberSaveable { mutableStateOf(false) }
-    var failed by remember(state.exercise, state.body) { mutableStateOf(false) }
-    var shown by remember(state.exercise) { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth().height(stageHeight), Alignment.Center) {
-        if (failed) Text(stringResource(R.string.stage_error), Modifier.padding(20.dp), textAlign = TextAlign.Center)
-        else ExerciseStage(
-            state.exercise, files, state.body, playing, if (slow) 0.5f else 1f, mistake,
-            MaterialTheme.colorScheme.primary, { shown = true }, { failed = true }, Modifier.fillMaxSize(),
-        )
-        if (!failed && !shown) ExercisePicture(state.exercise.id, Modifier.fillMaxSize())
-    }
+    ExerciseStage(state.exercise, files, state.body, Modifier.fillMaxWidth().height(stageHeight), playing, if (slow) 0.5f else 1f, mistake)
     Text(
         stringResource(R.string.stage_hint), Modifier.fillMaxWidth(), MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium,
@@ -160,6 +155,14 @@ private fun Form(mistakes: List<Exercise.Mistake>, wrong: Int, onWrong: (Int) ->
     if (wrong >= 0) Column(Modifier.padding(top = 10.dp), Arrangement.spacedBy(6.dp)) {
         mistakes.forEachIndexed { i, mistake -> Pill(mistake.label, i == wrong, { onWrong(i) }) }
     }
+}
+
+@Composable
+private fun LastTime(workout: FinishedWorkout, exercise: String) {
+    val done = workout.exercises.first { it.exercise == exercise }
+    Heading(UiR.string.last_time)
+    Text(workout.date.long, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(done.sets.map { it.text(done.unit) }.joinToString(", "))
 }
 
 @Composable

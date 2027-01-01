@@ -17,7 +17,6 @@
     <string name="save">Save exercise</string>
     <string name="unsave">Remove from saved</string>
     <string name="stage_hint">Drag to turn. Pinch to zoom.</string>
-    <string name="stage_error">This exercise could not be shown in 3D.</string>
     <string name="pause">Pause</string>
     <string name="play">Play</string>
     <string name="speed_normal">1×</string>
