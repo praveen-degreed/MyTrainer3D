@@ -1,6 +1,6 @@
 # MyTrainer3D
 
-A free, offline Android fitness app. No login, server, ads or tracking. Shared through GitHub Releases, not the Play Store.
+A free, offline Android fitness app. No login, server, ads or tracking. Shared through GitHub Releases, with a version for Google Play.
 What to build and what is still undecided: `docs/PLAN.md`. Read it before starting a feature.
 
 Status: all 6 steps of the build order are done (exercises in 3D, weekly planner, workout screen, today and progress, diet chart, backup).
@@ -8,8 +8,8 @@ Status: all 6 steps of the build order are done (exercises in 3D, weekly planner
 ## Stack
 Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user saves: small choices, and one JSON file each for the plan, the meals, the workout that is going on, the finished workouts and the daily diary (`jsonStore`, and `LiveFile` for what changes while typing). No database. Android 12 and newer.
 
-## Two versions
-`full` is the main one: the 3D files are inside and it works with no internet. `small` downloads them once. Only `Exercise3dFiles` knows the difference. Every feature must work offline.
+## Three versions
+`full` is the main one: the 3D files are inside and it works with no internet. `small` downloads them once. Only `Exercise3dFiles` knows the difference. `play` is `full` for Google Play: it has no internet permission and no updater of its own, because Play forbids one. The updater is in `app/src/github`, which only `full` and `small` use. Every feature must work offline.
 
 ## Commands
 - `./gradlew test lint assembleFullDebug`
@@ -17,6 +17,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user 
 - To test the 3D download from this computer: serve `3d/` on port 8099, run `adb reverse tcp:8099 tcp:8099`, and build with `-Papp.packsUrl=http://localhost:8099/`. Use `assembleSmallDebug`.
 - To test the app update: serve a copy of GitHub's answer as `latest.json` the same way, and build with `-Papp.releasesUrl=http://localhost:8099/latest.json`. `-Papp.versionCode` and `-Papp.versionName` make a newer one.
 - Every change is a pull request to `main`. GitHub runs the tests on it. A tag `v<version>` on `main` makes the release (`.github/workflows/release.yml`).
+- The Play listing, its pictures and the steps are in `docs/play/`. The privacy policy is `docs/privacy.html`: change it when the app starts to keep or send something new.
 - The landing page is `docs/index.html`, with its files in `docs/site/`. GitHub Pages serves `docs/` from `main`. It has no scripts and loads nothing from other sites. Its pictures are real app screens: take them again when a screen changes. `pitch.mp4` is the product video, with `pitch.vtt` as its subtitles and `pitch.webp` as its first picture.
 
 ## Modules

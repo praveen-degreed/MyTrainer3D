@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- Everything is inside and Play does the updates, so this version never goes online. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+</manifest>

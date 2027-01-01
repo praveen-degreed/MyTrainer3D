@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -28,6 +29,8 @@ import app.fitness.core.ui.IconAction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import app.fitness.core.ui.R as UiR
+
+private const val PRIVACY_POLICY = "https://praveen-degreed.github.io/MyTrainer3D/privacy.html"
 
 /** [licence] is a file in `third_party/assets/licences`. Null when the text above links to it. */
 private enum class Credit(@param:StringRes val title: Int, @param:StringRes val text: Int, val licence: String?) {
@@ -47,6 +50,11 @@ fun AboutRoute(onBack: () -> Unit) {
             Text(stringResource(R.string.about_independent), Modifier.padding(top = 8.dp))
             Heading(R.string.about_health_title)
             Text(stringResource(R.string.about_health))
+            Heading(R.string.about_privacy_title)
+            Text(stringResource(R.string.about_privacy))
+            val browser = LocalUriHandler.current
+            // Without a browser there is nothing to open.
+            TextButton({ runCatching { browser.openUri(PRIVACY_POLICY) } }) { Text(stringResource(R.string.about_privacy_open)) }
             Heading(R.string.about_credits)
             for (credit in Credit.entries) CreditItem(credit)
         }

@@ -11,6 +11,7 @@ Publish only when the user asks for that release.
 2. Run tests and lint. Install the new build over the previous version and confirm that history and plans are still there.
 3. Increase `app.versionCode` and set `app.versionName` in `gradle.properties`. Write the changes in `docs/releases/<version>.md`.
 4. Merge the pull request. Then the user tags `main` with `v<version>`, and GitHub builds, signs and releases it (`.github/workflows/release.yml`, `.github/sign.sh`). Use the same signing key every time: Android refuses an update signed with another key, also over a debug build. The key stays outside the repository, with a backup the user controls, and in the secrets `SIGNING_KEY` and `SIGNING_PASSWORD`.
+   The same run keeps the signed file for Google Play as the artifact `google-play`. The user uploads it: `docs/play/README.md`. The Play version must never get an updater, `INTERNET` or `REQUEST_INSTALL_PACKAGES`.
 5. Check the licences page against the `exercise-data` skill.
 6. Show the user the version and notes before the tag. Installed apps find the release only when:
    - it is a normal release, not a draft or prerelease, with the tag `v<version>`

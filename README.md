@@ -66,7 +66,7 @@ Later versions come inside the app. Version 0.1.0 cannot update itself: install 
 
 ## Privacy
 
-Your plan, meals, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. If you turn on automatic backup, your data is also in the file that you chose. Android's own backup may save a copy of your data to your Google account.
+Your plan, meals, workouts, daily notes and saved exercises are stored on your phone. The app uses the internet only to check for an update and download it, and sends nothing about you. If you turn on automatic backup, your data is also in the file that you chose. Android's own backup may save a copy of your data to your Google account. Read the [privacy policy](https://praveen-degreed.github.io/MyTrainer3D/privacy.html).
 
 ## Build it
 
@@ -82,6 +82,7 @@ cd MyTrainer3D
 |---|---|
 | `./gradlew assembleFullDebug` | The main app, with all 3D files inside |
 | `./gradlew assembleSmallDebug` | A small app that downloads the 3D files once |
+| `./gradlew bundlePlayRelease` | The file for Google Play: no internet permission and no updater |
 | `./gradlew test lint` | Tests and code checks |
 
 Built with Kotlin and Jetpack Compose.
