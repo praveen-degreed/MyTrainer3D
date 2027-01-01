@@ -42,6 +42,13 @@
     <string name="scope_this">Only this week</string>
     <string name="scope_that">Only that week</string>
     <string name="scope_all">This and all future weeks</string>
+    <string name="profile">Your profile</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="last_saved">Last saved: %1$s, %2$s</string>
+    <string name="body_male">Male</string>
+    <string name="body_female">Female</string>
     <string name="not_now">Not now</string>
     <string name="version_title">App version %1$s</string>
 </resources>

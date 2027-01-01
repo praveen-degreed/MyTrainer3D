@@ -26,6 +26,8 @@
     <string name="karnataka">Karnataka</string>
     <string name="andhra_telangana">Andhra, Telangana</string>
 
+    <string name="next_meal">Next meal: %1$s</string>
+    <string name="diet_none">Optional. South Indian meals for each day</string>
     <string name="meals_today">Meals today</string>
     <string name="eaten">Eaten: %1$s</string>
     <string name="no_meal">No meal planned</string>

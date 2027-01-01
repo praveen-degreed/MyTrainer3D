@@ -21,9 +21,9 @@ Keep the key and its password out of chats, emails and this repository.
 ## Forms
 | Form | Answer |
 |---|---|
-| Data safety | Collects no data. Shares no data. What stays on the phone does not count as collected. Automatic backup is off until the user turns it on and goes to a file of their own, never to us. Read Google's questions once more with this in mind before you send the form. |
+| Data safety | Collects no data. Shares no data. What stays on the phone does not count as collected. Automatic backup is off until the user turns it on or logs in with Google, and goes to their own Google Drive or file, never to us. Read Google's questions once more with this in mind before you send the form. |
 | Ads | No |
-| App access | Everything opens without a login |
+| App access | Everything opens without a login. Google login is optional |
 | Target audience | 18 and over |
 | Health apps | Activity and fitness, and nutrition and weight management |
 | Foreground service | Type "special use". It is the countdown that the user starts in a workout: it shows the time left and buzzes when the phone is locked. If it is stopped, the user misses the end of the rest. Google asks for a short video: start a workout, tick a set, lock the phone, and show the notification. |

@@ -17,6 +17,9 @@ data class SessionExercise(val exercise: String, val goal: Goal, val rest: Int, 
 @Serializable
 data class SetTimer(val endsAt: Long, val seconds: Int, val work: Int? = null)
 
+/** So long after the last set nobody is resting any more: one hour. */
+private const val BUSY = 60 * 60 * 1000L
+
 /** The workout that is going on. It is saved after every change, so it survives when Android closes the app. Times are in milliseconds. */
 @Serializable
 data class Session(
@@ -27,6 +30,9 @@ data class Session(
     val isLast get() = current == exercises.lastIndex
     val setsLeft get() = exercises.sumOf { item -> item.sets.count { !it.done } }
     val hasDone get() = exercises.any { item -> item.sets.any { it.done } }
+
+    /** False when the user seems to have forgotten to finish it. */
+    fun isBusy(now: Long) = now - (lastSetAt ?: startedAt) < BUSY
 
     fun goTo(index: Int) = copy(current = index)
 

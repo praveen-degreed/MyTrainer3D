@@ -117,4 +117,13 @@ class SessionTest {
         assertFalse(exercise("a", "Walk", "Quads", null, "Machine", "Cardio").hasWeight)
         assertTrue(exercise("a", "Curl", "Biceps", null).copy(equipment = emptyList()).hasWeight)
     }
+
+    @Test
+    fun `a workout without a set for an hour is not busy`() {
+        val session = Session("", 0, 1_000, emptyList())
+        val hour = 60 * 60 * 1000L
+        assertEquals(true, session.isBusy(hour))
+        assertEquals(false, session.isBusy(1_000 + hour))
+        assertEquals(true, session.copy(lastSetAt = hour).isBusy(1_000 + hour))
+    }
 }

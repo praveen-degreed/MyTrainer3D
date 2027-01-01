@@ -27,7 +27,7 @@ class BackupTest {
         MealPlan().use(parseFood(assets.resolve("food.json").readText()).charts.first(), day),
         Diary().change(day) { DayLog(weight = 74.5, note = "Good “day”") },
         History(listOf(FinishedWorkout("Chest", day.toEpochDay(), 1, 60, listOf(DoneExercise("bench", Goal.Unit.Reps, listOf(DoneSet(42.5, 8))))))),
-        setOf("bench"), Body.Female, setOf(Tracker.Water),
+        setOf("bench"), Body.Female, setOf(Tracker.Water), "Asha",
     )
 
     @Test

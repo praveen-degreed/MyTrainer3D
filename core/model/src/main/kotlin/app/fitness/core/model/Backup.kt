@@ -11,6 +11,7 @@ data class Backup(
     val app: String, val version: Int, val day: Long,
     val plan: Plan = Plan(), val meals: MealPlan = MealPlan(), val diary: Diary = Diary(), val history: History = History(),
     val savedExercises: Set<String> = emptySet(), val body: Body = Body.Male, val trackers: Set<Tracker> = emptySet(),
+    val name: String = "",
 ) {
     /** Nothing that the user made. Small choices do not count. */
     val isEmpty get() = plan == Plan() && meals == MealPlan() && diary == Diary() && history == History()

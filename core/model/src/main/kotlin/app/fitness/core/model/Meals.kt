@@ -3,11 +3,13 @@ package app.fitness.core.model
 import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 
 /** From strict to open: each kind also eats everything of the kinds before it. */
 enum class FoodKind { Vegan, Vegetarian, Egg, NonVegetarian }
 
-enum class MealSlot { Breakfast, Lunch, Snack, Dinner }
+/** After [until] it is too late for this meal, and the next one comes. */
+enum class MealSlot(val until: LocalTime) { Breakfast(LocalTime.of(11, 0)), Lunch(LocalTime.of(16, 0)), Snack(LocalTime.of(19, 0)), Dinner(LocalTime.MAX) }
 
 /** Where a dish is at home. [All] is known in all of South India. */
 enum class Region { All, TamilNadu, Kerala, Karnataka, AndhraTelangana }
@@ -49,6 +51,9 @@ data class Meal(val dish: String = "", val own: String = "")
 data class DayMeals(val meals: Map<MealSlot, Meal> = emptyMap()) {
     operator fun get(slot: MealSlot) = meals[slot]
     fun with(slot: MealSlot, meal: Meal?) = DayMeals(if (meal == null) meals - slot else meals + (slot to meal))
+
+    /** The next meal from [time] on that is planned and not [eaten]. Null when nothing is left today. */
+    fun next(time: LocalTime, eaten: Set<MealSlot>) = MealSlot.entries.firstOrNull { time < it.until && it in meals && it !in eaten }
 }
 
 /** The user's meals. It is what is stored on the phone. When it is not [on], the meals are kept but not shown. */

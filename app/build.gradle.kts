@@ -24,7 +24,7 @@ android {
         create("full") { isDefault = true }
         // Downloads the 3D files once.
         create("small")
-        // For Google Play. Everything inside, no internet permission, and Play does the updates.
+        // For Google Play. Everything inside, and Play does the updates.
         create("play")
     }
     // What only the two versions from GitHub have: the app updates itself.
@@ -85,8 +85,10 @@ tasks.named("preBuild") { dependsOn(checkTextNames) }
 dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:download"))
+    implementation(project(":core:google"))
     implementation(project(":core:ui"))
     implementation(project(":feature:about"))
+    implementation(project(":feature:account"))
     implementation(project(":feature:plan"))
     implementation(project(":feature:progress"))
     implementation(project(":feature:setup"))

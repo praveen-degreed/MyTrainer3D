@@ -11,3 +11,4 @@ The app shows these on its About screen. Licence texts are in `third_party/asset
 | Level, equipment, movement and steps | © MoveKit (https://movekit.com), from github.com/hasaneyldrm/exercises-dataset. Matched to our exercise list and shortened to these fields. | CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ |
 | Barlow and Barlow Condensed fonts | The Barlow Project Authors, github.com/jpt/barlow | SIL Open Font License 1.1, `barlow.txt` |
 | AndroidX, Kotlin, Coil, Okio, Guava, Accompanist, JSpecify | Their authors | Apache 2.0, `apache-2.0.txt` |
+| Google Play services libraries, for the Google login | Google | Android Software Development Kit License, https://developer.android.com/studio/terms.html. Not open source. |

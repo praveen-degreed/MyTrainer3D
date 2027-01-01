@@ -1,5 +1,7 @@
 package app.fitness.feature.exercises
 
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -19,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,6 +37,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.fitness.core.data.ExerciseRepository
@@ -50,6 +57,7 @@ import app.fitness.core.ui.Pill
 import app.fitness.core.ui.QuietButton
 import app.fitness.core.ui.Segments
 import app.fitness.core.ui.ShareBar
+import app.fitness.core.ui.label
 import app.fitness.core.ui.long
 import app.fitness.core.ui.text
 import java.io.File
@@ -57,7 +65,7 @@ import app.fitness.core.ui.R as UiR
 
 /** Leaves room for the text on a small or turned phone. */
 private val stageHeight
-    @Composable get() = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.42f).toDp() }.coerceAtMost(360.dp)
+    @Composable get() = with(LocalDensity.current) { (LocalWindowInfo.current.containerSize.height * 0.48f).toDp() }.coerceAtMost(440.dp)
 
 @Composable
 fun ExerciseRoute(id: String, repository: ExerciseRepository, preferences: Preferences, workouts: WorkoutRepository, files: Exercise3dFiles, onBack: () -> Unit, onGetFiles: () -> Unit, onAddToPlan: (() -> Unit)?) {
@@ -79,12 +87,15 @@ internal fun ExerciseScreen(
     val is3d = download is DownloadState.Ready
     /** Index of the mistake on screen, or -1 for the correct form. */
     var wrong by rememberSaveable { mutableStateOf(-1) }
+    var fullScreen by rememberSaveable { mutableStateOf(false) }
+    val full = fullScreen && is3d
+    if (full) FullScreen { fullScreen = false }
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).statusBarsPadding()) {
-            TopBar(state.saved, onBack, onSave)
-            if (is3d) Stage3d(state, files, exercise.mistakes.getOrNull(wrong), onBody) else StagePicture(exercise, download, onGetFiles)
+        Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).then(if (full) Modifier else Modifier.statusBarsPadding())) {
+            if (!full) TopBar(state.saved, onBack, onSave)
+            if (is3d) Stage3d(state, files, exercise.mistakes.getOrNull(wrong), onBody, full) { fullScreen = it } else StagePicture(exercise, download, onGetFiles)
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp).navigationBarsPadding()) {
+        if (!full) Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp).navigationBarsPadding()) {
             Text(exercise.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
             Text(exercise.facts(), Modifier.padding(top = 2.dp, bottom = 14.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (onAddToPlan != null) QuietButton(stringResource(R.string.add_to_plan), onAddToPlan, Modifier.fillMaxWidth().padding(bottom = 10.dp))
@@ -113,27 +124,54 @@ private fun TopBar(saved: Boolean, onBack: () -> Unit, onSave: () -> Unit) = Row
 }
 
 @Composable
-private fun Stage3d(state: ExerciseState, files: File?, mistake: Exercise.Mistake?, onBody: (Body) -> Unit) {
+private fun Stage3d(state: ExerciseState, files: File?, mistake: Exercise.Mistake?, onBody: (Body) -> Unit, full: Boolean, onFull: (Boolean) -> Unit) {
     var playing by rememberSaveable { mutableStateOf(true) }
     var slow by rememberSaveable { mutableStateOf(false) }
-    ExerciseStage(state.exercise, files, state.body, Modifier.fillMaxWidth().height(stageHeight), playing, if (slow) 0.5f else 1f, mistake)
+    val controls = @Composable { modifier: Modifier -> Controls(playing, { playing = !playing }, slow, { slow = !slow }, state.body, onBody, modifier) }
+    // One place for both sizes, so that the figure goes on where it was.
+    Box(if (full) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(stageHeight)) {
+        ExerciseStage(state.exercise, files, state.body, Modifier.fillMaxSize(), playing, if (slow) 0.5f else 1f, mistake)
+        IconAction(
+            if (full) UiR.drawable.ic_close else UiR.drawable.ic_full_screen, stringResource(if (full) R.string.full_screen_close else R.string.full_screen),
+            { onFull(!full) }, Modifier.align(if (full) Alignment.TopEnd else Alignment.BottomEnd).then(if (full) Modifier.safeDrawingPadding() else Modifier).padding(8.dp),
+        )
+        if (full) controls(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
+    }
+    if (full) return
     Text(
         stringResource(R.string.stage_hint), Modifier.fillMaxWidth(), MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium,
     )
+    controls(Modifier)
+}
+
+@Composable
+private fun Controls(playing: Boolean, onPlay: () -> Unit, slow: Boolean, onSpeed: () -> Unit, shown: Body, onBody: (Body) -> Unit, modifier: Modifier) =
     // With large text the bodies move to a second line.
-    FlowRow(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), Arrangement.SpaceBetween, Arrangement.spacedBy(6.dp)) {
+    FlowRow(modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), Arrangement.SpaceBetween, Arrangement.spacedBy(6.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            QuietButton(stringResource(if (playing) R.string.pause else R.string.play), { playing = !playing }, Modifier.widthIn(min = 92.dp))
+            QuietButton(stringResource(if (playing) R.string.pause else R.string.play), onPlay, Modifier.widthIn(min = 92.dp))
             val speed = stringResource(if (slow) R.string.speed_slow else R.string.speed_normal)
             val speedLabel = stringResource(R.string.speed_label, speed)
-            QuietButton(speed, { slow = !slow }, Modifier.semantics { contentDescription = speedLabel })
+            QuietButton(speed, onSpeed, Modifier.semantics { contentDescription = speedLabel })
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (body in Body.entries) {
-                Pill(stringResource(if (body == Body.Male) R.string.body_male else R.string.body_female), body == state.body, { onBody(body) })
+                Pill(body.label, body == shown, { onBody(body) })
             }
         }
+    }
+
+/** Hides the bars of the phone while the 3D fills the screen. A swipe from the edge shows them for a moment. */
+@Composable
+private fun FullScreen(onClose: () -> Unit) {
+    BackHandler(onBack = onClose)
+    val window = LocalActivity.current?.window ?: return
+    DisposableEffect(window) {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        bars.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        bars.hide(WindowInsetsCompat.Type.systemBars())
+        onDispose { bars.show(WindowInsetsCompat.Type.systemBars()) }
     }
 }
 

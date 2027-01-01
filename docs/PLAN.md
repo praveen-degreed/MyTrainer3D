@@ -12,11 +12,12 @@
 | Workout | Tick sets, last time's weight, rest timer, cardio timer. |
 | Diet chart | Optional. South Indian meals: vegetarian, vegetarian with egg, non-vegetarian, vegan. Any dish can be mixed in, or typed. |
 | Tracking | Body weight, active minutes, note, streak, best weight, sets per muscle. Water and sleep optional. |
-| Backup | Export to a file and import from it. |
+| Backup | To the user's own Google Drive after an optional Google login, or to a file. |
+| Profile | Greeting, today in one look, next meal, plans, name and 3D body. Optional lock with the finger or the PIN of the phone. |
 | Updates | The app checks GitHub Releases and the user confirms the install. |
 | Language | English only. |
 
-Not planned: accounts, social, ads, calorie counting, AI coaching, GPS, watch app.
+Not planned: accounts of our own, social, ads, calorie counting, AI coaching, GPS, watch app.
 
 Meals show portions. Protein is optional and comes later: it needs Indian food data with a licence that allows use in an app.
 
@@ -27,6 +28,7 @@ Meals show portions. Protein is optional and comes later: it needs Indian food d
 4. Today and progress. **Done 1 January 2027.** The row of weeks counts weeks with 3 or more workout days, so rest days never break it.
 5. Diet chart. **Done 1 January 2027.** 74 dishes and 4 charts in `food.json`. Off until the user picks a chart. Ticks are kept in the diary, with no streaks or totals.
 6. Backup. **Done 1 January 2027.** One file with everything except the workout that is going on. The user picks the place in Android's own file screen, such as Google Drive, so the app needs no login. Loading replaces what is on the phone. Since 0.7.0 the app can also save by itself: the user chooses the file once, and `AutoBackup` writes to it after each change. Drive does not let an app use a whole folder, so it is one file. (Done early: in-app update, settings, credits and the landing page.)
+7. Profile, full-screen 3D, Google login and lock. **Built 1 January 2027, for 0.9.0.** Google gives the name only: the gender needs a special permission with a review, so the user taps male or female. The login is hidden until the app is registered at Google: `docs/google-login.md`.
 
 ## Later
 - Publish on Google Play. The app, listing and privacy policy are ready since 1 January 2027. The account, the closed test and the forms are for the owner: `docs/play/README.md`.
