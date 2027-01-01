@@ -13,17 +13,27 @@ key=$(mktemp)
 trap 'rm -f "$key"' EXIT
 printf %s "$SIGNING_KEY" | base64 --decode > "$key"
 mkdir -p signed
+
+# check FILE TEXT: stops when TEXT, what a tool printed about FILE, lacks our certificate.
+# TEXT is complete before the search: in a pipe, grep -q can end first, and pipefail then reports a good file as bad.
+check() {
+  if ! grep -qi "$CERTIFICATE" <<< "${2//:/}"; then
+    echo "::error::$1 is signed with the wrong key"
+    exit 1
+  fi
+}
+
 for kind in full small; do
   name="MyTrainer3D-$VERSION"
   if [ "$kind" = small ]; then name="$name-small"; fi
   "$tools/apksigner" sign --ks "$key" --ks-key-alias mytrainer3d --ks-pass env:SIGNING_PASSWORD --v4-signing-enabled false \
     --out "signed/$name.apk" "unsigned/apk/$kind/release/app-$kind-release-unsigned.apk"
-  "$tools/apksigner" verify --print-certs "signed/$name.apk" | grep -q "certificate SHA-256 digest: $CERTIFICATE" ||
-    { echo "::error::$name.apk is signed with the wrong key"; exit 1; }
+  printed=$("$tools/apksigner" verify --print-certs "signed/$name.apk")
+  check "$name.apk" "$printed"
 done
 
 bundle="signed/MyTrainer3D-$VERSION-play.aab"
 jarsigner -keystore "$key" -storepass:env SIGNING_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 \
   -signedjar "$bundle" unsigned/bundle/playRelease/app-play-release.aab mytrainer3d > /dev/null
-keytool -printcert -jarfile "$bundle" | tr -d ':' | grep -qi "SHA256 *$CERTIFICATE" ||
-  { echo "::error::$bundle is signed with the wrong key"; exit 1; }
+printed=$(keytool -printcert -jarfile "$bundle")
+check "$bundle" "$printed"
