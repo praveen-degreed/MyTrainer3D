@@ -1,5 +1,7 @@
 # Credits and licences
 
+The code of MyTrainer3D itself is under the MIT licence, in `LICENSE`. The parts below were made by others and keep their own licences.
+
 The app shows these on its About screen. Licence texts are in `third_party/assets/licences/` and ship with the app. Keep both lists the same.
 
 | Part | By | Licence |

@@ -85,7 +85,9 @@ All credits and software libraries: [NOTICE.md](NOTICE.md).
 
 MyTrainer3D is independent. It is not made, approved or sponsored by these projects, or by any other app with a similar name.
 
-No licence has been chosen yet for this project's own code.
+## Licence
+
+This project's own code is under the [MIT licence](LICENSE). The parts listed under Credits keep their own licences.
 
 ## Train safely
 
