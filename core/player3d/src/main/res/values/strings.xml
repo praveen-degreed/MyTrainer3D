@@ -1,3 +1,4 @@
 <resources>
     <string name="stage_error">This exercise could not be shown in 3D.</string>
+    <string name="reset_view">Reset view</string>
 </resources>
