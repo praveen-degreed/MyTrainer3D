@@ -130,7 +130,7 @@ private fun Stage3d(state: ExerciseState, files: File?, mistake: Exercise.Mistak
     val controls = @Composable { modifier: Modifier -> Controls(playing, { playing = !playing }, slow, { slow = !slow }, state.body, onBody, modifier) }
     // One place for both sizes, so that the figure goes on where it was.
     Box(if (full) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(stageHeight)) {
-        ExerciseStage(state.exercise, files, state.body, Modifier.fillMaxSize(), playing, if (slow) 0.5f else 1f, mistake)
+        ExerciseStage(state.exercise, files, state.body, Modifier.fillMaxSize(), playing, if (slow) 0.5f else 1f, mistake, if (full) Modifier.safeDrawingPadding() else Modifier)
         IconAction(
             if (full) UiR.drawable.ic_close else UiR.drawable.ic_full_screen, stringResource(if (full) R.string.full_screen_close else R.string.full_screen),
             { onFull(!full) }, Modifier.align(if (full) Alignment.TopEnd else Alignment.BottomEnd).then(if (full) Modifier.safeDrawingPadding() else Modifier).padding(8.dp),
