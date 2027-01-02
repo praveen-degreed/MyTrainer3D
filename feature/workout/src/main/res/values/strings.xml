@@ -1,40 +1,25 @@
 <resources>
     <string name="session_back">Back. Your workout is kept</string>
-    <string name="finish">Finish</string>
     <string name="go_to">Exercise %1$d: %2$s</string>
     <string name="go_to_done">Exercise %1$d: %2$s, done</string>
-    <string name="place">Exercise %1$d of %2$d · Goal: %3$s</string>
-    <string name="place_reps">Exercise %1$d of %2$d · Goal: %3$s reps</string>
-    <string name="check_form">Check form</string>
-    <string name="swap_today">Swap for today</string>
-    <string name="set">Set</string>
-    <string name="reps">Reps</string>
-    <string name="seconds">Seconds</string>
-    <string name="minutes">Minutes</string>
     <string name="set_kg">Set %1$d, kg</string>
     <string name="set_amount">Set %1$d, %2$s</string>
-    <string name="set_finish">Finish set %1$d</string>
-    <string name="set_undo">Undo set %1$d</string>
-    <string name="last_time_was">Last time: %1$s</string>
-    <string name="add_set">Add set</string>
-    <string name="next_exercise">Next exercise</string>
     <string name="finish_workout">Finish workout</string>
-    <string name="start_timer">Start %1$s timer</string>
+    <string name="start_timer">Start %1$s</string>
 
     <string name="timer_rest">Rest</string>
     <string name="timer_work">Keep going</string>
-    <string name="timer_less">−15 s</string>
     <string name="timer_more">+15 s</string>
     <string name="timer_skip">Skip</string>
     <string name="timer_stop">Stop</string>
 
     <string name="finish_title">Finish now?</string>
     <plurals name="finish_text">
-        <item quantity="one">%1$d set is not ticked. Only ticked sets are saved.</item>
-        <item quantity="other">%1$d sets are not ticked. Only ticked sets are saved.</item>
+        <item quantity="one">%1$d set is not done. Only done sets are saved.</item>
+        <item quantity="other">%1$d sets are not done. Only done sets are saved.</item>
     </plurals>
-    <string name="finish_nothing_title">Nothing is ticked yet</string>
-    <string name="finish_nothing">Tick a set when you have done it. Then you can finish and save.</string>
+    <string name="finish_nothing_title">Nothing is done yet</string>
+    <string name="finish_nothing">Do one set first. Then you can finish and save.</string>
     <string name="finish_save">Finish and save</string>
     <string name="keep_going">Keep going</string>
     <string name="stop_without">Stop without saving</string>
@@ -43,8 +28,6 @@
     <string name="resume_continue">Continue</string>
 
     <string name="history_empty">Your finished workouts will be here.</string>
-    <string name="done_title">%1$s done</string>
-    <string name="done_saved">Saved on your phone.</string>
     <string name="new_best">New best weight: %1$s</string>
     <string name="sum_sets">Sets</string>
     <string name="sum_lifted">Weight lifted</string>
@@ -62,4 +45,53 @@
     <string name="over_rest">Rest is over</string>
     <string name="over_work">Time is up</string>
     <string name="over_next">Next: %1$s, set %2$d</string>
+
+    <string name="menu">More choices</string>
+    <string name="check_form">Check my form in 3D</string>
+    <string name="swap_today">Swap this exercise</string>
+    <string name="add_set">Add one more set</string>
+    <string name="undo_set">Undo the last set</string>
+    <string name="finish_now">Finish workout now</string>
+    <string name="set_of">Set %1$d of %2$d</string>
+    <string name="set_number">Set %1$d</string>
+    <string name="goal">Goal %1$s</string>
+    <string name="set_done">Set done</string>
+    <string name="reps">reps</string>
+    <string name="seconds">seconds</string>
+    <string name="minutes">minutes</string>
+
+    <string name="why_first">First time. Start light.</string>
+    <string name="why_first_free">First time. Take it easy.</string>
+    <string name="why_weight">You did every rep last time. %1$s kg more.</string>
+    <string name="why_rep">One more rep than last time.</string>
+    <string name="why_time">%1$d seconds more than last time.</string>
+    <string name="why_same">Same as last time.</string>
+    <plurals name="why_missed">
+        <item quantity="one">You missed %1$d rep last time. Same weight.</item>
+        <item quantity="other">You missed %1$d reps last time. Same weight.</item>
+    </plurals>
+
+    <string name="best_now">New best</string>
+    <string name="best_now_text">%1$s · %2$s kg</string>
+    <string name="rest_more">+15 seconds</string>
+    <string name="skip_rest">Skip rest</string>
+    <string name="next">Next</string>
+    <string name="next_time">Next time</string>
+    <string name="well_done">Well done</string>
+    <string name="well_done_name">Well done, %1$s</string>
+    <string name="one_more">One more exercise?</string>
+    <string name="pick_another">Pick another</string>
+    <string name="change_weights">Change the weights</string>
+
+    <string name="choose_title">What do you want to train?</string>
+    <string name="pick_free">Pick as I go</string>
+    <string name="pick_free_hint">One exercise at a time</string>
+    <string name="pick_exercise">Pick an exercise</string>
+    <string name="past_day">Which day did you train?</string>
+    <string name="past_what">What did you train?</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="other_day">Another day</string>
+    <string name="use_day">Use this day</string>
+    <string name="past_added">Workout added</string>
+    <string name="past_added_text">Saved with the weights from your last time.</string>
 </resources>

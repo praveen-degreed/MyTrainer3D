@@ -26,9 +26,9 @@ class SessionTest {
     }
 
     @Test
-    fun `starts with what was done last time`() {
+    fun `goes on from what was done last time`() {
         val history = History().add(finished(1, DoneSet(30.0, 8))).add(finished(2, DoneSet(40.0, 10), DoneSet(42.5, 8)))
-        assertEquals(listOf(WorkSet(40.0, 10), WorkSet(42.5, 8), WorkSet(42.5, 8)), workout.begin(history, day, 3).exercise.sets)
+        assertEquals(listOf(WorkSet(40.0, 11), WorkSet(42.5, 9), WorkSet(42.5, 9)), workout.begin(history, day, 3).exercise.sets)
     }
 
     @Test
@@ -83,8 +83,18 @@ class SessionTest {
     fun `swap keeps the number of sets and brings the last weight of the new exercise`() {
         val history = History().add(finished(1, DoneSet(20.0, 9)))
         val press = exercise("bench", "Bench", "Chest", Level.Beginner)
-        val start = Workout("", listOf(PlannedExercise("fly", 2, Goal(10), 60))).begin(history, day, 0).tick(0, 0)
-        assertEquals(SessionExercise("bench", Goal(10), 60, List(2) { WorkSet(20.0, 9) }), start.swap(press, history).exercise)
+        val start = Workout("", listOf(PlannedExercise("fly", 2, Goal(10), 60))).begin(history, day, 0)
+        assertEquals(SessionExercise("bench", Goal(10), 60, List(2) { WorkSet(20.0, 10) }, Advice(Advice.Reason.Missed, 1.0)), start.swap(press, history).exercise)
+    }
+
+    @Test
+    fun `swap leaves done sets with the old exercise`() {
+        val swapped = new.tick(0, 5_000).swap(exercise("fly", "Fly", "Chest", Level.Beginner), History())
+        assertEquals(listOf("bench" to 1, "fly" to 2, "plank" to 2, "walk" to 1), swapped.exercises.map { it.exercise to it.sets.size })
+        assertEquals("fly", swapped.exercise.exercise)
+        assertEquals("the rest goes on", 90, swapped.timer?.seconds)
+        assertEquals("the last set can still be undone", "bench", swapped.undoLastSet(6_000).exercise.exercise)
+        assertEquals(0, swapped.undoLastSet(6_000).exercise.nextSet)
     }
 
     @Test
@@ -125,5 +135,59 @@ class SessionTest {
         assertEquals(true, session.isBusy(hour))
         assertEquals(false, session.isBusy(1_000 + hour))
         assertEquals(true, session.copy(lastSetAt = hour).isBusy(1_000 + hour))
+    }
+
+    @Test
+    fun `the next exercise comes after the last set and what was passed over comes at the end`() {
+        val second = new.goTo(1).tick(0, 1).tick(1, 1)
+        assertEquals(2, second.current)
+        assertEquals("nothing after it, so back to the first", 0, second.tick(0, 1).current)
+        assertEquals("stays while there are sets", 0, new.tick(0, 1).current)
+    }
+
+    @Test
+    fun `the last set can be taken back`() {
+        val moved = new.goTo(1).tick(0, 1).tick(1, 1)
+        val back = moved.undoLastSet(2)
+        assertEquals(1, back.current)
+        assertEquals(listOf(true, false), back.exercise.sets.map { it.done })
+        assertNull(back.timer)
+        assertEquals("only once", back, back.undoLastSet(3))
+    }
+
+    @Test
+    fun `a new best shows after the set that made it`() {
+        val history = History().add(finished(1, DoneSet(40.0, 8)))
+        val start = workout.begin(history, day, 2).setWeight(0, 42.5)
+        assertEquals(NewBest("bench", 42.5), start.tick(0, 3).newBest(history))
+        assertNull("the same weight again is no record", start.tick(0, 3).tick(1, 4).newBest(history))
+        assertNull("the first time is no record", new.setWeight(0, 42.5).tick(0, 3).newBest(History()))
+        assertNull(start.newBest(history))
+    }
+
+    @Test
+    fun `a free workout grows`() {
+        val curl = exercise("curl", "Curl", "Biceps", null)
+        val free = Workout("", listOf(PlannedExercise("bench", 1, Goal(10), 60))).begin(History(), day, 0, free = true).tick(0, 1)
+        assertEquals(0, free.setsLeft)
+        val more = free.add(curl, History())
+        assertEquals("curl", more.exercise.exercise)
+        assertEquals(3, more.setsLeft)
+    }
+
+    @Test
+    fun `own numbers take the reason away`() {
+        assertEquals(Advice(Advice.Reason.FirstTime), new.exercise.advice)
+        assertNull(new.setWeight(0, 20.0).exercise.advice)
+        assertNull(new.setAmount(0, 5).exercise.advice)
+    }
+
+    @Test
+    fun `a past workout has the weights from before it`() {
+        val history = History().add(finished(1_000, DoneSet(40.0, 8))).add(finished(9_000, DoneSet(60.0, 8)))
+        val past = workout.past(history, day, 5_000)
+        assertEquals(List(3) { DoneSet(40.0, 8) }, past.exercises[0].sets)
+        assertEquals(List(2) { DoneSet(null, 30) }, past.exercises[1].sets)
+        assertEquals(workout.minutes * 60L, past.seconds)
     }
 }

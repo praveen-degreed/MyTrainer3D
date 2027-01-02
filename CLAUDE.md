@@ -3,7 +3,7 @@
 A free, offline Android fitness app. No server, ads or tracking. Google login is optional: everything works without it. Shared through GitHub Releases, with a version for Google Play.
 What to build and what is still undecided: `docs/PLAN.md`. Read it before starting a feature.
 
-Status: all 6 steps of the build order are done (exercises in 3D, weekly planner, workout screen, today and progress, diet chart, backup).
+Status: all 8 steps of the build order are done. Screens stay very simple: one question and one main button, and everything else one tap away.
 
 ## Stack
 Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user saves: small choices, and one JSON file each for the plan, the meals, the workout that is going on, the finished workouts and the daily diary (`jsonStore`, and `LiveFile` for what changes while typing). No database. Android 12 and newer.
@@ -31,7 +31,7 @@ Kotlin, Jetpack Compose, coroutines and Flow, DataStore for everything the user 
 | `:core:download` | The one-time 3D download and the app update (`AppUpdates`). It keeps the 3D files. |
 | `:core:google` | Google login, the name, and the backup in the hidden app folder of the user's own Google Drive. With `:core:download` the only module that uses the network. `app.googleLogin` in `gradle.properties` shows or hides the login: `docs/google-login.md`. |
 | `:third_party:exercise-player` | The copied 3D player. Never edited here. |
-| `:feature:*` | One screen area each: `account` (first start, login, profile page, lock), `setup`, `exercises`, `plan` (week, day, templates), `workout` (the workout, its timer service, past workouts), `about` (settings, backup, credits and licences) and `update` (the update card) now, with `today` (the start screen and daily tracker), `progress` and `diet` (charts, the meals of a week and of a day). A screen that shows a part of another feature gets it as a composable from `:app`, such as the meals on Today and Plan. |
+| `:feature:*` | One screen area each: `account` (first start, login, profile page, lock), `setup`, `exercises`, `plan` (the week, changing it, a day, templates), `workout` (the workout one set at a time, its timer service, choosing what to train, past workouts), `about` (settings, backup, credits and licences) and `update` (the update card) now, with `today` (the start screen and daily tracker), `progress` (the muscles, and the charts) and `diet` (charts, the meals of a week and of a day). A screen that shows a part of another feature gets it as a composable from `:app`, such as the meals on Today and Plan. |
 
 Shared Gradle setup is in `build-logic`: `fitness.library`, `fitness.compose` and `fitness.feature`. A module's build file lists only what is special about it.
 

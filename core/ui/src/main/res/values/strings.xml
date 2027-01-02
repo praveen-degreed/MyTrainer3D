@@ -51,4 +51,10 @@
     <string name="body_female">Female</string>
     <string name="not_now">Not now</string>
     <string name="version_title">App version %1$s</string>
+    <string name="close">Close</string>
+    <string name="body_trained">Front and back of the body. Red: %1$s</string>
+    <string name="body_none">Front and back of the body. No muscle is red</string>
+    <string name="train_else">Train something else</string>
+    <string name="add_past">Add a past workout</string>
+    <plurals name="exercises"><item quantity="one">%1$d exercise</item><item quantity="other">%1$d exercises</item></plurals>
 </resources>

@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import app.fitness.core.model.Point
 import app.fitness.core.ui.kg
 import app.fitness.core.ui.short
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 
 /** Weights over time. The first and the last value are written out. */
 @Composable

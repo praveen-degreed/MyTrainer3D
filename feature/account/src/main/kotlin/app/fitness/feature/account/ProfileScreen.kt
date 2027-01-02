@@ -49,6 +49,7 @@ import app.fitness.core.ui.Avatar
 import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.LinkRow
 import app.fitness.core.ui.MainButton
+import app.fitness.core.ui.R as UiR
 import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.amount
 import app.fitness.core.ui.greeting
@@ -57,7 +58,6 @@ import app.fitness.core.ui.label
 import app.fitness.core.ui.lastSaved
 import app.fitness.core.ui.long
 import app.fitness.core.ui.title
-import app.fitness.core.ui.R as UiR
 
 /** All of today in one look, and what the user chose. [meal] is the next meal and [diet] the diet chart. */
 @Composable
@@ -131,7 +131,7 @@ private fun Workout(state: ProfileState, onStart: () -> Unit, onContinue: () -> 
 @Composable
 private fun Tiles(state: ProfileState) = FlowRow(Modifier.fillMaxWidth().padding(top = 12.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) {
     val tile = Modifier.weight(1f)
-    if (Tracker.Water in state.trackers) Tile(stringResource(R.string.tile_water), "${state.log.water}", stringResource(R.string.tile_glasses), tile)
+    Tile(stringResource(R.string.tile_water), "${state.log.water}", stringResource(R.string.tile_glasses), tile)
     Tile(stringResource(R.string.tile_active), "${state.minutes}", stringResource(R.string.tile_minutes), tile)
     if (Tracker.Sleep in state.trackers) Tile(stringResource(R.string.tile_sleep), state.log.sleep.kg, stringResource(R.string.tile_hours), tile)
     state.weight?.let { Tile(stringResource(R.string.tile_weight), it.value.kg, stringResource(UiR.string.kg), tile) }

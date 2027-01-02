@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyRow
@@ -43,22 +44,27 @@ import app.fitness.core.model.WEEKLY_MINUTES
 import app.fitness.core.model.Week
 import app.fitness.core.ui.Pill
 import app.fitness.core.ui.QuietButton
+import app.fitness.core.ui.R as UiR
 import app.fitness.core.ui.ShareBar
+import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.short
 import java.time.DayOfWeek
 import java.time.LocalDate
 import kotlin.math.roundToInt
-import app.fitness.core.ui.R as UiR
+import kotlinx.coroutines.flow.first
 
+/** Every chart, and the way to all past workouts. */
 @Composable
-fun ProgressRoute(workouts: WorkoutRepository, diary: DiaryRepository, exercises: ExerciseRepository, onHistory: () -> Unit) {
+fun ChartsRoute(workouts: WorkoutRepository, diary: DiaryRepository, exercises: ExerciseRepository, onHistory: () -> Unit, onBack: () -> Unit) {
     val model = viewModel { ProgressViewModel(workouts, diary, exercises) }
     val state by model.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
+        TitleBar(stringResource(R.string.charts), onBack)
         val now = state ?: return@Column
         Column(Modifier.verticalScroll(rememberScrollState())) {
             Weeks(now)
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp)) {
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp).navigationBarsPadding()) {
+                QuietButton(stringResource(UiR.string.past_workouts), onHistory, Modifier.fillMaxWidth().padding(top = 20.dp))
                 Sets(now)
                 BestWeights(now.lifts)
                 Heading(R.string.minutes_title)
@@ -66,7 +72,6 @@ fun ProgressRoute(workouts: WorkoutRepository, diary: DiaryRepository, exercises
                 Hint(stringResource(R.string.minutes_text, now.minutes, WEEKLY_MINUTES))
                 Heading(R.string.body_title)
                 if (now.bodyWeights.isEmpty()) Hint(stringResource(R.string.body_empty)) else WeightChart(now.bodyWeights)
-                QuietButton(stringResource(UiR.string.past_workouts), onHistory, Modifier.fillMaxWidth().padding(top = 24.dp))
             }
         }
     }
@@ -75,7 +80,6 @@ fun ProgressRoute(workouts: WorkoutRepository, diary: DiaryRepository, exercises
 @Composable
 private fun Weeks(state: ProgressState) = Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondary).padding(20.dp)) {
     val ink = MaterialTheme.colorScheme.onSecondary
-    Text(stringResource(R.string.progress_title), Modifier.semantics { heading() }, ink, style = MaterialTheme.typography.headlineLarge)
     if (state.weeks == 0) Text(stringResource(R.string.weeks_none), Modifier.padding(top = 8.dp), ink)
     else Row(Modifier.padding(top = 4.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Text("${state.weeks}", color = ink, style = MaterialTheme.typography.headlineLarge.copy(fontSize = 84.sp, lineHeight = 84.sp))

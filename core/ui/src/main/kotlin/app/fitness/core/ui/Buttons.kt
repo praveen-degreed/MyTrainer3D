@@ -22,6 +22,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,18 +31,26 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
 private val Corner = RoundedCornerShape(12.dp)
 
 @Composable
-fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) =
-    Button(onClick, modifier.heightIn(min = 50.dp), shape = Corner) { Text(text, textAlign = TextAlign.Center) }
+fun MainButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) =
+    Button(onClick, modifier.heightIn(min = 50.dp), enabled, shape = Corner) { Text(text, textAlign = TextAlign.Center) }
 
 @Composable
 fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) =
     OutlinedButton(onClick, modifier.heightIn(min = 48.dp), shape = Corner, border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline)) {
         Text(text, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center)
+    }
+
+/** A small choice below the big button. */
+@Composable
+fun LinkButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) =
+    TextButton(onClick, modifier.heightIn(min = 48.dp)) {
+        Text(text, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center, textDecoration = TextDecoration.Underline)
     }
 
 @Composable

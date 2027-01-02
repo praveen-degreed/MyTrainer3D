@@ -34,6 +34,16 @@ class PlanTest {
     }
 
     @Test
+    fun `finds the next training day and each workout once`() {
+        val monday = LocalDate.of(2027, 1, 4)
+        val plan = Plan().edit(week, mapOf(MONDAY to chest, FRIDAY to chest), EditScope.AllFutureWeeks)
+        assertEquals(monday.plusDays(4) to chest, plan.nextAfter(monday))
+        assertEquals(monday.plusDays(7) to chest, plan.nextAfter(monday.plusDays(4)))
+        assertNull(Plan().nextAfter(monday))
+        assertEquals(listOf(chest), plan.workouts(week))
+    }
+
+    @Test
     fun `a goal keeps its range and never goes below one`() {
         assertEquals(Goal(9, 13), Goal(8, 12).step(up = true))
         assertNull(Goal(1).step(up = false))

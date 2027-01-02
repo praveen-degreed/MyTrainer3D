@@ -1,12 +1,8 @@
 <resources>
-    <string name="strip_rest">%1$s, rest</string>
-    <string name="strip_planned">%1$s, workout planned</string>
-    <string name="strip_done">%1$s, workout done</string>
     <string name="rest_text">Nothing planned. Recover well.</string>
     <string name="no_plan">No plan yet</string>
     <string name="no_plan_text">Pick a ready-made plan. You can change any day later.</string>
     <string name="choose_plan">Choose a plan</string>
-    <string name="done_text">Done. Well trained.</string>
     <string name="see_workout">See the workout</string>
     <string name="start_workout">Start workout</string>
     <string name="continue_workout">Continue workout</string>
@@ -23,8 +19,13 @@
     <string name="sleep">Sleep, hours</string>
     <string name="note">Note</string>
     <string name="note_hint">How did today feel?</string>
-    <string name="show_water">Add water</string>
-    <string name="hide_water">Hide water</string>
     <string name="show_sleep">Add sleep</string>
     <string name="hide_sleep">Hide sleep</string>
+
+    <string name="extras">Meals and tracker</string>
+    <string name="more_all">All meals, weight and sleep</string>
+    <string name="going">Your workout is going on</string>
+    <string name="done_today">Done for today</string>
+    <string name="tomorrow">tomorrow</string>
+    <string name="next_workout">Next: %1$s, %2$s</string>
 </resources>

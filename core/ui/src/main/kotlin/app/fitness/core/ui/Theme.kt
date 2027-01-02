@@ -33,6 +33,7 @@ fun AppTheme(content: @Composable () -> Unit) = MaterialTheme(
         primary = MuscleRed, onPrimary = Color.White, secondary = Ink, onSecondary = Color.White,
         background = Color.White, onBackground = Ink, surface = Color.White, onSurface = Ink,
         surfaceVariant = Steel, onSurfaceVariant = SecondInk, outline = Outline, outlineVariant = Line, error = MuscleRed,
+        surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White, surfaceContainer = Color.White, surfaceContainerHigh = Color.White, surfaceContainerHighest = Steel,
     ),
     typography = Typography(
         headlineLarge = heading(34), headlineMedium = heading(24), bodyLarge = text(16), bodyMedium = text(15),

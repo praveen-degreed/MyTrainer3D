@@ -14,12 +14,13 @@ import app.fitness.core.model.goodWeeksInARow
 import app.fitness.core.model.liftsByUse
 import app.fitness.core.model.setsByGroup
 import app.fitness.core.model.trainedDays
+import java.time.LocalDate
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import java.time.LocalDate
 
 /** [weeks] is how many good weeks follow each other. [lifts] are the most used exercises with their best weights. */
 internal data class ProgressState(

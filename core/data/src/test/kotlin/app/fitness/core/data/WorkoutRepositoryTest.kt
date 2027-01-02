@@ -3,6 +3,7 @@ package app.fitness.core.data
 import app.fitness.core.model.Goal
 import app.fitness.core.model.PlannedExercise
 import app.fitness.core.model.Workout
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -41,6 +42,20 @@ class WorkoutRepositoryTest {
         assertEquals(listOf(done), workouts.history.first().workouts)
         workouts.delete(done!!.startedAt)
         assertEquals(0, workouts.history.first().workouts.size)
+        scope.cancel()
+    }
+
+    @Test
+    fun `past workouts of one day have their own keys and can be corrected`() = runBlocking {
+        val workouts = WorkoutRepository(sessionFile, files.root.resolve("history.json"), scope)
+        val day = LocalDate.of(2026, 12, 30)
+        val first = workouts.addPast(workout, day)
+        val second = workouts.addPast(workout, day)
+        assertEquals(1L, second - first)
+        workouts.changeFinished(first) { it.change(0, 1) { set -> set.copy(weight = 42.5) } }
+        val history = workouts.history.first()
+        assertEquals(listOf(null, 42.5), history[first]!!.exercises[0].sets.map { it.weight })
+        assertEquals(day, history[second]!!.date)
         scope.cancel()
     }
 }

@@ -47,3 +47,20 @@ fun History.bestWeights(exercise: String): List<Point> = workouts
 /** The exercises that were done with a weight, the most used first. */
 fun History.liftsByUse(): List<String> = workouts.flatMap { it.exercises }.filter { it.bestWeight != null }
     .groupingBy { it.exercise }.eachCount().entries.sortedByDescending { it.value }.map { it.key }
+
+/** The main muscle groups, without cardio. */
+fun Workout.groups(all: Map<String, Exercise>) = groups(exercises.map { it.exercise }, all)
+fun FinishedWorkout.groups(all: Map<String, Exercise>) = groups(exercises.map { it.exercise }, all)
+/** Only what is done already. */
+fun Session.groups(all: Map<String, Exercise>) = groups(exercises.filter { item -> item.sets.any { it.done } }.map { it.exercise }, all)
+
+private fun groups(ids: List<String>, all: Map<String, Exercise>): Set<MuscleGroup> = ids.mapNotNull { all[it]?.group }.toSet() - MuscleGroup.Cardio
+
+/** A muscle with at least this share of the work needs rest too. */
+private const val HARD_WORK = 0.5f
+
+/** The muscle groups that worked hard today or yesterday, also as helpers. */
+fun History.tiredGroups(today: LocalDate, all: Map<String, Exercise>): Set<MuscleGroup> =
+    workouts.filter { it.date == today || it.date == today.minusDays(1) }.flatMap { it.exercises }
+        .mapNotNull { all[it.exercise] }.filter { it.group != MuscleGroup.Cardio }
+        .flatMap { exercise -> exercise.muscles.filter { it.share >= HARD_WORK }.map { MuscleGroup.of(it.name) } }.toSet()
