@@ -16,13 +16,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
-/** Opens another screen. */
+/** Opens another screen. [end] is a small picture at the end of the row. */
 @Composable
-fun LinkRow(title: String, hint: String, onClick: () -> Unit) =
+fun LinkRow(title: String, hint: String?, onClick: () -> Unit, end: @Composable () -> Unit = {}) =
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 64.dp).padding(vertical = 8.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (hint != null) Text(hint, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        end()
         Icon(painterResource(R.drawable.ic_chevron_right), null)
     }

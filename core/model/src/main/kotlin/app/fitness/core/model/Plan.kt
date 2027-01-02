@@ -20,6 +20,15 @@ data class Plan(val schedule: WeekSchedule<Workout> = WeekSchedule(), val templa
     fun workout(week: Week, day: DayOfWeek): Workout = schedule[week, day] ?: Workout()
     fun week(week: Week): List<Workout> = DayOfWeek.entries.map { workout(week, it) }
 
+    fun workout(date: LocalDate) = workout(Week.of(date), date.dayOfWeek)
+
+    /** The first training day after [date], within two weeks. */
+    fun nextAfter(date: LocalDate): Pair<LocalDate, Workout>? =
+        (1L..14L).map(date::plusDays).map { it to workout(it) }.find { !it.second.isRest }
+
+    /** Each workout of [week] and of the user's own templates, once. */
+    fun workouts(week: Week): List<Workout> = (week(week) + templates.flatMap { it.days }).filter { !it.isRest }.distinct()
+
     fun edit(week: Week, changes: Map<DayOfWeek, Workout>, scope: EditScope) = copy(schedule = schedule.edit(week, changes, scope))
 
     fun use(template: WorkoutTemplate, start: LocalDate) =

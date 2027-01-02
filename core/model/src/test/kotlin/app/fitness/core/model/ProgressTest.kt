@@ -63,4 +63,13 @@ class ProgressTest {
         assertEquals(Point(monday, 75.0), diary.lastWeightBefore(monday.plusDays(1)))
         assertEquals(Diary().change(monday) { it.copy(weight = 75.0) }, diary.change(monday.plusDays(1)) { DayLog() })
     }
+
+    @Test
+    fun `tired muscles are those of today and yesterday with their strong helpers`() {
+        val all = listOf(bench, walk).associateBy { it.id }
+        val history = history(trained(monday, lift(40.0), DoneExercise("walk", Goal.Unit.Minutes, listOf(DoneSet(null, 20)))))
+        assertEquals(setOf(MuscleGroup.Chest, MuscleGroup.Shoulders), history.tiredGroups(monday.plusDays(1), all))
+        assertEquals(emptySet<MuscleGroup>(), history.tiredGroups(monday.plusDays(2), all))
+        assertEquals(setOf(MuscleGroup.Chest), history.workouts[0].groups(all))
+    }
 }

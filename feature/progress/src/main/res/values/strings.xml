@@ -1,5 +1,4 @@
 <resources>
-    <string name="progress_title">Progress</string>
     <plurals name="weeks">
         <item quantity="one">week with\n3 or more workouts</item>
         <item quantity="other">weeks in a row\nwith 3 or more workouts</item>
@@ -18,8 +17,19 @@
     <string name="minutes_label">Minutes</string>
     <string name="minutes_text">%1$d of %2$d minutes. The WHO advises this much each week as a minimum for adults.</string>
     <string name="body_title">Body weight</string>
-    <string name="body_empty">Write down your weight on the Today tab, and it shows here.</string>
+    <string name="body_empty">Write down your weight under “Meals and tracker” on Today, and it shows here.</string>
     <string name="chart_kg">%1$s kg</string>
     <string name="chart_one">%1$s kg on %2$s</string>
     <string name="chart_label">From %1$s kg on %2$s to %3$s kg on %4$s</string>
+
+    <string name="charts">All workouts and charts</string>
+    <string name="muscles_title">Your muscles</string>
+    <string name="muscles_text">Red: trained today or yesterday</string>
+    <string name="next_group">Next: %1$s</string>
+    <string name="or">%1$s or %2$s</string>
+    <string name="next_group_text">Rested for at least one full day.</string>
+    <string name="rested_all">All muscles are rested</string>
+    <string name="rested_all_text">You can train anything today.</string>
+    <string name="rested_none">Rest, or easy cardio</string>
+    <string name="rested_none_text">All your muscles worked today or yesterday.</string>
 </resources>

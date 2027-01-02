@@ -13,11 +13,11 @@ import app.fitness.core.model.Exercise
 import app.fitness.core.model.FinishedWorkout
 import app.fitness.core.model.Point
 import app.fitness.core.model.Profile
+import app.fitness.core.model.Session
 import app.fitness.core.model.Tracker
-import app.fitness.core.model.Week
 import app.fitness.core.model.Workout
 import app.fitness.core.model.cardioMinutes
-import java.time.DayOfWeek
+import app.fitness.core.model.groups
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,14 +27,13 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+/** [workout] is the plan of today and [done] what was finished today. [next] is the training day after today. */
 internal data class TodayState(
-    val date: LocalDate, val part: DayPart, val week: List<Day>, val hasPlan: Boolean, val training: Boolean, val exercises: Map<String, Exercise>,
+    val date: LocalDate, val part: DayPart, val workout: Workout, val done: FinishedWorkout?, val next: Pair<LocalDate, Workout>?, val hasPlan: Boolean, val session: Session?, val exercises: Map<String, Exercise>,
     val log: DayLog, val lastWeight: Point?, val cardio: Int, val trackers: Set<Tracker>, val profile: Profile,
 ) {
-    /** [done] is the last workout that was finished on this day. */
-    data class Day(val date: LocalDate, val workout: Workout, val done: FinishedWorkout?)
-
-    val today get() = week[date.dayOfWeek.ordinal]
+    val training get() = session != null
+    val trained get() = session?.groups(exercises).orEmpty()
 }
 
 internal class TodayViewModel(
@@ -44,10 +43,8 @@ internal class TodayViewModel(
     /** The date is read again each time the screen comes back. */
     private val days = combine(plans.plan, workouts.history, workouts.session, flow { emit(LocalDateTime.now()) }) { plan, history, session, now ->
         val today = now.toLocalDate()
-        val week = Week.of(today)
-        val days = DayOfWeek.entries.map { TodayState.Day(week.date(it), plan.workout(week, it), history.on(week.date(it))) }
         TodayState(
-            today, DayPart.of(now.toLocalTime()), days, !plan.schedule.isEmpty, session != null, emptyMap(), DayLog(), null, history.cardioMinutes(today), emptySet(), Profile(),
+            today, DayPart.of(now.toLocalTime()), plan.workout(today), history.on(today), plan.nextAfter(today), !plan.schedule.isEmpty, session, emptyMap(), DayLog(), null, history.cardioMinutes(today), emptySet(), Profile(),
         )
     }
 
@@ -59,7 +56,7 @@ internal class TodayViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(1_000), null)
 
     fun start(onStarted: () -> Unit) {
-        val workout = state.value?.today?.workout ?: return
+        val workout = state.value?.workout ?: return
         viewModelScope.launch {
             workouts.start(workout)
             onStarted()

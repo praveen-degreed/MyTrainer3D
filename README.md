@@ -8,13 +8,13 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 
 **[Watch the 50 second video](https://praveen-degreed.github.io/MyTrainer3D/#video)**
 
-| Exercise in 3D | Wrong form | Weekly plan | One day |
+| Exercise in 3D | Wrong form | Your week | Change a day |
 |---|---|---|---|
-| ![Barbell squat in 3D](docs/site/screen-squat.webp) | ![Squat with the knees falling inward, marked in red](docs/site/screen-wrong.webp) | ![A week of workouts](docs/site/screen-plan.webp) | ![One workout with sets and reps](docs/site/screen-day.webp) |
+| ![Barbell squat in 3D](docs/site/screen-squat.webp) | ![Squat with the knees falling inward, marked in red](docs/site/screen-wrong.webp) | ![The training days of a week, each with the muscles in red](docs/site/screen-plan.webp) | ![One workout with sets and reps](docs/site/screen-day.webp) |
 
 | Workout | Progress | Meals of the week | Meals of a day |
 |---|---|---|---|
-| ![Ticked sets and the rest timer](docs/site/screen-workout.webp) | ![Workout days and sets for each muscle, with example data](docs/site/screen-progress.webp) | ![A week of South Indian meals](docs/site/screen-meals.webp) | ![Four meals with portions](docs/site/screen-meal-day.webp) |
+| ![One set with its weight and reps, and one button](docs/site/screen-workout.webp) | ![A body with the trained muscles in red, with example data](docs/site/screen-progress.webp) | ![A week of South Indian meals](docs/site/screen-meals.webp) | ![Four meals with portions](docs/site/screen-meal-day.webp) |
 
 ## What it does
 
@@ -32,13 +32,16 @@ A free Android fitness app with 684 exercises in 3D, a weekly workout planner an
 - Save a week as your own template.
 
 **Workout**
-- Start the workout of the day and tick each set. Last time's weight and reps are filled in.
+- One set at a time. The app fills in the next weight or reps from last time, and tells you why.
+- Start the workout of the day, another one, or pick one exercise after the other.
 - A rest timer starts after each set, and planks and cardio have their own. They also work when the phone is locked.
 - Swap an exercise for today, or check its form in 3D.
-- See past workouts and new best weights. An unfinished workout is kept when you close the app.
+- See a new best weight at once. Undo the last set when you tapped too early. An unfinished workout is kept when you close the app.
+- Trained without the phone? Add a past workout, or tap the missed day in your plan.
 
 **Today and progress**
-- The workout of the day, your week, and a daily tracker: body weight, active minutes and a note. Water and sleep if you want them.
+- Today shows the workout of the day and one button. Your next meal, water, body weight, active minutes, sleep and a note are behind one line.
+- A picture of the body with the muscles you trained in red, and which ones are rested.
 - Weeks in a row with 3 or more workouts, a calendar, sets for each muscle group, best weights and body weight over time.
 
 **Diet chart (optional)**

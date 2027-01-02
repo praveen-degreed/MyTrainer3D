@@ -12,7 +12,7 @@ data class DayLog(
     fun toggle(meal: MealSlot) = copy(eaten = if (meal in eaten) eaten - meal else eaten + meal)
 }
 
-/** Trackers that are only shown when the user wants them. */
+/** Trackers that are only shown when the user wants them. Water is always shown now, but older backups still name it. */
 enum class Tracker { Water, Sleep }
 
 /** A value on a day, such as a weight. */

@@ -7,7 +7,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -16,17 +15,17 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,8 +39,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -53,26 +52,25 @@ import app.fitness.core.data.Preferences
 import app.fitness.core.data.WorkoutRepository
 import app.fitness.core.download.Exercise3dFiles
 import app.fitness.core.model.Difficulty
-import app.fitness.core.model.Goal
 import app.fitness.core.model.difficulties
 import app.fitness.core.player3d.ExerciseScene
 import app.fitness.core.ui.ExercisePicker
+import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
+import app.fitness.core.ui.R as UiR
 import app.fitness.core.ui.Sheet
-import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.UseButton
 import app.fitness.core.ui.label
-import app.fitness.core.ui.short
 import app.fitness.core.ui.text
 import kotlinx.coroutines.delay
-import app.fitness.core.ui.R as UiR
+import kotlinx.coroutines.launch
 
-/** [onFinished] gets the key of the saved workout. */
+/** [onFinished] gets the key of the saved workout. [onPick] adds an exercise to a free workout. */
 @Composable
 fun WorkoutRoute(
     workouts: WorkoutRepository, exercises: ExerciseRepository, preferences: Preferences, files: Exercise3dFiles,
-    onExercise: (String) -> Unit, onFinished: (Long) -> Unit, onClose: () -> Unit,
+    onExercise: (String) -> Unit, onFinished: (Long) -> Unit, onPick: () -> Unit, onClose: () -> Unit,
 ) {
     val model = viewModel { WorkoutViewModel(workouts, exercises, preferences) }
     val state by model.state.collectAsStateWithLifecycle()
@@ -83,7 +81,7 @@ fun WorkoutRoute(
         val now = state ?: return@Column
         RunTimer(now, model)
         val open = swap
-        if (open != null) SwapScreen(now, open, model, onExercise) else WorkoutScreen(now, files, model, onExercise, onFinished, onClose)
+        if (open != null) SwapScreen(now, open, model, onExercise) else WorkoutScreen(now, files, model, onExercise, onFinished, onPick, onClose)
     }
 }
 
@@ -125,68 +123,86 @@ private fun SwapScreen(state: WorkoutState, swap: Swap, model: WorkoutViewModel,
     ) { UseButton(it) { model.swapFor(it) } }
 }
 
+/** What is open on top of the workout. */
+private enum class Open { Nothing, Menu, Finish }
+
+/** One set at a time. Everything else is behind the three dots. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WorkoutScreen(
     state: WorkoutState, files: Exercise3dFiles, model: WorkoutViewModel,
-    onExercise: (String) -> Unit, onFinished: (Long) -> Unit, onClose: () -> Unit,
+    onExercise: (String) -> Unit, onFinished: (Long) -> Unit, onPick: () -> Unit, onClose: () -> Unit,
 ) {
     val session = state.session
-    var finishing by rememberSaveable { mutableStateOf(false) }
-    val finish = { if (session.setsLeft > 0) finishing = true else model.finish(onFinished) }
+    val timer = session.timer
+    val over = session.setsLeft == 0
+    if (over && !session.free) return LaunchedEffect(Unit) { model.finish(onFinished) }
+    if (over) return OneMoreScreen(state.trained, onPick) { model.finish(onFinished) }
+    if (timer != null && timer.work == null) return RestScreen(state, timer, { model.changeTimer(15) }) { model.change { it.stopTimer() } }
+
+    var open by rememberSaveable { mutableStateOf(Open.Nothing) }
+    val none = { open = Open.Nothing }
     // The keyboard needs the room.
     val typing = WindowInsets.isImeVisible
     Column(Modifier.fillMaxSize().imePadding()) {
         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant).statusBarsPadding()) {
-            TitleBar(session.name.ifBlank { stringResource(UiR.string.workout) }, onClose, backLabel = stringResource(R.string.session_back)) {
-                Text(clock(seconds(session.startedAt)), style = MaterialTheme.typography.titleMedium)
-                TextButton(finish) { Text(stringResource(R.string.finish)) }
+            Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconAction(UiR.drawable.ic_back, stringResource(R.string.session_back), onClose)
+                Places(state, Modifier.weight(1f)) { place -> model.change { it.goTo(place).stopTimer() } }
+                IconAction(UiR.drawable.ic_more, stringResource(R.string.menu), { open = Open.Menu })
             }
-            Places(state) { place -> model.change { it.goTo(place) } }
             if (!typing) ExerciseScene(state.exercise, files, state.body)
         }
-        key(session.current) {
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(10.dp)) {
-                Column {
-                    Text(state.exercise.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
-                    val goal = session.exercise.goal
-                    val place = if (goal.unit == Goal.Unit.Reps && !goal.eachSide) R.string.place_reps else R.string.place
-                    Text(stringResource(place, session.current + 1, session.exercises.size, goal.text()), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                SetTable(state, model)
-                val next = session.exercise.nextSet
-                if (session.exercise.goal.unit != Goal.Unit.Reps && next != null && session.timer?.work == null) {
-                    val length = "${session.exercise.sets[next].amount}${session.exercise.goal.unit.short}"
-                    QuietButton(stringResource(R.string.start_timer, length), model::startTimer, Modifier.fillMaxWidth())
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    QuietButton(stringResource(R.string.check_form), { onExercise(state.exercise.id) }, Modifier.weight(1f))
-                    QuietButton(stringResource(R.string.swap_today), { model.swap.value = Swap() }, Modifier.weight(1f))
-                }
-            }
-        }
-        session.timer?.let { TimerBar(it, { model.changeTimer(it) }, { model.change { it.stopTimer() } }) }
-        if (!typing) Row(Modifier.padding(horizontal = 20.dp, vertical = 10.dp).navigationBarsPadding(), Arrangement.spacedBy(8.dp)) {
-            QuietButton(stringResource(R.string.add_set), { model.change { it.addSet() } }, Modifier.weight(1f))
-            if (session.isLast) MainButton(stringResource(R.string.finish_workout), finish, Modifier.weight(1.4f))
-            else MainButton(stringResource(R.string.next_exercise), { model.change { it.goTo(it.current + 1) } }, Modifier.weight(1.4f))
-        }
+        key(session.current) { OneSet(state, model, Modifier.weight(1f)) }
+        if (!typing) SetButtons(state, model)
     }
-    if (finishing) FinishSheet(state, { model.finish(onFinished) }, { finishing = false; model.stop(); onClose() }) { finishing = false }
+    when (open) {
+        Open.Nothing -> Unit
+        Open.Menu -> MenuSheet(
+            state, { none(); onExercise(state.exercise.id) }, { none(); model.swap.value = Swap() }, { none(); model.change { it.addSet() } },
+            { none(); model.undo() }, { open = Open.Finish }, none,
+        )
+        Open.Finish -> FinishSheet(state, { model.finish(onFinished) }, { none(); model.stop(); onClose() }, none)
+    }
 }
 
-/** One bar for each exercise. Red is done, black is the one on screen. */
+/** One bar for each exercise. Red is done, black is the one on screen. A tap goes to one that is not done. */
 @Composable
-private fun Places(state: WorkoutState, onPlace: (Int) -> Unit) = Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp)) {
+private fun Places(state: WorkoutState, modifier: Modifier, onPlace: (Int) -> Unit) = Row(modifier) {
     val colors = MaterialTheme.colorScheme
     state.session.exercises.forEachIndexed { i, item ->
         val here = i == state.session.current
         val label = stringResource(if (item.isDone) R.string.go_to_done else R.string.go_to, i + 1, state.exercises[item.exercise]?.name.orEmpty())
-        Box(Modifier.weight(1f).height(48.dp).clickable { onPlace(i) }.semantics { contentDescription = label; selected = here }, Alignment.Center) {
+        Box(
+            Modifier.weight(1f).height(48.dp).clickable(!item.isDone && !here) { onPlace(i) }.semantics { contentDescription = label; selected = here },
+            Alignment.Center,
+        ) {
             val color = if (item.isDone) colors.primary else if (here) colors.secondary else colors.outline
-            Box(Modifier.fillMaxWidth().padding(horizontal = 2.dp).height(if (here) 10.dp else 5.dp).clip(CircleShape).background(color))
+            Box(Modifier.fillMaxWidth().padding(horizontal = 3.dp).height(8.dp).clip(CircleShape).background(color))
         }
     }
+}
+
+@Composable
+private fun MenuSheet(
+    state: WorkoutState, onForm: () -> Unit, onSwap: () -> Unit, onAddSet: () -> Unit, onUndo: () -> Unit, onFinish: () -> Unit, onClose: () -> Unit,
+) = Sheet(state.exercise.name, null, onClose) {
+    Column {
+        MenuItem(R.string.check_form, onForm)
+        MenuItem(R.string.swap_today, onSwap)
+        MenuItem(R.string.add_set, onAddSet)
+        if (state.session.lastSet != null) MenuItem(R.string.undo_set, onUndo)
+        MenuItem(R.string.finish_now, onFinish)
+    }
+    QuietButton(stringResource(R.string.keep_going), onClose, Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun MenuItem(text: Int, onClick: () -> Unit) = Column {
+    Box(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 56.dp), Alignment.CenterStart) {
+        Text(stringResource(text), style = MaterialTheme.typography.titleMedium)
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 @Composable

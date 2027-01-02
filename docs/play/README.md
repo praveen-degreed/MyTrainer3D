@@ -26,7 +26,7 @@ Keep the key and its password out of chats, emails and this repository.
 | App access | Everything opens without a login. Google login is optional |
 | Target audience | 18 and over |
 | Health apps | Activity and fitness, and nutrition and weight management |
-| Foreground service | Type "special use". It is the countdown that the user starts in a workout: it shows the time left and buzzes when the phone is locked. If it is stopped, the user misses the end of the rest. Google asks for a short video: start a workout, tick a set, lock the phone, and show the notification. |
+| Foreground service | Type "special use". It is the countdown that the user starts in a workout: it shows the time left and buzzes when the phone is locked. If it is stopped, the user misses the end of the rest. Google asks for a short video: start a workout, tap Set done, lock the phone, and show the notification. |
 | Content rating | Answer the questions: no violence, no sex, no gambling, no contact between users |
 
 ## Later

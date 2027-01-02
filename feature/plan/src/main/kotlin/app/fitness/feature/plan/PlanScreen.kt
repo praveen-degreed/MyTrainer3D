@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -30,8 +30,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -44,23 +42,25 @@ import app.fitness.core.ui.ExercisePicture
 import app.fitness.core.ui.IconAction
 import app.fitness.core.ui.MainButton
 import app.fitness.core.ui.QuietButton
+import app.fitness.core.ui.R as UiR
 import app.fitness.core.ui.Segments
 import app.fitness.core.ui.Sheet
+import app.fitness.core.ui.TitleBar
 import app.fitness.core.ui.short
 import app.fitness.core.ui.title
 import java.time.LocalDate
-import app.fitness.core.ui.R as UiR
+import kotlinx.coroutines.flow.first
 
-/** [meals] draws the meals of a week. It is only shown when the user has a diet chart. */
+/** Changes the plan, week by week. [meals] draws the meals of a week. It is only shown when the user has a diet chart. */
 @Composable
-fun PlanRoute(
+fun PlanEditRoute(
     plans: PlanRepository, workouts: WorkoutRepository, food: MealRepository, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
-    onTemplates: () -> Unit, onDiet: () -> Unit, onSettings: () -> Unit, meals: @Composable (Week) -> Unit,
+    onTemplates: () -> Unit, onDiet: () -> Unit, onBack: () -> Unit, meals: @Composable (Week) -> Unit,
 ) {
     val model = viewModel { PlanViewModel(plans, workouts, food) }
     val state by model.state.collectAsStateWithLifecycle()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding()) {
-        state?.let { PlanScreen(it, model::moveWeek, onDay, onFinished, onTemplates, onDiet, onSettings, model::saveTemplate, meals) }
+        state?.let { PlanScreen(it, model::moveWeek, onDay, onFinished, onTemplates, onDiet, onBack, model::saveTemplate, meals) }
     }
 }
 
@@ -69,18 +69,16 @@ private enum class Part { Workouts, Meals }
 @Composable
 internal fun PlanScreen(
     state: PlanState, onMoveWeek: (Int) -> Unit, onDay: (LocalDate) -> Unit, onFinished: (Long) -> Unit,
-    onTemplates: () -> Unit, onDiet: () -> Unit, onSettings: () -> Unit, onSaveTemplate: (String) -> Unit, meals: @Composable (Week) -> Unit,
+    onTemplates: () -> Unit, onDiet: () -> Unit, onBack: () -> Unit, onSaveTemplate: (String) -> Unit, meals: @Composable (Week) -> Unit,
 ) {
     var naming by rememberSaveable { mutableStateOf(false) }
     var wanted by rememberSaveable { mutableStateOf(Part.Workouts) }
     val part = if (state.hasMeals) wanted else Part.Workouts
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.plan_title), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-            if (part == Part.Meals) QuietButton(stringResource(R.string.change_chart), onDiet)
-            else if (!state.empty) QuietButton(stringResource(R.string.templates), onTemplates)
-            IconAction(UiR.drawable.ic_settings, stringResource(UiR.string.settings), onSettings, Modifier.offset(x = 12.dp))
-        }
+    TitleBar(stringResource(R.string.plan_change), onBack) {
+        if (part == Part.Meals) QuietButton(stringResource(R.string.change_chart), onDiet)
+        else if (!state.empty) QuietButton(stringResource(R.string.templates), onTemplates)
+    }
+    Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp).navigationBarsPadding()) {
         if (state.hasMeals) {
             Segments(Part.entries, part, { stringResource(if (it == Part.Workouts) R.string.workouts else R.string.meals) }, { wanted = it }, Modifier.padding(top = 8.dp))
         }
@@ -97,7 +95,7 @@ internal fun PlanScreen(
 }
 
 @Composable
-private fun NoPlan(onTemplates: () -> Unit) = Column(
+internal fun NoPlan(onTemplates: () -> Unit) = Column(
     Modifier.fillMaxWidth().padding(vertical = 12.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp)).padding(16.dp),
     Arrangement.spacedBy(8.dp),
 ) {
@@ -132,7 +130,7 @@ private fun WorkoutDay(day: PlanState.Day, today: Boolean, onClick: () -> Unit) 
     val detail = when {
         done != null -> stringResource(UiR.string.done)
         workout.isRest -> stringResource(R.string.rest_hint)
-        else -> pluralStringResource(R.plurals.exercises, count, count)
+        else -> pluralStringResource(UiR.plurals.exercises, count, count)
     }
     DayRow(day.date, today, done?.title() ?: workout.title(), detail, onClick, changed = day.changed && done == null, quiet = done == null && workout.isRest) {
         if (done != null) Icon(painterResource(UiR.drawable.ic_check), null, tint = colors.primary)

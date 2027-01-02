@@ -27,6 +27,7 @@ import app.fitness.core.model.Food
 import app.fitness.core.model.Meal
 import app.fitness.core.model.MealSlot
 import app.fitness.core.model.Week
+import app.fitness.core.model.next
 import app.fitness.core.ui.DayRow
 import app.fitness.core.ui.LinkRow
 import app.fitness.core.ui.Tick
@@ -59,8 +60,7 @@ fun NextMeal(meals: MealRepository, diary: DiaryRepository, onDay: (LocalDate) -
     if (!plan.on) return
     val day = plan.day(today)
     val slot = day.next(LocalTime.now(), written[today].eaten) ?: return
-    LinkRow(food.title(day[slot]), stringResource(R.string.next_meal, slot.label()), { onDay(today) })
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    MealRow(slot, day[slot], food, { onDay(today) }) { Tick(false, stringResource(R.string.eaten, slot.label())) { diary.change(today) { it.toggle(slot) } } }
 }
 
 /** The diet chart that is in use. */

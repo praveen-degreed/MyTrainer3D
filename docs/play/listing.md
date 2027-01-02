@@ -24,11 +24,12 @@ WEEKLY PLANNER
 • Change one week, or every week after it
 
 WORKOUT
-• Tick each set, with last time's weight beside it
+• One set at a time, with the next weight or reps filled in and the reason for it
 • The rest timer starts by itself, also when the phone is locked
 • Swap an exercise for today when the machine is taken
 
 PROGRESS
+• A picture of the body with the muscles you trained in red
 • Weeks in a row, sets for each muscle and best weights
 • A daily tracker for body weight, active minutes and notes
 
